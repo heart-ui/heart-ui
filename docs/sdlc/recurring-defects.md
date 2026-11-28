@@ -38,3 +38,5 @@ One line per defect: what it looks like, then the severity.
 - A sticky header with no matching scroll padding, so a link target or a focused element scrolls under it (WCAG 2.4.11): medium.
 - A list demo that filters and pages: the page isn't reset when the filter changes (Pagination clamps only for display), and a filter matching nothing shows an empty table instead of a no-results state: medium.
 - A loading skeleton of plain full-width bars standing in for a table, instead of its header row and columns: low.
+- A focus hand-off keyed to `document.activeElement === body` or to the focused element's own visibility, rather than to whether its container hid and whether focus was ever in it: it steals focus from elsewhere, or after focus has left: medium.
+- An icon flipped for right-to-left text with Tailwind's `rtl:` outside `registry/ui/` (the build rewrites it to `:lang()`); a layout can't read Reka's direction, so drop the icon or use a symmetric one: low.

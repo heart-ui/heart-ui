@@ -1,0 +1,42 @@
+{
+  "name": "list-detail",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ListDetail",
+      "props": [
+        {
+          "name": "backLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Back to list'",
+          "description": "Text of the button that goes back to the list below 768 px."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "A record is open: below 768 px the detail pane shows instead of the list."
+        }
+      ],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "list"
+        },
+        {
+          "name": "detail"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:open",
+          "payload": "boolean"
+        }
+      ]
+    }
+  ]
+}
