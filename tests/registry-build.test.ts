@@ -47,6 +47,7 @@ describe('registry:build', () => {
         'icon',
         'input',
         'label',
+        'list-detail',
         'list-filters',
         'pagination',
         'popover',

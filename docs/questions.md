@@ -799,3 +799,13 @@ Gaps and conflicts found while building. Format in
   screenshots; `long` shows all 36 unpaged. Why: a larger fixture would
   change every block demo that uses it. The demo comment says the real
   rule. Raised by the P2-21 code review. Decided by the agent (delegated).
+
+- 2026-11-28 P2-22: the layout catalog gives `list-detail` the regions
+  `header`, `list` and `detail`, and the responsive rules say it shows one
+  pane at a time below 768 px, but not how a page picks the pane or goes
+  back. Chose: `v-model:open` (a record is open) picks the pane below
+  768 px; the layout renders a Back button (`backLabel`) above the detail
+  that sets it to false, and moves focus to the pane that appears. From
+  768 px the list takes a third of the row (Tailwind's grid thirds, no new
+  token). Why: the page owns its records and selection; the layout owns
+  the arrangement and the way back. Decided by the agent (delegated).
