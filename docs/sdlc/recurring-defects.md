@@ -40,3 +40,4 @@ One line per defect: what it looks like, then the severity.
 - A loading skeleton of plain full-width bars standing in for a table, instead of its header row and columns: low.
 - A focus hand-off keyed to `document.activeElement === body` or to the focused element's own visibility, rather than to whether its container hid and whether focus was ever in it: it steals focus from elsewhere, or after focus has left: medium.
 - An icon flipped for right-to-left text with Tailwind's `rtl:` outside `registry/ui/` (the build rewrites it to `:lang()`); a layout can't read Reka's direction, so drop the icon or use a symmetric one: low.
+- A demo stat or value formatted to full precision (currency cents) in a half-width card at 375 px, so it overflows: low.

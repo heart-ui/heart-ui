@@ -1,0 +1,25 @@
+{
+  "name": "dashboard",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Dashboard",
+      "props": [],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "stats"
+        },
+        {
+          "name": "main"
+        },
+        {
+          "name": "aside"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
