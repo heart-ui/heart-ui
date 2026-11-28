@@ -809,3 +809,13 @@ Gaps and conflicts found while building. Format in
   768 px the list takes a third of the row (Tailwind's grid thirds, no new
   token). Why: the page owns its records and selection; the layout owns
   the arrangement and the way back. Decided by the agent (delegated).
+
+- 2026-11-29 P2-23: the layout catalog gives `dashboard` the regions
+  `header`, `stats`, `main` and `aside`, and the docs name only one
+  breakpoint (768 px). Chose: `Dashboard` arranges named slots; main and
+  the aside sit side by side from Tailwind's `lg` (1024 px), main two
+  thirds and the aside the trailing third, and stack below it; no
+  `loading` prop, since a dashboard has several data regions. Why: beside
+  the 16rem sidebar a third of a 768 px window is too narrow for an
+  activity feed or a chart. Worth a line in layout-rules.md (Responsive)
+  if it holds. Decided by the agent (delegated).
