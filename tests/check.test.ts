@@ -127,6 +127,11 @@ describe('CI workflow', () => {
     expect(workflow).toMatch(/run: pnpm check\n/)
   })
 
+  it('runs the seeded-regression harness only on pushes to main', () => {
+    expect(workflow).toMatch(/push:\s*\n\s+branches: \[main\]/)
+    expect(workflow).toMatch(/if: github\.event_name == 'push'\n\s+run: pnpm test:harness\n/)
+  })
+
   it('pins every action to a commit and keeps no token in the checkout', () => {
     const uses = [...workflow.matchAll(/uses: (\S+)/g)].map((match) => match[1]!)
     expect(uses.length).toBeGreaterThan(0)

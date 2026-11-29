@@ -29,5 +29,8 @@ jobs:
       - name: Chromium for browser and SSR tests
         run: pnpm test:install --with-deps
       - run: pnpm check
+      # It proves the gate itself, which changes rarely: once per merge to main is enough, and
+      # pull requests save its four to five minutes.
       - name: Every check still fails on a seeded regression
+        if: github.event_name == 'push'
         run: pnpm test:harness
