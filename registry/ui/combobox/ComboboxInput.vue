@@ -6,8 +6,9 @@ import {
   injectListboxRootContext,
   ComboboxInput as RekaComboboxInput,
   ComboboxTrigger,
+  injectFieldRootContext,
 } from 'reka-ui'
-import { computed, inject, ref, useAttrs, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, useAttrs, watch } from 'vue'
 import { Icon } from '@/lib/icon'
 import { cn } from '@/lib/utils/utils'
 import { comboboxKey } from './Combobox.vue'
@@ -37,9 +38,34 @@ const props = withDefaults(defineProps<ComboboxInputProps>(), {
 })
 const search = defineModel<string>({ default: '' })
 const attrs = useAttrs()
+const anchor = ref<{ $el: HTMLElement }>()
+// Inside a Reka field (form's FormField) the field names and describes the input, and it registers
+// as the field's control, so the label follows a caller's own id.
+const fieldContext = injectFieldRootContext(null)
+const isInvalid = computed(() => props.invalid || !!fieldContext?.invalid.value)
+const fieldId = () => (attrs.id as string | undefined) ?? fieldContext?.fieldId.value
+function fieldAttrs() {
+  if (!fieldContext) return {}
+  const join = (own: unknown, ids: string | undefined) =>
+    [own, ids].filter(Boolean).join(' ') || undefined
+  return {
+    id: fieldId(),
+    'aria-labelledby': join(attrs['aria-labelledby'], fieldContext.labelId.value),
+    'aria-describedby': join(attrs['aria-describedby'], fieldContext.describedBy.value),
+  }
+}
+let unregister: (() => void) | undefined
+onMounted(() => {
+  unregister = fieldContext?.registerControl({
+    id: fieldId,
+    element: () => anchor.value?.$el.querySelector('input'),
+    getValue: () => search.value,
+  })
+})
+onBeforeUnmount(() => unregister?.())
 // `invalid` wins; otherwise a form library's own aria-invalid is kept.
 const ariaInvalid = computed(() =>
-  props.invalid ? 'true' : (attrs['aria-invalid'] as 'true' | 'false' | undefined),
+  isInvalid.value ? 'true' : (attrs['aria-invalid'] as 'true' | 'false' | undefined),
 )
 
 const root = injectComboboxRootContext()
@@ -97,12 +123,13 @@ watch(
 
 <template>
   <ComboboxAnchor
+    ref="anchor"
     data-slot="combobox-input"
     :data-disabled="disabled ? '' : undefined"
-    :class="cn(comboboxInputVariants({ size: props.size, invalid: props.invalid }), props.class)"
+    :class="cn(comboboxInputVariants({ size: props.size, invalid: isInvalid }), props.class)"
   >
     <RekaComboboxInput
-      v-bind="{ ...$attrs, ...activeOption }"
+      v-bind="{ ...$attrs, ...fieldAttrs(), ...activeOption }"
       :model-value="text"
       :display-value="label"
       :placeholder="props.placeholder"

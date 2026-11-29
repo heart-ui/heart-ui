@@ -1,0 +1,18 @@
+{
+  "name": "form",
+  "type": "registry:ui",
+  "title": "Form",
+  "description": "Validates a page's state through any Standard Schema library on submit, blur, change and debounced input; shows each error under its field, wires ids, aria-describedby and the invalid state to the control through Reka's Field, and submits the schema's output.",
+  "dependencies": ["reka-ui@2.11.0", "@vueuse/core@15.1.0"],
+  "registryDependencies": ["utils", "label"],
+  "files": [
+    "Form.vue",
+    "FormField.vue",
+    "FormLabel.vue",
+    "FormDescription.vue",
+    "FormMessage.vue",
+    "form.ts",
+    "index.ts"
+  ],
+  "meta": { "version": "0.1.0", "tier": 2 }
+}

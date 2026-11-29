@@ -5,6 +5,7 @@ import {
   SelectIcon,
   SelectTrigger as RekaSelectTrigger,
   SelectValue,
+  injectFieldRootContext,
 } from 'reka-ui'
 import { computed, inject, nextTick, ref, useAttrs, watch } from 'vue'
 import { fireFormEvents } from '@/lib/form-control'
@@ -29,6 +30,9 @@ const props = withDefaults(defineProps<SelectTriggerProps>(), {
   class: undefined,
 })
 const attrs = useAttrs()
+// Reka's trigger takes its id and ARIA from a Reka field (form's FormField); its look follows too.
+const fieldContext = injectFieldRootContext(null)
+const isInvalid = computed(() => props.invalid || !!fieldContext?.invalid.value)
 // `invalid` wins; otherwise a form library's own aria-invalid is kept.
 const ariaInvalid = computed(() =>
   props.invalid ? 'true' : (attrs['aria-invalid'] as 'true' | 'false' | undefined),
@@ -86,7 +90,7 @@ function autofill(event: Event) {
     <RekaSelectTrigger
       v-bind="$attrs"
       :aria-invalid="ariaInvalid"
-      :class="cn(selectTriggerVariants({ size: props.size, invalid: props.invalid }), props.class)"
+      :class="cn(selectTriggerVariants({ size: props.size, invalid: isInvalid }), props.class)"
     >
       <SelectValue :placeholder="props.placeholder" class="truncate" />
       <SelectIcon as-child>

@@ -135,6 +135,7 @@ pull request.
 | Parts sharing state through a provided context, including a fix to a Reka root context the primitive leaves stale (the image's name relayed to the fallback; the loading status reset when the last image goes) | `avatar` |
 | One slot rendered in two places (a desktop `nav`, and a `drawer` below 768 px) under a context provided again for the second copy; a breakpoint read in code by a `ResizeObserver` on the element CSS hides, never `matchMedia` or a length literal | `sidebar` |
 | Layout state that switches panes below 768 px (`v-model:open`), with focus handed to the pane that appears on a change or a resize | `list-detail` |
+| A control that joins Reka's `FieldRoot` when one encloses it (`injectFieldRootContext(null)`, `registerControl`): the field's id unless the caller set one, its label and description ids merged after the caller's `aria-*`, and `invalid` from the field | `input` (with `form`'s `FormField`) |
 
 ## Checks
 

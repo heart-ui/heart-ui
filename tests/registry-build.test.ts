@@ -44,6 +44,7 @@ describe('registry:build', () => {
         'drawer',
         'dropdown-menu',
         'empty-state',
+        'form',
         'form-control',
         'icon',
         'input',

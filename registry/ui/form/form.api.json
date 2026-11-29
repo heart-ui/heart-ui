@@ -1,0 +1,132 @@
+{
+  "name": "form",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Form",
+      "props": [
+        {
+          "name": "state",
+          "type": "T",
+          "required": true,
+          "description": "The page's reactive state; the form reads it and never writes it."
+        },
+        {
+          "name": "schema",
+          "type": "StandardSchemaV1<unknown, O>",
+          "required": false
+        },
+        {
+          "name": "validate",
+          "type": "((state: T) => FormError<FormErrorName<T>>[] | Promise<FormError<FormErrorName<T>>[]>)",
+          "required": false,
+          "description": "Extra checks (cross-field, server); their errors join the schema's."
+        },
+        {
+          "name": "validateOn",
+          "type": "FormValidateOn[]",
+          "required": false,
+          "default": "['blur', 'change', 'input']"
+        },
+        {
+          "name": "onSubmit",
+          "type": "((event: FormSubmitEvent<O>) => void | Promise<void>)",
+          "required": false,
+          "description": "Bound as `@submit`; awaited, so `loading` stays true while it runs."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "error",
+          "payload": "FormError<FormErrorName<T>>[]"
+        }
+      ]
+    },
+    {
+      "name": "FormDescription",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "FormField",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "The state key or dotted path whose errors this field shows."
+        },
+        {
+          "name": "errorPattern",
+          "type": "RegExp",
+          "required": false,
+          "description": "Also shows errors whose name matches, for a control that edits an array (`items.0.qty`)."
+        },
+        {
+          "name": "eagerValidation",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Validates on input before the field's first blur."
+        },
+        {
+          "name": "validateOnInputDelay",
+          "type": "number",
+          "required": false,
+          "default": "300",
+          "description": "How long input waits before it validates, in milliseconds."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "FormLabel",
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "requiredLabel",
+          "type": "string",
+          "required": false,
+          "default": "'required'",
+          "description": "Read by screen readers in place of the required marker."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "FormMessage",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
