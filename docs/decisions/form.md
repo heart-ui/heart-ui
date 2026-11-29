@@ -155,6 +155,6 @@ and a server render.
 
 The maintainer chose the recommendation, 2026-11-29: `form` builds on a
 thin in-house layer on Standard Schema, shipped as source with the item.
-P2-19 builds the five additions listed above, each with tests. P2-19 follows Nuxt UI's form
-(above) where it fits. Regle is the fallback if the layer runs well past
+P2-19 builds the six parts listed above, each with tests, following Nuxt
+UI's form where it fits. Regle is the fallback if the layer runs well past
 about 500 lines.
