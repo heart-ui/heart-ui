@@ -7,7 +7,7 @@ import {
   demoFiles,
   demoStates,
   registryDir,
-  themeNames,
+  visualThemes,
   visualWidths,
 } from '../../demo-files'
 
@@ -22,7 +22,7 @@ const primary500 = (theme: string) => {
 
 for (const { kind, name } of demoFiles()) {
   for (const state of demoStates(kind, name)) {
-    for (const theme of themeNames()) {
+    for (const theme of visualThemes(kind)) {
       for (const mode of ['light', 'dark'] as const) {
         for (const width of visualWidths[kind]) {
           const title = [`${kind}/${name}`, ...(kind === 'ui' ? [] : [state]), theme, mode, width]
