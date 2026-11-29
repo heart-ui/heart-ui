@@ -23,7 +23,7 @@ blocks, agent surface, benchmark.
 
 ### P2-02 Form decision record
 
-- Status: todo
+- Status: review
 - Owner: agent drafts, human decides
 - Depends on: P1-21
 - Deliver: `docs/decisions/form.md` comparing TanStack Form, vee-validate,

@@ -33,7 +33,7 @@ Confirm each Reka UI primitive's current API in its docs before building.
 | --- | --- | --- | --- |
 | `popover` | Reka Popover | Trigger, Content, Close | Content `side`, `align`. |
 | `combobox` | Reka Combobox | Input, Content, Item, Group, Empty | `size`, `invalid`. Client filtering by default; `filter` prop disables it for async lists. |
-| `form` | Decided in task P2-01 | Field, Label, Description, Message | Validation through any Standard Schema library. Wires `invalid`, ids, and `aria-describedby` to the control. |
+| `form` | In-house layer on Standard Schema ([decision](../decisions/form.md)) | Field, Label, Description, Message | Validation through any Standard Schema library. Wires `invalid`, ids, and `aria-describedby` to the control. |
 | `table` | Native `table` | Header, Body, Row, Head, Cell, Caption | `size` sets row density. Scrolls inside its own container. |
 | `pagination` | Reka Pagination | none | `total`, `pageSize`, `v-model:page`. |
 | `avatar` | Reka Avatar | Image, Fallback | `size`. Image `src` and `alt` required; Fallback `delayMs`. |
