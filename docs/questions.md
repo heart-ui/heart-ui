@@ -819,3 +819,22 @@ Gaps and conflicts found while building. Format in
   the 16rem sidebar a third of a 768 px window is too narrow for an
   activity feed or a chart. Worth a line in layout-rules.md (Responsive)
   if it holds. Decided by the agent (delegated).
+
+- 2026-11-29 P2-19: the form decision record (P2-02) plans a field context
+  of our own that each control reads, but Reka UI 2.11.0 (pinned) ships
+  `Field` and `Form` primitives (marked Alpha) whose `Checkbox` and
+  `Select` already read a `FieldRoot`. Chose: `FormField` renders Reka's
+  `FieldRoot` (no `name`, so Reka's hidden inputs stay off) with `invalid`
+  from our errors, and `FormLabel`, `FormDescription` and `FormMessage`
+  render `FieldLabel`, `FieldDescription` and `FieldError`; `input`,
+  `textarea` and `combobox` join the field through
+  `injectFieldRootContext`. The Standard Schema layer stays ours, since
+  Reka's `Form` has no schema support and submits raw values. The field
+  hears blur, input and change from native events bubbling to it rather
+  than an event bus. Why: Constitution I (ids and ARIA come from Reka).
+  The user chose it when asked.
+  Open: `switch` and `radio-group` don't join a Reka field in 2.11 (Reka
+  v3 adds it); they bind the slot's `field` until then. `checkbox` joins
+  but has no invalid look. The demo validates with `validate`, not a
+  schema library, since adding valibot or zod as a dev dependency needs
+  approval (proposed in the PR).

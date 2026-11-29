@@ -1,7 +1,7 @@
 ---
 type: gotcha
 title: Registry item gotchas
-description: Import paths, tailwind-merge and token utilities, loading and disabled states, Playwright clicks, Reka Dialog events, attrs tracking, vertical rules.
+description: Import paths, tailwind-merge and token utilities, loading and disabled states, Playwright clicks, Reka Dialog events, attrs tracking, Reka Field, vertical rules.
 ---
 
 # Registry item gotchas
@@ -39,3 +39,5 @@ description: Import paths, tailwind-merge and token utilities, loading and disab
 - **`wrap-break-word` breaks a long word only in a block host.** `overflow-wrap: break-word` doesn't lower an element's min-content width, so a table cell, grid track or flex item that sizes from min-content grows to the whole word and the region widens. Use `wrap-anywhere` for text a user can supply (a pasted search, a URL), and test it in a table cell and a grid held to a fixed width, not only in a plain `div` (`empty-state`, `breadcrumb`).
 - **Router links cancel every click, and compiled slots don't rerender children.** `RouterLink` and `NuxtLink` call `preventDefault()` before a parent's `onClick` merged onto them by `asChild` runs, so a handler that checks `defaultPrevented` never acts; check modifier keys and `button` instead (`sidebar`). `useAttrs()` isn't reactive, and a compiled template's slots are stable, so a child that reads a parent's attribute through a context never rerenders when it changes; copy it into a ref in `onBeforeUpdate`. A render-function test hides this unless its slots carry `_: 1` (and return arrays).
 - **A layout renders the page's `main`; galleries and the harness must not.** Both playgrounds and `mountDemo` wrap a demo in `main`, which nests a second one around a layout (axe `landmark-main-is-top-level`); they pick a `div` for layouts through `demoKind` in `apps/gallery-rules.ts`. A layout demo's page is fixed text when the layout renders no data states: a `v-for` over imported fixtures is a data region to `heart-ui audit` (A5) and needs empty, loading and error (`app-shell`).
+- **Reka 2.11's `Field` (Alpha) is what `form` builds on.** `FieldRoot` given a `name` hands it to `SelectRoot` and `CheckboxRoot` as their form name, so they render Reka's hidden input; `FormField` passes none. `FieldError` sits in `Presence` and stays mounted a moment after it hides, so `FormMessage` also gates on the error. Reka copies a `[for=id]` label into `CheckboxRoot`'s `aria-label`, so a checkbox in a field takes the slot's `field.id` and no `FormLabel`. A Heart control joins a field with `injectFieldRootContext(null)` and `registerControl` (`input`).
+- **A property read on `useAttrs()` is tracked, even from another component's render.** Vue 3.5's attrs proxy tracks `get` and `updateProps` triggers it, so Reka's `FieldLabel` follows `attrs.id` read through a control's `registerControl({ id })` with no mirror (`form`'s "only the control re-renders" test). A mirror is for `in` or spread, as above.

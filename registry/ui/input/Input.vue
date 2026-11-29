@@ -1,6 +1,17 @@
 <script setup lang="ts">
 import type { ClassValue } from 'clsx'
-import { Comment, computed, Fragment, ref, useAttrs, useSlots, type VNode } from 'vue'
+import { injectFieldRootContext } from 'reka-ui'
+import {
+  Comment,
+  computed,
+  Fragment,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useAttrs,
+  useSlots,
+  type VNode,
+} from 'vue'
 import { cn } from '@/lib/utils/utils'
 import { inputVariants, type InputVariants } from './input.variants'
 
@@ -24,9 +35,25 @@ const focused = ref(false)
 const readonly = computed(() =>
   [attrs.readonly, attrs.readOnly].some((value) => value != null && value !== false),
 )
+// Inside a Reka field (form's FormField) the field names and describes the input, and it registers
+// as the field's control, so the label follows a caller's own id.
+const fieldContext = injectFieldRootContext(null)
+const isInvalid = computed(() => props.invalid || !!fieldContext?.invalid.value)
+const fieldId = () => (attrs.id as string | undefined) ?? fieldContext?.fieldId.value
+const join = (own: unknown, ids: string | undefined) =>
+  [own, ids].filter(Boolean).join(' ') || undefined
+let unregister: (() => void) | undefined
+onMounted(() => {
+  unregister = fieldContext?.registerControl({
+    id: fieldId,
+    element: () => field.value,
+    getValue: () => model.value,
+  })
+})
+onBeforeUnmount(() => unregister?.())
 // `invalid` wins; otherwise a form library's own aria-invalid is kept.
 const ariaInvalid = computed(() =>
-  props.invalid ? 'true' : (attrs['aria-invalid'] as 'true' | 'false' | undefined),
+  isInvalid.value ? 'true' : (attrs['aria-invalid'] as 'true' | 'false' | undefined),
 )
 
 // A slot whose content renders nothing (a `v-if` that is off, an empty fragment) gets no wrapper
@@ -73,7 +100,7 @@ function focusField(event: MouseEvent) {
     :data-disabled="disabled ? '' : undefined"
     :data-readonly="readonly ? '' : undefined"
     :data-focused="focused && !disabled ? '' : undefined"
-    :class="cn(inputVariants({ size, invalid }), props.class)"
+    :class="cn(inputVariants({ size, invalid: isInvalid }), props.class)"
     @mousedown="keepFocus"
     @click="focusField"
   >
@@ -85,9 +112,12 @@ function focusField(event: MouseEvent) {
       <slot name="leading" />
     </span>
     <input
+      :id="fieldId()"
       ref="field"
       v-bind="$attrs"
       v-model="model"
+      :aria-labelledby="join(attrs['aria-labelledby'], fieldContext?.labelId.value)"
+      :aria-describedby="join(attrs['aria-describedby'], fieldContext?.describedBy.value)"
       :disabled="disabled"
       :aria-invalid="ariaInvalid"
       class="h-full min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-subtle-foreground disabled:cursor-not-allowed"
