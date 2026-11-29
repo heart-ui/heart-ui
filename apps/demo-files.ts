@@ -34,6 +34,14 @@ export function themeNames(registry = registryDir) {
     .map((file) => file.slice(0, -'.json'.length))
 }
 
+/**
+ * The themes a demo is screenshotted in. A layout only arranges components whose own baselines
+ * cover every theme, so it is shot in the default theme: its arrangement is the same in each.
+ */
+export function visualThemes(kind: DemoKind, registry = registryDir) {
+  return kind === 'layouts' ? ['default'] : themeNames(registry)
+}
+
 /** The states a demo is screenshotted and server-rendered in (see statesFor). */
 export function demoStates(kind: DemoKind, name: string, registry = registryDir) {
   if (kind === 'ui') return statesFor(kind, undefined)

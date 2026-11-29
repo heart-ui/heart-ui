@@ -107,7 +107,8 @@ the first six.
 2. Browser test covers each variant, each state, and full keyboard use.
 3. axe reports zero violations for every demo state.
 4. Visual baselines exist for all preset themes in light and dark; blocks
-   and layouts at 375, 768, and 1280 px.
+   and layouts at 375, 768, and 1280 px. Layouts use the default theme
+   only: their components' baselines cover the others.
 5. The demo renders under Nuxt SSR with no hydration warning.
 6. `item.json` validates and the registry build includes the item.
 7. `<name>.md` follows [templates/component-spec.md](templates/component-spec.md)
