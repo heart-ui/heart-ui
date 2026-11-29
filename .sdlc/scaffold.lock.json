@@ -13,12 +13,12 @@
     },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
-      "sha256": "a2b76a197c479b76c681cedc22efab06de149221e7fc2552a533eb59e214dfc0",
+      "sha256": "07a8d89c03c6b9d12e4a9f274c480601010840f8ed5213c309b51c599bb26907",
       "template": "templates/project/ci/invariants.py"
     },
     ".github/workflows/sdlc-invariants.yml": {
       "class": "seeded",
-      "sha256": "6a7839bbe969d68172b584102f6a162f6750eb6ee4505e38c86db3522c3f24e4",
+      "sha256": "380397409b7aba5c35b3ab280573e3cae79a8d37f94bbea0547cb9ae191900a7",
       "template": "builtin:invariants"
     },
     ".claude/rules/sdlc.md": {
