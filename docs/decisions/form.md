@@ -53,23 +53,53 @@ one test: the submitted values weren't trimmed.
   `Description` and `Message` can wire ids, `invalid` and
   `aria-describedby` directly, with no adapter between them.
 
-What P2-19 then has to build on top of the spike, each with tests:
+### Prior art: Nuxt UI's form
 
-1. Field-level validation on blur and on submit (the layout rules ask for
-   both): run the schema and keep only issues whose path starts with the
-   field.
-2. Nested and array paths: join `issue.path` keys (`address.city`,
-   `items.0.qty`).
-3. `touched` and `dirty` per field, `reset()`, and focus on the first
-   invalid field after a failed submit.
-4. Errors typed by the schema's input keys (the spike's one type gap).
-5. A pending flag while an async check runs, so the submit button can
-   show it.
+Nuxt UI (v4.13.1, MIT) made the same call. Its `UForm` is an in-house
+layer on Standard Schema with no form library (`Form.vue`, `FormField.vue`,
+`useFormField.ts`, `utils/form.ts`: about 900 lines, nested forms
+included). Nuxt UI is the closest Vue precedent, so P2-19 takes these
+choices from it:
 
-**The cost:** we own the edge cases a library has already met: race
-conditions between overlapping async checks, deep paths and field arrays.
-If P2-19 finds that growing past about 200 lines, that is the signal to
-switch.
+| Concern | How Nuxt UI does it | For Heart UI |
+| --- | --- | --- |
+| State | The page owns a reactive `state` object, passed as a prop; inputs bind to it with `v-model`. The form never copies it | Same: `form` takes `state` and a `schema` |
+| Error identity | Each issue's `path` joined with dots (`address.city`, `items.0.qty`) is the error `name`. A field matches by `name`, or by an `errorPattern` RegExp for array controls | Same |
+| Field-level validation | Runs the whole schema, keeps only the targeted field's errors, and leaves the other fields' errors as they were | Same: one schema, no per-field rules |
+| When to validate | Always on submit. On `blur` and `change` by default. On `input` only after the field has blurred once (`eagerValidation` overrides), debounced 300 ms; the input is tracked at once and only validation waits | Same timing; matches layout-rules ("validate on blur and on submit") and avoids errors while someone is still typing |
+| Async races | An `epoch` counter for full validations and a run counter per field; a result that finishes after a newer run is dropped | Same: the case our spike didn't cover |
+| Submit | Validates, then emits `submit` with the schema's **output** (`transform`, on by default). On failure it emits `error` with each error's input id | Same, and focus the first invalid control (an error carries its input's id) |
+| Busy state | `loadingAuto` disables the form while an async `submit` handler runs | A `loading` flag the submit button reads; disabling every input drops focus, so leave that opt-in |
+| Dirty after submit | `clearDirty` keeps fields edited *during* an async submit dirty | Same |
+| Field wiring | `FormField` makes ids `<id>-label`, `-description`, `-hint`, `-help` and `-error`. The input gets `aria-invalid` and an `aria-describedby` listing those that render. An error replaces the help text | Same ids. Heart controls already take `invalid` and `id` (`input` reference), so `FormField` provides them through a context the controls read |
+| Inputs talk to the form | Each input calls `useFormField()`. It injects the field and form, emits `blur`, `input` and `change` on a form event bus, and provides `undefined` to its children so a nested control doesn't report twice | A plain provide/inject with callback functions; no `@vueuse/core` (no new dependency) |
+| Server and cross-field errors | An optional `validate(state)` beside `schema`, plus `setErrors()`, `getErrors()` and `clear()` on the exposed API | Same; server errors are the common case |
+| Native checks | `submit()` calls `reportValidity()` first | Same |
+| Gotcha | `toRaw(schema)` before validating: Zod 4.5 throws when its schema reaches it as a Vue proxy | Same |
+
+Left out of P2-19 on purpose: nested forms (`nested` with a `name` path,
+attach and detach over the bus), which are most of Nuxt UI's extra lines.
+Add them when a block needs one. The custom-validate support for
+Superstruct is also left out, since Standard Schema covers it.
+
+What P2-19 builds, each with tests:
+
+1. `form`: `state`, `schema`, optional `validate`, submit with the
+   schema's output, an `error` event, focus on the first invalid control,
+   and `loading`.
+2. Validation timing as above: submit, blur and change, then input after
+   the first blur, debounced. Stale async results are dropped.
+3. Dotted error paths and `errorPattern` for array fields.
+4. `dirty`, `touched` and `blurred` per field, and `setErrors`, `getErrors`
+   and `clear` for server errors.
+5. `Field`, `Label`, `Description` and `Message`, which wire ids,
+   `invalid` and `aria-describedby` into the controls through a context.
+6. Errors typed by the schema's input keys (the spike's one type gap).
+
+**The cost:** we own the edge cases a library has already met. Nuxt UI
+shows the shape and the size. Without nested forms, expect about 400–500
+lines across the parts. If P2-19 runs well past that, or keeps finding
+race bugs, that is the signal to switch.
 
 **Second choice: Regle.** It is the only library that met every check.
 It costs 20.7 kB and depends mostly on one maintainer.
@@ -125,5 +155,6 @@ and a server render.
 
 The maintainer chose the recommendation, 2026-11-29: `form` builds on a
 thin in-house layer on Standard Schema, shipped as source with the item.
-P2-19 builds the five additions listed above, each with tests. Regle is
-the fallback if the layer outgrows about 200 lines.
+P2-19 builds the five additions listed above, each with tests. P2-19 follows Nuxt UI's form
+(above) where it fits. Regle is the fallback if the layer runs well past
+about 500 lines.
