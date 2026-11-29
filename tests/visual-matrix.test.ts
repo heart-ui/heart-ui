@@ -1,10 +1,17 @@
-// The visual matrix covers every preset theme, in both modes, at each kind's widths, and each
-// block and layout state.
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+// The visual matrix covers every preset theme (layouts: the default theme), in both modes, at each
+// kind's widths, and each block and layout state.
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { baselineName, demoFiles, demoStates, themeNames, visualWidths } from '../apps/demo-files'
+import {
+  baselineName,
+  demoFiles,
+  demoStates,
+  themeNames,
+  visualThemes,
+  visualWidths,
+} from '../apps/demo-files'
 
 const visual = join(import.meta.dirname, '../apps/playground-vite/visual')
 
@@ -20,21 +27,28 @@ describe('visual matrix covers every theme', () => {
     ])
   })
 
-  it('has a baseline per demo, state, theme, mode and width', () => {
-    const missing: string[] = []
+  it('shoots layouts in the default theme only', () => {
+    expect(visualThemes('layouts')).toEqual(['default'])
+    expect(visualThemes('ui')).toEqual(themeNames())
+    expect(visualThemes('blocks')).toEqual(themeNames())
+  })
+
+  it('has exactly the baselines the matrix names', () => {
+    const named = new Set<string>()
     for (const { kind, name } of demoFiles()) {
       for (const state of demoStates(kind, name)) {
-        for (const theme of themeNames()) {
+        for (const theme of visualThemes(kind)) {
           for (const mode of ['light', 'dark'] as const) {
             for (const width of visualWidths[kind]) {
-              const file = baselineName({ kind, name, state, theme, mode, width })
-              if (!existsSync(join(visual, '__screenshots__', file))) missing.push(file)
+              named.add(baselineName({ kind, name, state, theme, mode, width }))
             }
           }
         }
       }
     }
-    expect(missing).toEqual([])
+    const files = new Set(readdirSync(join(visual, '__screenshots__')))
+    expect([...named].filter((file) => !files.has(file))).toEqual([])
+    expect([...files].filter((file) => !named.has(file))).toEqual([])
   })
 
   it('names ui baselines as before and block baselines with their state', () => {
