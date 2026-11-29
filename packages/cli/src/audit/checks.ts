@@ -602,6 +602,10 @@ const namedByContent = new Set([
 ])
 const fields = new Set(['Input', 'Textarea', 'SelectTrigger', 'input', 'textarea', 'select'])
 const labelledByContent = new Set(['Checkbox', 'Switch', 'RadioGroupItem'])
+const fieldControls = new Set(['Input', 'Textarea', 'SelectTrigger', 'ComboboxInput'])
+// `<Input>` is Heart's and `<input>` the native element, so case decides here, not htmlTags.
+const isFieldControl = (element: Element) =>
+  /[A-Z-]/.test(element.tag) && fieldControls.has(componentName(element.tag))
 const isLabel = (element: Element) =>
   element.tag === 'label' || componentName(element.tag) === 'Label'
 
@@ -638,6 +642,43 @@ function a7(ctx: Context): Finding[] {
     )
   }
   const inLabel = ancestorCheck(isLabel)
+  // FormField is Reka's Field: its FormLabel names, by the field's one id, the one Heart control
+  // that takes it. A native control never takes it, and a nested FormField is a field of its own.
+  const nearestField = new Map<Element, Element | null>()
+  const fieldOf = (element: Element): Element | null => {
+    const parent = element.parent
+    if (!parent) return null
+    let found = nearestField.get(parent)
+    if (found === undefined) {
+      found = componentName(parent.tag) === 'FormField' ? parent : fieldOf(parent)
+      nearestField.set(parent, found)
+    }
+    return found
+  }
+  const labelledFields = new Set<Element>()
+  const controlsIn = new Map<Element, number>()
+  for (const element of all) {
+    const name = componentName(element.tag)
+    const field = fieldOf(element)
+    if (!field) continue
+    if (name === 'FormLabel') labelledFields.add(field)
+    else if (isFieldControl(element)) {
+      // A v-else branch renders instead of the one before it; a v-for renders several controls,
+      // and only the first takes the field's id.
+      if (directive(element, 'v-else') || directive(element, 'v-else-if')) continue
+      let repeated = false
+      for (let at: Element | null = element; at && at !== field; at = at.parent) {
+        if (directive(at, 'v-for')) repeated = true
+      }
+      controlsIn.set(field, (controlsIn.get(field) ?? 0) + (repeated ? 2 : 1))
+    }
+  }
+  const inLabelledField = (element: Element) => {
+    const field = fieldOf(element)
+    return (
+      isFieldControl(element) && !!field && labelledFields.has(field) && controlsIn.get(field) === 1
+    )
+  }
   const findings: Finding[] = []
   for (const element of all) {
     const name = isNative(element) ? element.tag : componentName(element.tag)
@@ -649,7 +690,7 @@ function a7(ctx: Context): Finding[] {
     else if (labelledByContent.has(name)) named = hasText(element) || labelled(element)
     else if (fields.has(name)) {
       if (element.tag === 'input' && stringValue(element, 'type') === 'hidden') continue
-      named = labelled(element)
+      named = labelled(element) || inLabelledField(element)
       need = 'pair it with a Label (for → id) or add aria-label'
     }
     if (!named) {

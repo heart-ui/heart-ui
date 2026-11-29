@@ -838,3 +838,14 @@ Gaps and conflicts found while building. Format in
   but has no invalid look. The demo validates with `validate`, not a
   schema library, since adding valibot or zod as a dev dependency needs
   approval (proposed in the PR).
+
+- 2026-11-29 P2-24: the layout catalog says a `steps` prop turns
+  `form-page` into a wizard, but `stepper` is Phase 3 (P3-05) and no doc
+  says who owns the current step or where the form element goes. Chose:
+  `steps` (titles) and a 1-based `step` that the page owns; the layout
+  draws a non-interactive ordered list (`aria-current="step"`, named by
+  `stepsLabel`) and moves focus to the current step when `step` changes.
+  The layout renders no `form`: the page wraps `FormPage` in `Form`, so
+  the footer's submit button belongs to it. `meta.states` leaves out
+  `empty`, since a create form's blank fields are its normal view.
+  Decided by the agent (delegated).

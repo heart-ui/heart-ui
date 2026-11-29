@@ -578,6 +578,71 @@ const { data: actions } = useActions()
     expect((await checks(spaced, 'y.ts')).A6?.pass).toBe(false)
   })
 
+  it('A7 counts a FormLabel in the same FormField as the control’s name', async () => {
+    const labelled = `<FormField name="email">
+        <div><FormLabel required>Email</FormLabel></div>
+        <Input v-model="account.email" />
+      </FormField>
+      <form-field name="plan">
+        <form-label>Plan</form-label>
+        <Select v-model="account.plan"><SelectTrigger /></Select>
+      </form-field>`
+    expect((await checks(screen('', labelled))).A7?.pass).toBe(true)
+
+    const unlabelled = `<FormField name="email">
+        <Input v-model="account.email" />
+        <FormDescription>Email</FormDescription>
+      </FormField>`
+    expect((await checks(screen('', unlabelled))).A7?.pass).toBe(false)
+  })
+
+  it.each([
+    [
+      'a native control, which never takes the field’s id',
+      '<FormField name="email"><FormLabel>Email</FormLabel><input v-model="email" /></FormField>',
+    ],
+    [
+      'the second of two controls in one field',
+      '<FormField name="range"><FormLabel>Price</FormLabel><Input v-model="min" /><Input v-model="max" /></FormField>',
+    ],
+    [
+      'a control whose only FormLabel is in a nested FormField',
+      `<FormField name="outer">
+        <Input v-model="outer" />
+        <FormField name="inner"><FormLabel>Inner</FormLabel><Input v-model="inner" /></FormField>
+      </FormField>`,
+    ],
+    [
+      'controls a v-for repeats',
+      '<FormField name="tags"><FormLabel>Tags</FormLabel><div v-for="tag in tags" :key="tag.id"><Input v-model="tag.value" /></div></FormField>',
+    ],
+    [
+      'an Input beside a ComboboxInput, which takes the id too',
+      '<FormField name="city"><FormLabel>City</FormLabel><Combobox v-model="city"><ComboboxInput /></Combobox><Input v-model="zip" /></FormField>',
+    ],
+  ])('A7 does not count a FormLabel as the name of %s', async (_, markup) => {
+    expect((await checks(screen('', markup))).A7?.pass).toBe(false)
+  })
+
+  it('A7 counts v-if and v-else controls in one field as one', async () => {
+    const markup = `<FormField name="amount">
+        <FormLabel>Amount</FormLabel>
+        <Input v-if="simple" v-model="amount" />
+        <Input v-else-if="currency" v-model="amount" type="number" />
+        <Textarea v-else v-model="amount" />
+      </FormField>`
+    expect((await checks(screen('', markup))).A7?.pass).toBe(true)
+  })
+
+  it('A7 stays bounded over deeply nested FormFields', async () => {
+    const depth = 120
+    const markup = `${'<FormField><FormLabel>x</FormLabel><div>'.repeat(depth)}<Input v-model="x" />${'</div></FormField>'.repeat(depth)}`
+    const nested = screen('', markup.repeat(20))
+    const start = performance.now()
+    await checks(nested)
+    expect(performance.now() - start).toBeLessThan(5000)
+  })
+
   it('AC-007 A7 resolves lowercase single-word components', async () => {
     expect((await checks(screen('', '<checkbox v-model="all" />'))).A7?.pass).toBe(false)
     expect((await checks(screen('', '<checkbox v-model="all">All</checkbox>'))).A7?.pass).toBe(true)

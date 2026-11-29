@@ -28,6 +28,7 @@ describe('layout demos', () => {
     expect(layouts.map((entry) => entry.name).sort()).toEqual([
       'app-shell',
       'dashboard',
+      'form-page',
       'list-detail',
       'list-filters',
     ])
