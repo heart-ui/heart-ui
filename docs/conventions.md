@@ -35,6 +35,7 @@ tasks/               Build plan
 | Build | Vite; `tsdown` for Node packages |
 | Styling | Tailwind CSS v4, CSS-first config |
 | Class helpers | `class-variance-authority`, `clsx`, `tailwind-merge` |
+| Composition utilities | `@vueuse/core`, for items that need it (event bus, debounce, observers); the item names it in `item.json` `dependencies` |
 | Unit tests | Vitest |
 | Browser tests | Vitest browser mode on Playwright |
 | Accessibility tests | `axe-core` inside browser tests |

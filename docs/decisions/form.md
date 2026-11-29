@@ -72,10 +72,15 @@ choices from it:
 | Busy state | `loadingAuto` disables the form while an async `submit` handler runs | A `loading` flag the submit button reads; disabling every input drops focus, so leave that opt-in |
 | Dirty after submit | `clearDirty` keeps fields edited *during* an async submit dirty | Same |
 | Field wiring | `FormField` makes ids `<id>-label`, `-description`, `-hint`, `-help` and `-error`. The input gets `aria-invalid` and an `aria-describedby` listing those that render. An error replaces the help text | Same ids. Heart controls already take `invalid` and `id` (`input` reference), so `FormField` provides them through a context the controls read |
-| Inputs talk to the form | Each input calls `useFormField()`. It injects the field and form, emits `blur`, `input` and `change` on a form event bus, and provides `undefined` to its children so a nested control doesn't report twice | A plain provide/inject with callback functions; no `@vueuse/core` (no new dependency) |
+| Inputs talk to the form | Each input calls `useFormField()`. It injects the field and form, emits `blur`, `input` and `change` on a form event bus, and provides `undefined` to its children so a nested control doesn't report twice | Same, with `@vueuse/core`'s `useEventBus` and `useDebounceFn` (approved, see below), listed in the item's `dependencies` |
 | Server and cross-field errors | An optional `validate(state)` beside `schema`, plus `setErrors()`, `getErrors()` and `clear()` on the exposed API | Same; server errors are the common case |
 | Native checks | `submit()` calls `reportValidity()` first | Same |
 | Gotcha | `toRaw(schema)` before validating: Zod 4.5 throws when its schema reaches it as a Vue proxy | Same |
+
+`@vueuse/core` is an approved dependency (the maintainer, 2026-11-29: it
+is widely used, and Nuxt UI's form builds on it). It is listed in
+[conventions.md](../conventions.md#toolchain), and an item that uses it
+names it in `item.json` `dependencies`, so the CLI installs it.
 
 Left out of P2-19 on purpose: nested forms (`nested` with a `name` path,
 attach and detach over the bus), which are most of Nuxt UI's extra lines.
