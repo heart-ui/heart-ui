@@ -46,6 +46,7 @@ describe('registry:build', () => {
         'empty-state',
         'form',
         'form-control',
+        'form-page',
         'icon',
         'input',
         'label',

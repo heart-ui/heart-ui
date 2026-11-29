@@ -1,0 +1,51 @@
+{
+  "name": "form-page",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "FormPage",
+      "props": [
+        {
+          "name": "steps",
+          "type": "string[]",
+          "required": false,
+          "default": "[]",
+          "description": "The wizard's step titles, in order; without them the page is one form."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "The current step, from 1."
+        },
+        {
+          "name": "stepsLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Steps'",
+          "description": "Names the list of steps for screen readers."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The record is loading: sets `aria-busy` on the default region."
+        }
+      ],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
