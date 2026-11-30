@@ -859,3 +859,11 @@ Gaps and conflicts found while building. Format in
   leaves out `empty`, as `form-page`. The demo's sidebar marks Settings
   with the `check` icon, since the icon set has no gear yet.
   Decided by the agent (delegated).
+
+- 2026-11-30 P2-26: the layout catalog names `detail-page`'s regions but
+  not how they sit or what the summary holds. Chose: the same arrangement
+  as `dashboard` (summary full width under the header; main two thirds
+  beside the aside from 1024 px), no props but `class`, and all four
+  states, since a record's related data can be empty. The demo is one
+  customer with their orders and activity. Decided by the agent
+  (delegated).
