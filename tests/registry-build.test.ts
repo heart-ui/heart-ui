@@ -58,6 +58,7 @@ describe('registry:build', () => {
         'radio-group',
         'select',
         'separator',
+        'settings',
         'sidebar',
         'skeleton',
         'switch',

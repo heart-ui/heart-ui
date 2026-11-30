@@ -1,0 +1,129 @@
+# Settings
+
+A screen to change independent options grouped by topic: a header, then a
+navigation of topics beside the current topic's options.
+
+## Use when
+
+Users change independent options grouped by topic, such as a workspace's
+details, notifications and billing.
+
+## Avoid when
+
+Users create or edit one record: use `form-page`. A single option or two:
+put them where they apply, or in a `dialog`.
+
+## Regions
+
+| Region | Belongs here |
+| --- | --- |
+| `header` | One `page-header`: the title and an optional description |
+| `nav` | Links to the topics, the current one `aria-current="page"` |
+| `default` | The current topic's options, grouped under `form-section`s |
+
+## Props
+
+```ts
+interface SettingsProps {
+  /** Names the topics' navigation for screen readers. */
+  navLabel?: string
+  /** The topic's values are loading: sets aria-busy on the default region. */
+  loading?: boolean
+  class?: ClassValue
+}
+```
+
+`navLabel` defaults to `Settings`. Pass another name when the page has more
+than one settings area, so the landmark stays distinct from app-shell's
+navigation.
+
+## Data
+
+The layout takes no data. Each topic is a link the page passes, usually to
+its own URL; a `RouterLink` or `NuxtLink` works in its place. Options that
+apply at once (a `switch`) save on change; options that need a Save button
+sit in their own `Form`. Keep to one primary button per view: when a topic
+holds more than one such form, make the other Save buttons `secondary`, or
+give each form its own topic.
+
+## States
+
+- `loading`: skeletons shaped like the options (a label, then a control),
+  and `loading` set so the region is `aria-busy`.
+- `error`: an `alert` saying the settings couldn't load, with a Retry
+  button, in place of the options.
+- `long`: long values and labels wrap inside the column; the page scrolls.
+
+Settings have no empty state: a topic always has options.
+
+## Responsive
+
+- Below 1024 px: the regions stack in the order header, nav, default. Let
+  the links wrap, so the topics take a row or two and never scroll
+  sideways.
+- 1024 px and wider: the nav takes the first quarter of the row and the
+  options the rest, `gap-lg` apart; the nav is on the start side, the right in
+  right-to-left text.
+
+The options are capped at `content-narrow`, aligned to the start. The
+header and the row sit `section-gap` apart. A region with no slot renders
+nothing; the options alone fill the row.
+
+## Keyboard
+
+The topic links are in the tab order before the options. The layout adds no
+keys of its own.
+
+## Built from
+
+Layout containers only: the regions take blocks or components. The nav
+region is a `nav` landmark named by `navLabel`; put the layout in
+`app-shell`'s `default` slot, which is the page's `main`.
+
+## Usage
+
+```vue
+<Settings>
+  <template #header>
+    <h1 class="text-2xl font-semibold">Settings</h1>
+  </template>
+  <template #nav>
+    <ul class="flex flex-wrap gap-gap-sm lg:flex-col">
+      <li v-for="topic in topics" :key="topic.href">
+        <Button as-child :variant="topic.current ? 'secondary' : 'ghost'" class="w-full justify-start">
+          <a :href="topic.href" :aria-current="topic.current ? 'page' : undefined">
+            {{ topic.label }}
+          </a>
+        </Button>
+      </li>
+    </ul>
+  </template>
+  <Switch v-model="weeklySummary">Weekly summary</Switch>
+</Settings>
+```
+
+## Do
+
+```vue
+<!-- The current topic is marked, so screen readers say "current page". -->
+<Settings>
+  <template #nav>
+    <a href="/settings/general" aria-current="page">General</a>
+    <a href="/settings/billing">Billing</a>
+  </template>
+  <Switch v-model="weeklySummary">Weekly summary</Switch>
+</Settings>
+```
+
+## Do not
+
+```vue
+<!-- The nav region is already a nav landmark: a second one inside it is a nested landmark. -->
+<Settings>
+  <template #nav>
+    <nav aria-label="Topics">
+      <a href="/settings/general">General</a>
+    </nav>
+  </template>
+</Settings>
+```

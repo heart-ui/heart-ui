@@ -31,6 +31,7 @@ describe('layout demos', () => {
       'form-page',
       'list-detail',
       'list-filters',
+      'settings',
     ])
   })
 
