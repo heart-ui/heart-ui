@@ -1,0 +1,25 @@
+{
+  "name": "detail-page",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "DetailPage",
+      "props": [],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "summary"
+        },
+        {
+          "name": "main"
+        },
+        {
+          "name": "aside"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
