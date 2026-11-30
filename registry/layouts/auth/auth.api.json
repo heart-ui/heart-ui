@@ -1,0 +1,22 @@
+{
+  "name": "auth",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Auth",
+      "props": [],
+      "slots": [
+        {
+          "name": "brand"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

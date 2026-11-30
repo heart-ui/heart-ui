@@ -867,3 +867,25 @@ Gaps and conflicts found while building. Format in
   states, since a record's related data can be empty. The demo is one
   customer with their orders and activity. Decided by the agent
   (delegated).
+
+- 2026-11-30 P2-27: the layout catalog names `auth`'s regions but not its
+  width, landmarks or states, and `content-narrow` (48 rem) is the only
+  narrow width token. Chose: `Auth` is the whole signed-out screen and
+  renders its own landmarks (`brand` a `header`, `default` the page's
+  `main`, `footer` a `footer`), in one column centered both ways and
+  capped at `max-w-sm` (24 rem, as `dialog`'s `sm` size), since a
+  two-field form at 48 rem reads as stretched. `meta.states` is `error`
+  and `long`: a sign-in form has no empty view and loads nothing.
+  Decided by the agent (delegated).
+
+- 2026-11-30 P2-27: layout-rules.md asks for one `page-header` per
+  screen, but a signed-out screen's title belongs to its form's card.
+  Chose: in `auth` the card's title is the page's `h1` (the job
+  `sign-in-card` takes over), and the screen has no `page-header`.
+  Decided by the agent (delegated).
+
+- 2026-11-30 P2-27: the item anatomy lists one `<Name>.test.ts`, but the
+  `auth` demo carries behaviour of its own (a status per demo state, link
+  touch targets) that review asked to test. Chose: a second browser file,
+  `Auth.demo.test.ts`, beside `Auth.test.ts`, which tests the layout.
+  Decided by the agent (delegated).

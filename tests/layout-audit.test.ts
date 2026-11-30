@@ -27,6 +27,7 @@ describe('layout demos', () => {
   it('include every layout built so far', () => {
     expect(layouts.map((entry) => entry.name).sort()).toEqual([
       'app-shell',
+      'auth',
       'dashboard',
       'detail-page',
       'form-page',
