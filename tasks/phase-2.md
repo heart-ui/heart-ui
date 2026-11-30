@@ -147,7 +147,7 @@ All depend on P2-03 and P2-04.
 | P2-22 | `list-detail` | P2-20 | review |
 | P2-23 | `dashboard` | P2-20 | review |
 | P2-24 | `form-page` | P2-20, P2-19 | review |
-| P2-25 | `settings` | P2-20 | todo |
+| P2-25 | `settings` | P2-20 | review |
 | P2-26 | `detail-page` | P2-20 | todo |
 | P2-27 | `auth` | P2-19 | todo |
 

@@ -1,0 +1,21 @@
+{
+  "name": "settings",
+  "type": "registry:block",
+  "title": "Settings",
+  "description": "A screen to change independent options grouped by topic: a header, then the topics' navigation beside the current topic's options in a narrow column.",
+  "categories": ["layout"],
+  "registryDependencies": ["utils"],
+  "files": ["Settings.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "Users change independent options grouped by topic, such as a workspace's details, notifications and billing.",
+    "avoidWhen": "Users create or edit one record: use form-page. A single option or two: put them where they apply, or in a dialog.",
+    "regions": {
+      "header": "One page-header: the title and an optional description",
+      "nav": "Links to the topics, the current one aria-current=\"page\"; a quarter of the row from 1024 px, above the options below it",
+      "default": "The current topic's options, grouped under form-sections, one column capped at content-narrow"
+    },
+    "data": {},
+    "states": ["loading", "error", "long"]
+  }
+}

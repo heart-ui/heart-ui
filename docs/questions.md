@@ -849,3 +849,13 @@ Gaps and conflicts found while building. Format in
   the footer's submit button belongs to it. `meta.states` leaves out
   `empty`, since a create form's blank fields are its normal view.
   Decided by the agent (delegated).
+
+- 2026-11-30 P2-25: the layout catalog names `settings`' regions but not
+  whether `nav` is a landmark, what it holds, or when it sits beside the
+  options. Chose: the nav region is a `nav` landmark named by `navLabel`
+  (default `Settings`) that takes the page's topic links (no `tabs`, no
+  topics prop); it sits beside the options from 1024 px, as `dashboard`'s
+  aside, and the options are capped at `content-narrow`. `meta.states`
+  leaves out `empty`, as `form-page`. The demo's sidebar marks Settings
+  with the `check` icon, since the icon set has no gear yet.
+  Decided by the agent (delegated).
