@@ -1,0 +1,23 @@
+{
+  "name": "user-menu",
+  "type": "registry:block",
+  "title": "User menu",
+  "description": "The signed-in person's avatar, opening a menu of account pages and sign out: the avatar alone in a topbar, or a row with the name and email in a sidebar's footer.",
+  "registryDependencies": ["avatar", "button", "dropdown-menu", "icon", "sidebar", "utils"],
+  "files": ["UserMenu.vue", "user-menu.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A signed-in app's account menu: in the app shell's topbar, or in the sidebar's footer with placement 'sidebar'.",
+    "avoidWhen": "Actions on a record or a page: use page-header's actions or a dropdown-menu. Switching workspaces or teams: a select or combobox in the sidebar header.",
+    "data": {
+      "user": "{ name: string; email?: string; avatarUrl?: string; initials?: string }: the signed-in person; initials default to the first letter or digit of the name's first and last words, leaving out a bracketed note such as pronouns",
+      "links": "{ label: string; href: string }[], optional: account pages, in order, above sign out",
+      "placement": "'topbar' | 'sidebar', optional: the avatar alone (default), or a full-width row with the name and email",
+      "signOutLabel": "string, optional: the last item's text, default 'Sign out'",
+      "signOut": "event: the person chose sign out",
+      "link": "slot ({ link }), optional: an account page's link in the menu, such as a RouterLink",
+      "attributes": "other attributes go to the trigger button, except id: the menu is named by the trigger's own id"
+    },
+    "states": ["long"]
+  }
+}

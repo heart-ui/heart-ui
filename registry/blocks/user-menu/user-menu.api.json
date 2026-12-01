@@ -1,0 +1,49 @@
+{
+  "name": "user-menu",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "UserMenu",
+      "props": [
+        {
+          "name": "user",
+          "type": "UserMenuUser",
+          "required": true
+        },
+        {
+          "name": "links",
+          "type": "UserMenuLink[]",
+          "required": false,
+          "default": "[]",
+          "description": "Account pages, in order, above sign out."
+        },
+        {
+          "name": "placement",
+          "type": "'topbar' | 'sidebar'",
+          "required": false,
+          "default": "'topbar'",
+          "description": "`topbar`: the avatar alone. `sidebar`: a full-width row with the name and email."
+        },
+        {
+          "name": "signOutLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Sign out'",
+          "description": "The last item's text."
+        }
+      ],
+      "slots": [
+        {
+          "name": "link",
+          "description": "An account page's link, such as a RouterLink, in the menu."
+        }
+      ],
+      "events": [
+        {
+          "name": "signOut",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}
