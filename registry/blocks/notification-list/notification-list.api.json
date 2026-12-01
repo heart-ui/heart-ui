@@ -1,0 +1,102 @@
+{
+  "name": "notification-list",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "NotificationList",
+      "props": [
+        {
+          "name": "notifications",
+          "type": "NotificationListItem[]",
+          "required": false,
+          "default": "[]",
+          "description": "Newest first."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The notifications couldn't load: the error message and a retry button show."
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "The heading level of the title."
+        },
+        {
+          "name": "headingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Notifications'"
+        },
+        {
+          "name": "markAllReadLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Mark all as read'"
+        },
+        {
+          "name": "unreadLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Unread'",
+          "description": "Read by screen readers before an unread notification."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "default": "'No notifications'"
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Loading notifications'",
+          "description": "Read by screen readers while loading."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Notifications couldn't load'"
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Try again'"
+        }
+      ],
+      "slots": [
+        {
+          "name": "link",
+          "description": "A notification's link, such as a RouterLink, holding its title. The unread words are read\nbefore it; bind `describedby` to its `aria-describedby` to read them when it takes focus too."
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[notification: NotificationListItem, elsewhere: boolean]"
+        },
+        {
+          "name": "markAllRead",
+          "payload": ""
+        },
+        {
+          "name": "retry",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "notification-list",
+  "type": "registry:block",
+  "title": "Notification list",
+  "description": "The signed-in person's recent notifications, newest first, with the unread ones marked and a button to mark them all as read; for a topbar popover or a page's aside.",
+  "registryDependencies": ["alert", "button", "empty-state", "skeleton", "utils"],
+  "files": ["NotificationList.vue", "notification-list.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A signed-in app tells people about events that concern them: in a popover opened from the app shell's topbar, or in a page's aside.",
+    "avoidWhen": "A history of one record or account: use activity-feed. A message about the current page: an alert. News that needs no list, such as 'Saved': a toast.",
+    "data": {
+      "notifications": "{ id: string; title: string; description?: string; time: string; datetime?: string; href?: string; read?: boolean }[], optional: newest first; time is shown as given, with datetime the time is a <time>, a notification without href is plain text",
+      "loading": "boolean, optional: three skeleton rows, hidden from screen readers; a status announces loadingLabel",
+      "error": "boolean, optional: a danger alert and a retry button",
+      "headingLevel": "2 | 3 | 4 | 5 | 6, optional: the title's heading level, default 2",
+      "headingLabel": "string, optional: default 'Notifications'",
+      "markAllReadLabel": "string, optional: default 'Mark all as read'; the button shows only while a notification is unread",
+      "unreadLabel": "string, optional: read by screen readers before an unread notification: inside the block's own link name, or just before the title on a plain row or a slot link; default 'Unread'",
+      "emptyLabel": "string, optional: default 'No notifications'",
+      "loadingLabel": "string, optional: announced by a status while loading, default 'Loading notifications'",
+      "errorLabel": "string, optional: default \"Notifications couldn't load\"",
+      "retryLabel": "string, optional: default 'Try again'",
+      "select": "event (notification, elsewhere: boolean): a notification's link was followed; elsewhere is true when it opened in another tab or window",
+      "markAllRead": "event: the person chose mark all as read",
+      "retry": "event: the person chose retry",
+      "link": "slot ({ notification, describedby }), optional: a notification's link holding its title, such as a RouterLink; the unread words are read just before it, and binding describedby to its aria-describedby also reads them when it takes focus (twice when reading line by line)"
+    },
+    "states": ["empty", "loading", "error", "long"]
+  }
+}

@@ -957,3 +957,9 @@ Gaps and conflicts found while building. Format in
   inline `style` holding only Reka's CSS variable, as `dropdown-menu.md`
   advises for its height cap. Why: no token can name a width measured at
   run time. Decided by the agent (delegated).
+
+- 2026-12-01 P2-31: layout-rules says empty states name the next action,
+  but an empty notification list has none to take. Chose: `notification-list`
+  shows only "No notifications" (`emptyLabel`) in its `empty-state`.
+  Why: inventing an action (a settings link) would be filler the block
+  can't know. Decided by the agent (delegated).
