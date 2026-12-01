@@ -44,3 +44,4 @@ One line per defect: what it looks like, then the severity.
 - Async validation runs of two kinds (full and per field) or a manual `setErrors` writing one shared errors list, each guarded only by its own run counter, so an older run overwrites a newer result or a server error; one merge keeps any name that moved since the run started: high.
 - A template ref inside `v-for` (an array Vue mutates in place) handed to a watcher or observer as its target, so an element that mounts again is never seen: high.
 - A focus fallback that lands on a non-interactive element (a `tabindex="-1"` span, the current page) with `outline-hidden` and no focus ring, or that keeps it focusable afterwards: high.
+- A block whose root renders no element (a Reka menu or popover root) silently drops callers' attributes, and forwarding them to an `as-child` Reka trigger lets a caller's `id` replace the trigger id the content's `aria-labelledby` points at: high.

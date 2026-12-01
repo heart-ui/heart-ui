@@ -934,3 +934,26 @@ Gaps and conflicts found while building. Format in
   2.4.7 asks for a visible indicator for keyboard focus, which it shows;
   a ring after a pointer action would differ from every other control.
   Decided by the agent (delegated).
+
+- 2026-12-01 P2-30: the block catalog names `user-menu` for the `topbar`
+  and the `sidebar` but says nothing of how it differs between them.
+  Chose: a `placement` prop: `topbar` shows the avatar alone, named by the
+  person's name, and the menu starts with the name and email; `sidebar`
+  is a full-width row with the name and email, avatar only in a collapsed
+  rail; the menu starts with the name and email in both. Why: the layout
+  differs by region, and the topbar has no room for a name. Decided by
+  the agent (delegated).
+
+- 2026-12-01 P2-30: galleries wrap every block demo in a `main`, but a
+  block that fits the `topbar` or `sidebar` needs `app-shell`, which
+  renders its own `main`. Chose: `demoWrapper()` in `apps/gallery-rules.ts`
+  wraps a block demo that renders `<AppShell>` in a `div`, as a layout's.
+  Why: one `main` per page (axe), and the demo shows the block where it
+  goes. Decided by the agent (delegated).
+
+- 2026-12-01 P2-30: `user-menu` caps its menu's width at the room beside
+  the trigger, but a `max-w-(--reka-…)` class is an arbitrary value the
+  lint forbids, and the sdlc UI rule forbids inline `style=`. Chose: an
+  inline `style` holding only Reka's CSS variable, as `dropdown-menu.md`
+  advises for its height cap. Why: no token can name a width measured at
+  run time. Decided by the agent (delegated).

@@ -42,6 +42,23 @@ export function demoKind(name: string) {
   return demoPaths.get(name)?.split('/').at(-3)
 }
 
+// A block demo hosted in app-shell, such as user-menu's, gets the page's main from the shell.
+const blockSources = import.meta.glob<string>('@registry/blocks/*/*.demo.vue', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+const shellHosted = new Set(
+  Object.entries(blockSources)
+    .filter(([, source]) => /<AppShell[\s>]/.test(source))
+    .map(([path]) => path.split('/').at(-2)!),
+)
+
+/** The element galleries and the test harness wrap a demo in: a `main`, unless it renders one. */
+export function demoWrapper(name: string): 'div' | 'main' {
+  return demoKind(name) === 'layouts' || shellHosted.has(name) ? 'div' : 'main'
+}
+
 /** The states the demo for an item name is shown in, as the Node runners compute them. */
 export function demoStatesOf(name: string) {
   const path = demoPaths.get(name)

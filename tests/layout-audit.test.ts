@@ -66,7 +66,11 @@ describe('block demos', () => {
   )
 
   it('include every block built so far', () => {
-    expect(blocks.map((entry) => entry.name).sort()).toEqual(['breadcrumb-bar', 'page-header'])
+    expect(blocks.map((entry) => entry.name).sort()).toEqual([
+      'breadcrumb-bar',
+      'page-header',
+      'user-menu',
+    ])
   })
 
   it.each(blocks.map((entry) => entry.name))('pass heart-ui audit: %s', (name) =>

@@ -22,7 +22,10 @@ interface UserMenuUser {
   email?: string
   /** The picture; without it, or while it loads or when it fails, the initials show. */
   avatarUrl?: string
-  /** One or two letters. Default: the first letters of the name's first and last words. */
+  /**
+   * One or two letters. Default: the first letter or digit of the name's first and last words;
+   * a bracketed note after the name, such as pronouns, is left out.
+   */
   initials?: string
 }
 
@@ -57,20 +60,24 @@ signed in.
 
 - `topbar`, at every width: a round button holding the avatar,
   `control-md` tall. Its name is the person's name. The menu opens below
-  it, aligned to its end, and starts with the name and email.
+  it, aligned to its end.
 - `sidebar`, 768 and 1280 px: a row as wide as the sidebar with the avatar,
   the name and the email; the menu opens above or below it, where it fits.
   A collapsed rail shows only the avatar, and the row keeps the name for
   screen readers.
 - `sidebar`, 375 px: the row sits in the drawer's footer, at least
-  `control-md` tall. Choosing a link doesn't close the drawer: set the
-  sidebar's `open` to `false` on navigation, as for any footer link.
+  `control-md` tall. Choosing a link or sign out closes the drawer; a
+  link opened in a new tab leaves it open.
+- In both placements the menu starts with the name and email, and the
+  trigger is named by the name alone.
 - The menu is never wider than the room beside its trigger.
 
 ## Built from
 
 `avatar` for the picture, `button` for the trigger, `dropdown-menu` for
-the menu and `icon` for the sidebar row's chevron.
+the menu and `icon` for the sidebar row's chevron. Inside a `sidebar` it
+reads the sidebar's context, to close the drawer. Attributes go to the
+trigger, except `id`: the menu is named by the trigger's own id.
 
 ## Usage
 
