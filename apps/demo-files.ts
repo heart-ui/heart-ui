@@ -35,11 +35,11 @@ export function themeNames(registry = registryDir) {
 }
 
 /**
- * The themes a demo is screenshotted in. A layout only arranges components whose own baselines
- * cover every theme, so it is shot in the default theme: its arrangement is the same in each.
+ * The themes a demo is screenshotted in. A block or layout only arranges components whose own
+ * baselines cover every theme, so it is shot in the default theme: it is arranged alike in each.
  */
 export function visualThemes(kind: DemoKind, registry = registryDir) {
-  return kind === 'layouts' ? ['default'] : themeNames(registry)
+  return kind === 'ui' ? themeNames(registry) : ['default']
 }
 
 /** The states a demo is screenshotted and server-rendered in (see statesFor). */
