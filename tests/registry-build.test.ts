@@ -32,6 +32,7 @@ describe('registry:build', () => {
         'accordion',
         'alert',
         'app-shell',
+        'auth',
         'avatar',
         'badge',
         'breadcrumb',
