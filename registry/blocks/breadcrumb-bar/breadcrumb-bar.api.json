@@ -1,0 +1,37 @@
+{
+  "name": "breadcrumb-bar",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "BreadcrumbBar",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbBarItem[]",
+          "required": true
+        },
+        {
+          "name": "navLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Breadcrumb'",
+          "description": "The landmark's accessible name."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "required": false,
+          "default": "'More pages'",
+          "description": "The name of the menu that holds the folded pages."
+        }
+      ],
+      "slots": [
+        {
+          "name": "link",
+          "description": "An ancestor's link, such as a RouterLink, in the trail and the menu; only for an href."
+        }
+      ],
+      "events": []
+    }
+  ]
+}

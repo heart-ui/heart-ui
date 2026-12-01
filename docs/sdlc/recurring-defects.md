@@ -43,3 +43,4 @@ One line per defect: what it looks like, then the severity.
 - A demo stat or value formatted to full precision (currency cents) in a half-width card at 375 px, so it overflows: low.
 - Async validation runs of two kinds (full and per field) or a manual `setErrors` writing one shared errors list, each guarded only by its own run counter, so an older run overwrites a newer result or a server error; one merge keeps any name that moved since the run started: high.
 - A template ref inside `v-for` (an array Vue mutates in place) handed to a watcher or observer as its target, so an element that mounts again is never seen: high.
+- A focus fallback that lands on a non-interactive element (a `tabindex="-1"` span, the current page) with `outline-hidden` and no focus ring, or that keeps it focusable afterwards: high.

@@ -919,3 +919,18 @@ Gaps and conflicts found while building. Format in
   title it has. Why: the item.json `states` field lists only the states an
   item renders (registry.md, Item metadata). Raised by the P2-28 code
   review. Decided by the agent (delegated).
+
+- 2026-12-01 P2-29: the block catalog names `breadcrumb-bar` but no rule
+  says when a trail folds. Chose: from 768 px up to four items show, past
+  four the first, a "More pages" menu, the parent and the current page;
+  below 768 px past two only the menu, the parent and the current page.
+  Router links come through a `link` slot. Why: the root and the parent are
+  the links people use most, and the menu keeps every level reachable, as
+  `page-header`'s menu keeps every action. Decided by the agent (delegated).
+
+- 2026-12-01 P2-29: when focus falls back to `breadcrumb-bar`'s current
+  page after a pointer user's menu closes, the page shows no ring (the ring
+  is `focus-visible` only, as on every link). Chose: keep it. Why: WCAG
+  2.4.7 asks for a visible indicator for keyboard focus, which it shows;
+  a ring after a pointer action would differ from every other control.
+  Decided by the agent (delegated).
