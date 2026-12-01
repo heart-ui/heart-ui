@@ -34,5 +34,6 @@
       }
     ],
     "runbook": "knowledge/runbooks/deploy.md"
-  }
+  },
+  "review_rounds": 5
 }

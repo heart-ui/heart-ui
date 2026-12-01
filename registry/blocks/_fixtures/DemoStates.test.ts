@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { defineComponent, h, provide } from 'vue'
 import { render, unmountAll } from '../../../apps/playground-vite/test/harness'
@@ -68,5 +68,14 @@ describe('DemoStates', () => {
     expect(button(root, 'long').getAttribute('aria-pressed')).toBe('true')
     expect(button(root, 'default').getAttribute('aria-pressed')).toBe('false')
     for (const b of buttons(root)) expect(b.className).not.toMatch(/\bbg-primary\b/)
+  })
+
+  it('sends change with the new state, and nothing for the current one', async () => {
+    const change = vi.fn()
+    const root = mount({ state: undefined, states: all }, { onChange: change })
+    await userEvent.click(button(root, 'default'))
+    expect(change).not.toHaveBeenCalled()
+    await userEvent.click(button(root, 'long'))
+    expect(change).toHaveBeenCalledExactlyOnceWith('long')
   })
 })

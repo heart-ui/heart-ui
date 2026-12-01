@@ -9,10 +9,18 @@ export type DemoStatesProps = { groupLabel?: string }
 
 const props = withDefaults(defineProps<DemoStatesProps>(), { groupLabel: 'Demo state' })
 defineSlots<{ default(props: { state: DemoState }): unknown }>()
+// A demo that keeps its own state per demo state (a status line) clears it on a change.
+const emit = defineEmits<{ change: [state: DemoState] }>()
 
 const provided = inject<ProvidedDemoState>(demoStateKey, { state: undefined, states: ['default'] })
 const offered = provided.states
 const state = ref<DemoState>(offered.find((name) => name === provided.state) ?? 'default')
+
+function pick(name: DemoState) {
+  if (name === state.value) return
+  state.value = name
+  emit('change', name)
+}
 </script>
 
 <template>
@@ -23,7 +31,7 @@ const state = ref<DemoState>(offered.find((name) => name === provided.state) ?? 
         :key="name"
         :variant="name === state ? 'outline' : 'ghost'"
         :aria-pressed="name === state"
-        @click="state = name"
+        @click="pick(name)"
       >
         {{ name }}
       </Button>

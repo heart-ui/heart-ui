@@ -1,0 +1,51 @@
+{
+  "name": "page-header",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "PageHeader",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "PageHeaderAction[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "required": false,
+          "default": "'More actions'",
+          "description": "The name of the menu that holds the other actions below 768 px."
+        }
+      ],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "leading"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "string"
+        }
+      ]
+    }
+  ]
+}
