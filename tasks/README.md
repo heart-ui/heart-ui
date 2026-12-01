@@ -65,8 +65,8 @@ Used by every row in a block or layout table.
      registry components only. Fill `item.json` `meta` from the spec.
   3. Write a demo with realistic fixture data and a control to switch
      between `empty`, `loading`, `error`, and `long`.
-  4. Generate visual baselines at 375, 768, and 1280 px for every state,
-     preset theme, and mode.
+  4. Generate visual baselines at 375, 768, and 1280 px for every state
+     and mode, in the default theme.
   5. Add a changeset.
 - Accept: the definition of done, plus the item obeys every rule in
   [layout-rules.md](../docs/layout-rules.md#rules) and

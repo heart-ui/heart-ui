@@ -1,5 +1,5 @@
-// The visual matrix covers every preset theme (layouts: the default theme), in both modes, at each
-// kind's widths, and each block and layout state.
+// The visual matrix covers every preset theme (blocks and layouts: the default theme), in both
+// modes, at each kind's widths, and each block and layout state.
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -27,10 +27,10 @@ describe('visual matrix covers every theme', () => {
     ])
   })
 
-  it('shoots layouts in the default theme only', () => {
+  it('shoots blocks and layouts in the default theme only', () => {
     expect(visualThemes('layouts')).toEqual(['default'])
+    expect(visualThemes('blocks')).toEqual(['default'])
     expect(visualThemes('ui')).toEqual(themeNames())
-    expect(visualThemes('blocks')).toEqual(themeNames())
   })
 
   it('has exactly the baselines the matrix names', () => {

@@ -889,3 +889,33 @@ Gaps and conflicts found while building. Format in
   touch targets) that review asked to test. Chose: a second browser file,
   `Auth.demo.test.ts`, beside `Auth.test.ts`, which tests the layout.
   Decided by the agent (delegated).
+
+- 2026-12-01 P2-28: blocks were to be screenshotted in all six preset
+  themes (Definition of done 4, Recipe B), which PR #34 had left open for
+  them. **Answered (maintainer, 2026-12-01):** default theme only, as
+  layouts: their components' baselines cover the other themes.
+
+- 2026-12-01 P2-28: layout-rules.md says `page-header` actions "collapse
+  into a menu past two" below 768 px, but not which stay, nor how a block
+  takes actions it must render twice. Chose: actions are data
+  (`{ id, label, variant, disabled, loading }[]` and `select(id)`); past
+  two, the `primary` action (else the last) stays a button and the rest go
+  into a "More actions" menu (`moreLabel`) just before it; CSS picks the
+  copy, so SSR markup is the same at every width. Why: a slot of Buttons
+  can't be turned into menu items, and the page's primary action stays one
+  tap away. Decided by the agent (delegated).
+
+- 2026-12-01 P2-28: Recipe B asks each block's demo to pass `heart-ui
+  audit`, whose A1 wants a layout at the root. Chose: a block demo is the
+  block in the region of a layout it fits (`page-header` in `detail-page`'s
+  `header`), and `tests/layout-audit.test.ts` audits every block demo with
+  an `item.json`. Why: the audit checks screens, and the demo then shows
+  where the block goes. Decided by the agent (delegated).
+
+- 2026-12-01 P2-28: Recipe B asks each block demo for a switch between
+  `empty`, `loading`, `error` and `long`, but `page-header` holds no data
+  region. Chose: `meta.states` is `long` only, so the demo switches between
+  its normal view and `long`; a page still loading its record passes the
+  title it has. Why: the item.json `states` field lists only the states an
+  item renders (registry.md, Item metadata). Raised by the P2-28 code
+  review. Decided by the agent (delegated).

@@ -1,4 +1,5 @@
 import {
+  existsSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -20,7 +21,21 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true })
 })
 
-// Recipe B: every layout's demo is a screen that passes the audit (docs/agent-support.md).
+// Recipe B: every layout and block demo is a screen that passes the audit (docs/agent-support.md).
+async function audit(kind: 'layouts' | 'blocks', name: string) {
+  const dir = join(registryDir, kind, name)
+  const demo = readdirSync(dir).find((file) => file.endsWith('.demo.vue'))!
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'heart-ui-layout-audit-')))
+  roots.push(root)
+  writeFileSync(join(root, 'Screen.vue'), readFileSync(join(dir, demo), 'utf8'))
+  const { io, out } = capture(root)
+  const code = await run(['audit', '--json', 'Screen.vue'], io)
+  const report = JSON.parse(out()) as Report
+  const failed = report.files.flatMap((file) => file.checks.filter((check) => !check.pass))
+  expect(failed.map((check) => check.id)).toEqual([])
+  expect(code).toBe(0)
+}
+
 describe('layout demos', () => {
   const layouts = demoFiles().filter((entry) => entry.kind === 'layouts')
 
@@ -37,17 +52,24 @@ describe('layout demos', () => {
     ])
   })
 
-  it.each(layouts.map((entry) => entry.name))('pass heart-ui audit: %s', async (name) => {
-    const dir = join(registryDir, 'layouts', name)
-    const demo = readdirSync(dir).find((file) => file.endsWith('.demo.vue'))!
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'heart-ui-layout-audit-')))
-    roots.push(root)
-    writeFileSync(join(root, 'Screen.vue'), readFileSync(join(dir, demo), 'utf8'))
-    const { io, out } = capture(root)
-    const code = await run(['audit', '--json', 'Screen.vue'], io)
-    const report = JSON.parse(out()) as Report
-    const failed = report.files.flatMap((file) => file.checks.filter((check) => !check.pass))
-    expect(failed.map((check) => check.id)).toEqual([])
-    expect(code).toBe(0)
+  it.each(layouts.map((entry) => entry.name))('pass heart-ui audit: %s', (name) =>
+    audit('layouts', name),
+  )
+})
+
+// A block's demo is a screen too: the block in the region of a layout it fits. Fixtures (no
+// item.json, such as placeholder-block) are left out.
+describe('block demos', () => {
+  const blocks = demoFiles().filter(
+    (entry) =>
+      entry.kind === 'blocks' && existsSync(join(registryDir, 'blocks', entry.name, 'item.json')),
+  )
+
+  it('include every block built so far', () => {
+    expect(blocks.map((entry) => entry.name).sort()).toEqual(['page-header'])
   })
+
+  it.each(blocks.map((entry) => entry.name))('pass heart-ui audit: %s', (name) =>
+    audit('blocks', name),
+  )
 })

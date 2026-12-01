@@ -1,0 +1,21 @@
+{
+  "name": "page-header",
+  "type": "registry:block",
+  "title": "Page header",
+  "description": "The top of a screen: its title, an optional description, and the page's actions on the trailing side, which collapse into a menu below 768 px past two.",
+  "registryDependencies": ["button", "dropdown-menu", "utils"],
+  "dependencies": ["@vueuse/core@15.1.0"],
+  "files": ["PageHeader.vue", "page-header.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "Every screen, once, at the top of its layout's header region: the screen's title, what it is for, and the actions that apply to the whole page.",
+    "avoidWhen": "A section inside the page needs a heading: use form-section or a Card title. The trail of parent pages: use breadcrumb-bar in the header slot. Actions on one row: a trailing menu on the row.",
+    "data": {
+      "title": "string: the screen's one h1",
+      "description": "string, optional",
+      "actions": "{ id: string (unique); label: string; variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'; disabled?: boolean; loading?: boolean }[], optional; select(id) fires when one is chosen",
+      "moreLabel": "string, optional: the menu's name below 768 px, default 'More actions'"
+    },
+    "states": ["long"]
+  }
+}
