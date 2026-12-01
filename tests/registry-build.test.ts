@@ -36,6 +36,7 @@ describe('registry:build', () => {
         'avatar',
         'badge',
         'breadcrumb',
+        'breadcrumb-bar',
         'button',
         'card',
         'checkbox',

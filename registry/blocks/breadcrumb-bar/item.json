@@ -1,0 +1,21 @@
+{
+  "name": "breadcrumb-bar",
+  "type": "registry:block",
+  "title": "Breadcrumb bar",
+  "description": "The trail of pages above the current one, from data: past four items the middle pages fold into a menu, and below 768 px past two only the menu, the parent and the current page show.",
+  "registryDependencies": ["breadcrumb", "button", "dropdown-menu", "utils"],
+  "dependencies": ["@vueuse/core@15.1.0"],
+  "files": ["BreadcrumbBar.vue", "breadcrumb-bar.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A screen two or more levels deep: the trail of parent pages in a page header's header slot or the app shell's topbar.",
+    "avoidWhen": "Switching between views of the same page: use tabs. A hand-laid trail with custom separators: use the breadcrumb component.",
+    "data": {
+      "items": "{ label: string; href?: string }[]: root first, the last is the current page; an ancestor without href renders as text",
+      "navLabel": "string, optional: the landmark's name, default 'Breadcrumb'",
+      "moreLabel": "string, optional: the folded pages' menu, default 'More pages'",
+      "link": "slot ({ item }), optional: the link of an ancestor with an href (item.href is a string), such as a RouterLink, in the trail and the menu"
+    },
+    "states": ["long"]
+  }
+}
