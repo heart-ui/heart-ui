@@ -16,11 +16,6 @@
       "sha256": "dc781332502df596ade45fe9f268cb09f31fd31f154e9326db78e1e04bf108ce",
       "template": "templates/project/ci/invariants.py"
     },
-    ".github/workflows/sdlc-invariants.yml": {
-      "class": "seeded",
-      "sha256": "380397409b7aba5c35b3ab280573e3cae79a8d37f94bbea0547cb9ae191900a7",
-      "template": "builtin:invariants"
-    },
     ".claude/rules/sdlc.md": {
       "class": "generated",
       "sha256": "e59e44e5c9b1b19416e9df7f1cabecf8311d37c4e331a68e2bf710d96ba67dfa",
