@@ -21,7 +21,7 @@ The specs in `docs/` are the primary source (see `CLAUDE.md`). This folder holds
 - [docs/questions.md](../docs/questions.md) — open gaps and conflicts, answered in place
 
 ## Conventions
--
+- [conventions/agent-runs.md](conventions/agent-runs.md) — agent task runs, merges, baseline approval, never done, commit identity
 
 ## Decisions
 -
@@ -34,6 +34,7 @@ The specs in `docs/` are the primary source (see `CLAUDE.md`). This folder holds
 - [gotchas/theme.md](gotchas/theme.md) — contrast moves, CSS color syntax, Tailwind namespaces for tokens
 - [gotchas/registry-build.md](gotchas/registry-build.md) — --out marker, macOS case, replace `$` patterns, agent-index exports
 - [gotchas/cli.md](gotchas/cli.md) — parseArgs, fetch redirects, tsconfig paths, symlink-safe edits, write order
+- [gotchas/sdlc-workflow.md](gotchas/sdlc-workflow.md) — Review background limits, code-review targets, ship.py staging, security triggers
 - [gotchas/docs-site.md](gotchas/docs-site.md) — VitePress unlayered CSS, iframe sizing and focus, component meta, links
 
 ## Runbooks
