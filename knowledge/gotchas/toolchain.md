@@ -13,3 +13,4 @@ description: TypeScript 7 vs vue-tsc, seeded-error tests, empty tsconfig project
 - **Vitest `-t` joins describe and test names with ` > `** (`"vite playground > builds$"`), and a filter that matches nothing exits 0. An acceptance test's Run filter must be checked to select tests, or it proves nothing.
 - **`pnpm --filter <pkg> <script>` exits 0 when the script is missing.** Run `pnpm --dir <path> run <script>` when a missing script must fail.
 - **pnpm keeps warning "Ignored build scripts" in an existing checkout** after `ignoredBuiltDependencies` is set; a fresh install is clean. Check warnings on a fresh copy.
+- **A blank page in a dev server is a stale Vite dependency cache** (two copies of Vue). Restart it with `vite --force`.

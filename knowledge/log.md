@@ -75,3 +75,8 @@
 - 2026-11-28 update docs/sdlc/recurring-defects.md — an animation tested only at its first and last frame (from 2026-11-27-m-p2-15-drawer)
 - 2026-11-28 update knowledge/gotchas/registry-items.md — Reka Combobox: hide-others on a kept-mounted list, stale highlight after unmount, English fallbacks, disabled options without aria-disabled, group label id timing (from 2026-11-28-m-p2-16-combobox)
 - 2026-11-28 update docs/sdlc/recurring-defects.md — hidden copies registering as live parts; highlights pointing at unmounted elements (from 2026-11-28-m-p2-16-combobox)
+- 2026-12-02 add knowledge/conventions/agent-runs.md — owner's working agreement, moved from agent memory
+- 2026-12-02 add knowledge/gotchas/sdlc-workflow.md — Review, code-review, ship.py and security traps, moved from agent memory
+- 2026-12-02 update knowledge/gotchas/registry-items.md — A5 reactive arrays, focus on display:none, Reka select modifiers, CSS-variable classes, self-removing controls (from agent memory, P2-25 to P2-31)
+- 2026-12-02 update knowledge/gotchas/test-harness.md — blocks one theme, Docker and --grep, toolchain prettier flake (from agent memory)
+- 2026-12-02 update knowledge/gotchas/toolchain.md — stale Vite dep cache (from agent memory)
