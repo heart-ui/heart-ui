@@ -13,7 +13,7 @@
     },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
-      "sha256": "07a8d89c03c6b9d12e4a9f274c480601010840f8ed5213c309b51c599bb26907",
+      "sha256": "dc781332502df596ade45fe9f268cb09f31fd31f154e9326db78e1e04bf108ce",
       "template": "templates/project/ci/invariants.py"
     },
     ".github/workflows/sdlc-invariants.yml": {
