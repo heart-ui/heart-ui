@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the shared sdlc files, whichever agent or person changed them (seeded by the sdlc plugin v3.17.0).
+"""Check the shared sdlc files, whichever agent or person changed them (seeded by the sdlc plugin v3.23.0).
 
 Only active features count (`Status: active` in their state file):
   - the record matches the phase reached: past Define (Stage 1), the change file (<docs>/changes/<feature>.md) has its
@@ -19,10 +19,12 @@ message being the line's text after `sdlc invariants: `; codes are stable, for t
 Stdlib only, Python 3.9+; it imports nothing from the plugin.
 """
 import argparse
+import functools
 import glob
 import hashlib
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -61,10 +63,12 @@ def read(path, tolerant=False):
 
 
 def config():
+    """config.json as an object; {} when it's missing, not JSON or not an object."""
     try:
-        return json.loads(read(os.path.join(SDLC, "config.json")) or "{}")
+        data = json.loads(read(os.path.join(SDLC, "config.json")) or "{}")
     except ValueError:
         return {}
+    return data if isinstance(data, dict) else {}
 
 
 def features():
@@ -114,7 +118,13 @@ def sha256s(path):
 
 def app_repos():
     """In a workbench, the app repos cloned inside it (workbench.json, each in a folder named after it): their files
-    aren't in the workbench's checkout, so CI can't check them here; each repo's own CI covers its tests."""
+    aren't in the workbench's checkout, so CI can't check them here; each repo's own CI covers its tests. Read once
+    per folder, though every locked file and test row asks."""
+    return _app_repos(os.getcwd())
+
+
+@functools.lru_cache(maxsize=None)
+def _app_repos(cwd):
     try:
         data = json.loads(read("workbench.json") or "{}")
     except ValueError:
@@ -170,7 +180,7 @@ def baseline_rows(text):
         for line in section(text or "", heading).splitlines():
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if not line.startswith("|") or len(cells) < 2 or set(cells[0]) <= set("-: ") \
-                    or cells[0] in ("Package", "—", "-") or cells[1].lower() == "none":
+                    or cells[0] in ("Package", "—", "-") or cells[1].lower() in ("none", ""):
                 continue
             if heading == "Failing tests":
                 rows[("test", cells[0], cells[1])] = 1
@@ -183,22 +193,123 @@ def baseline_rows(text):
     return rows
 
 
-def check_baseline(base, deviations):
-    path = str(config().get("baseline") or os.path.join(SDLC, "baseline.md")).replace("\\", "/")
-    code, before = git("show", f"{base}:{path}")
-    old = baseline_rows(before) if code == 0 else {}
-    if not old:
-        return []  # no baseline at the base yet: the first fill is the recording, not growth
-    problems = []
-    for key, count in baseline_rows(read(path, tolerant=True)).items():
-        if count <= old.get(key, 0):
+def baseline_named(cfg):
+    """(path, problem): the baseline a config object names, by its text alone (sdlc_scopes.configured_baseline's
+    rules, parity-tested): a blank or non-string value is .sdlc/baseline.md, `\\` is `/`, an absolute path in the
+    repo is made relative; a control character or a path out of the repo is refused."""
+    import unicodedata
+    value = cfg.get("baseline") if isinstance(cfg, dict) else None
+    if not isinstance(value, str) or not value.strip():
+        value = SDLC + "/baseline.md"
+    path = value.replace("\\", "/")
+    fix = "set config's `baseline` to a file the repo tracks, or remove it to use .sdlc/baseline.md"
+    if any(unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp") for c in path):
+        return None, Problem("baseline_refused", "config's `baseline` holds a control character: not read",
+                             "baseline", fix)
+    leaves = Problem("baseline_refused", f"config's `baseline` ({value}) leaves the repo: not read", "baseline", fix)
+    if os.path.isabs(path) or path.startswith("//") or re.match(r"[A-Za-z]:", path):
+        # by its text first: resolving a value out of the repo would open it (a UNC path: a remote share)
+        for root in (os.getcwd(), os.path.realpath(".")):
+            prefix = root.replace("\\", "/").rstrip("/") + "/"
+            if os.path.normcase(path).startswith(os.path.normcase(prefix)):
+                path = path[len(prefix):]
+                break
+        else:
+            return None, leaves
+    path = posixpath.normpath(path)
+    if path == ".." or path.startswith(("../", "/")):
+        return None, leaves
+    return path, None
+
+
+def baseline_path():
+    """(path, problem): config's `baseline` read by ship.py's rules (configured_baseline): a blank or non-string value
+    is .sdlc/baseline.md, `\\` is `/`, an absolute path in the repo is made relative. Only a regular file the repo
+    tracks under exactly that name is read (in a git repo), so the growth check's `git show <base>:<path>` and the
+    waiver read the same file: a path that leaves the repo, a link (the file or a folder on the way), a case variant,
+    a path into .git or a control character is refused (problem says why) and the check fails."""
+    import stat
+    path, refused = baseline_named(config())
+    if refused:
+        return None, refused
+    fix = "set config's `baseline` to a file the repo tracks, or remove it to use .sdlc/baseline.md"
+    parts = path.split("/")  # each folder on the way checked first, so no call follows a link it holds
+    if any(os.path.islink("/".join(parts[:i])) for i in range(1, len(parts))):
+        return None, Problem("baseline_refused", f"{path} goes through a link: not read", path, fix)
+    if not os.path.lexists(path):
+        return path, None  # no baseline: nothing listed
+    if os.path.islink(path):
+        return None, Problem("baseline_refused", f"{path} is a link: not read", path,
+                             "make it a regular file: at the base, git reads a link as its target's name")
+    if not stat.S_ISREG(os.stat(path).st_mode):  # a FIFO would stall the job
+        return None, Problem("baseline_refused", f"{path} isn't a regular file: not read", path, fix)
+    try:
+        outside_git = git("rev-parse", "--git-dir")[0] != 0
+    except OSError:  # git isn't installed (a test job's slim image)
+        outside_git = True
+    if outside_git:
+        return path, None  # not a git repo, or no git (a CI checkout always is one): no growth check to disagree
+    code, out = git("ls-files", "-s", "-z", "--", f":(literal){path}")
+    entries = [e.split("\t", 1) for e in out.split("\0") if "\t" in e]
+    if code or len(entries) != 1 or entries[0][1] != path or entries[0][0].split()[0] not in ("100644", "100755"):
+        return None, Problem("baseline_refused", f"{path} isn't a file the repo tracks under that name: not read "
+                             "(a folder link, another case, or a path into .git)", path, fix)
+    return path, None
+
+
+def feature_bases():
+    """The `Base:` commit of each active feature: the baseline counts as it was there (ship.py's rule)."""
+    bases = []
+    for state_path, _ in features().values():
+        state = read(state_path) or ""
+        m = re.search(r"^Base:\s*`?([0-9a-f]{7,40})\b", state, re.M)
+        if m and re.search(r"^Status:\s*active\b", state, re.M | re.I) and m.group(1) not in bases:
+            bases.append(m.group(1))
+    return bases
+
+
+def baseline_at(ref, path):
+    """(rows, problem): the baseline as it was at `ref`, at the path config named there (a baseline moved since is
+    compared with its old file). rows is None when the file wasn't there yet; problem when git can't read `ref`."""
+    if git("cat-file", "-e", f"{ref}^{{commit}}")[0] != 0:
+        # the commit isn't here (a shallow checkout) or git failed: unread is not unchanged (fails closed)
+        return None, Problem("baseline_unchecked", f"{path}: can't read the commit {ref} to compare the baseline "
+                             "against", ref, "fetch it (actions/checkout with fetch-depth: 0) and run again")
+    code, cfg = git("show", f"{ref}:{SDLC}/config.json")
+    try:
+        then = json.loads(cfg) if code == 0 else {}
+    except ValueError:
+        then = {}
+    then_path = baseline_named(then)[0] or path
+    code, before = git("show", f"{ref}:{then_path}")
+    return (baseline_rows(before) if code == 0 else None), None
+
+
+def check_baseline(base, deviations, bases=()):
+    """Rows added (or lint counts raised) since `base` and since each active feature's Base:, each needing a
+    Deviations line naming it."""
+    path, refused = baseline_path()
+    if refused:
+        return [refused]
+    now = baseline_rows(read(path, tolerant=True))
+    problems, seen = [], set()
+    for ref in dict.fromkeys([base, *bases]):
+        old, unread = baseline_at(ref, path)
+        if unread:
+            problems.append(unread)
             continue
-        names = [key[2]] if key[0] == "test" else [key[3], key[4]]
-        if not all(n in deviations for n in names):
-            what = key[2] if key[0] == "test" else f"{key[3]} in {key[4]}"
-            problems.append(Problem("baseline_grew", f"{path}: `{what}` was added or went up without a Deviations "
-                                    "entry in a feature's state file naming it", what,
-                                    f"name `{what}` in a Deviations line of the feature's state file, with why"))
+        if not old:
+            continue  # no baseline there yet: the first fill is the recording, not growth
+        for key, count in now.items():
+            if count <= old.get(key, 0) or key in seen:
+                continue
+            names = [key[2]] if key[0] == "test" else [key[3], key[4]]
+            if not all(n in deviations for n in names):
+                seen.add(key)
+                what = key[2] if key[0] == "test" else f"{key[3]} in {key[4]}"
+                problems.append(Problem("baseline_grew", f"{path}: `{what}` was added or went up without a Deviations "
+                                        "entry in a feature's state file naming it", what,
+                                        f"name `{what}` in a Deviations line of the feature's state file, with why"))
     return problems
 
 
@@ -247,6 +358,7 @@ def failing_tests(out):
 def leaves(name):
     """A test's name and its shorter forms: after `::`, ` › `, ` > ` or a dotted name's last `.`; a go subtest's
     parent. The same rule as ship.py --waive-baseline, so CI waives exactly what Ship does."""
+    name = name.replace("`", "")  # a baseline cell written as Markdown code (`file` › `name`) names the same test
     out = {name.strip()}
     for sep in ("::", " › ", " > "):
         if sep in name:
@@ -259,11 +371,34 @@ def leaves(name):
     return out
 
 
+# A failure in the test step that isn't a test (a coverage threshold): no baseline row can waive it. ship.py keeps
+# the same pattern (parity-tested)
+NON_TEST = re.compile(r"Required test coverage of [^\n]* not reached|coverage threshold for [^\n]* not met|"
+                      r"ERROR: Coverage for [^\n]* does not meet", re.I)
+
+
+def baseline_listed(name, listed):
+    """A failing test's name is in the baseline: by its full name (`::`, ` › ` and ` > ` alike), or by a shorter form
+    that matches exactly one listed test (a leaf matching two waives neither). ship.py keeps the same rule."""
+    full = lambda n: re.sub(r"\s*(?:›|>)\s*", "::", n.replace("`", "").strip())  # noqa: E731
+    if full(name) in {full(cell) for cell in listed}:
+        return True
+    return len([cell for cell in listed if leaves(name) & leaves(cell)]) == 1
+
+
 def check_test_log(log_path):
     """Problems with a failed test run whose output is at log_path: none when every failing test it names is in the
     baseline's Failing tests and the names match the runner's own count."""
-    path = str(config().get("baseline") or os.path.join(SDLC, "baseline.md")).replace("\\", "/")
+    path, refused = baseline_path()
+    if refused:
+        return [refused]
     listed = [key[2] for key in baseline_rows(read(path, tolerant=True)) if key[0] == "test"]
+    for ref in feature_bases():  # an active feature's run waives only what the baseline listed at its Base:
+        old, unread = baseline_at(ref, path)
+        if unread:
+            return [unread]
+        at_base = {key[2] for key in (old or {}) if key[0] == "test"}
+        listed = [t for t in listed if t in at_base]
     try:  # a runner's raw output: cp1252 on a Windows runner, so never a decode error
         with open(log_path, encoding="utf-8", errors="replace") as f:
             text = f.read()
@@ -276,8 +411,11 @@ def check_test_log(log_path):
         return [Problem("baseline_unmatched", f"the test run failed and its output named {len(names)} failing test(s) "
                         f"while {counted}, so it can't be matched to {path}", log_path,
                         "fix the failing tests, or use a runner whose report names each failure")]
-    listed_leaves = set().union(*(leaves(cell) for cell in listed)) if listed else set()
-    unlisted = [n for n in names if not leaves(n) & listed_leaves]
+    other = NON_TEST.search(text)
+    if other:
+        return [Problem("baseline_other_failure", f"the test run failed on something besides tests ({other.group(0)}), "
+                        "which no baseline waives", log_path, "fix it, or lower the threshold with the user's OK")]
+    unlisted = [n for n in names if not baseline_listed(n, listed)]
     return [Problem("baseline_test_failed", f"failing test not in {path}: {n}", n,
                     "fix it; adding it to the baseline needs the user's OK and a Deviations line") for n in unlisted]
 
@@ -294,16 +432,8 @@ def main(argv=None):
     if a.baseline_tests:  # the generated test step's check, from any package folder: the repo is two folders up
         log = os.path.abspath(a.baseline_tests)
         os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-        problems = check_test_log(log)
-        if a.json:
-            print(json.dumps({"result": "fail" if problems else "ok", "problems": [p.as_dict() for p in problems]},
-                             indent=2, ensure_ascii=False))
-            return 1 if problems else 0
-        for line in problems:
-            print(f"sdlc invariants: {line}")
-        if not problems:
-            print("sdlc invariants: every failing test is listed in the baseline; this run passes")
-        return 1 if problems else 0
+        return emit(check_test_log(log), a.json,
+                    "every failing test is listed in the baseline; this run passes")
     problems, deviations = [], ""
     changed = changed_since(a.base) if a.base else None
     for name, (state_path, change_path) in features().items():
@@ -324,15 +454,20 @@ def main(argv=None):
         if stage >= build:
             problems += check_test_files(change_path)
     if a.base:
-        problems += check_baseline(a.base, deviations)
-    if a.json:
+        problems += check_baseline(a.base, deviations, feature_bases())
+    return emit(problems, a.json, "ok")
+
+
+def emit(problems, as_json, ok_message):
+    """Print the result, one JSON document or a line per problem (then the ok line), and return the exit code."""
+    if as_json:
         print(json.dumps({"result": "fail" if problems else "ok", "problems": [p.as_dict() for p in problems]},
                          indent=2, ensure_ascii=False))
-        return 1 if problems else 0
-    for line in problems:
-        print(f"sdlc invariants: {line}")
-    if not problems:
-        print("sdlc invariants: ok")
+    else:
+        for line in problems:
+            print(f"sdlc invariants: {line}")
+        if not problems:
+            print(f"sdlc invariants: {ok_message}")
     return 1 if problems else 0
 
 
