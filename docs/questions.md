@@ -984,3 +984,13 @@ Gaps and conflicts found while building. Format in
   without breaking the API. Why: closest to the reference blocks
   (`notification-list` has no avatars), and it keeps the item to what the
   catalog asks. Decided by the agent (delegated).
+
+- 2026-12-03 P2-37: the block catalog and layout-rules say only that
+  `form-section` groups related fields "with a heading"; nothing says
+  whether it is framed, or what it is to screen readers. Chose: a `card`
+  that is a `group` named by its title and described by its description,
+  with an optional footer for the section's own actions. Why: closest to
+  the reference blocks (`chart-card`, `activity-feed` are cards) and to the
+  `settings` demo, which already groups its fields in cards; a group names
+  the section as focus enters a field, like a fieldset, without adding a
+  landmark per section. Decided by the agent (delegated).

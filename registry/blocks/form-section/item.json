@@ -1,0 +1,22 @@
+{
+  "name": "form-section",
+  "type": "registry:block",
+  "title": "Form section",
+  "description": "A card that groups related form fields under a heading and a line on what they are for, in one column, with an optional footer for the section's own actions.",
+  "registryDependencies": ["card", "utils"],
+  "files": ["FormSection.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A form's related fields need a heading: in the default region of form-page or settings, one section per group, such as a workspace's details or its notifications.",
+    "avoidWhen": "The screen's own title: use page-header. A form of two or three fields with one subject: the fields alone. One field edited in place on a summary: inline-edit-row. A short blocking decision: a dialog.",
+    "data": {
+      "title": "string, required: names the group of fields and is its heading",
+      "description": "string, optional: what the fields are for, read with the group",
+      "headingLevel": "2 | 3 | 4 | 5 | 6, optional: the title's heading level, default 2",
+      "default": "slot: the fields (FormField each), one column, gap-lg apart",
+      "footer": "slot: the section's own actions on the trailing side, such as its save button"
+    },
+    "states": ["long"],
+    "demoStates": ["loading", "error"]
+  }
+}

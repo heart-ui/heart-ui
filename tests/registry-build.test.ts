@@ -53,6 +53,7 @@ describe('registry:build', () => {
         'form',
         'form-control',
         'form-page',
+        'form-section',
         'icon',
         'input',
         'label',
