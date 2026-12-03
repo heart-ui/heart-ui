@@ -1,5 +1,5 @@
 {
-  "scaffold_version": "3.23.0",
+  "scaffold_version": "3.26.0",
   "hosts": [
     "claude-code",
     "antigravity"
@@ -156,7 +156,8 @@
   },
   "migrations": {
     "applied": [
-      "3.6.0-deploy-target"
+      "3.6.0-deploy-target",
+      "3.26.0-review-rounds-top"
     ],
     "skipped": {}
   },
