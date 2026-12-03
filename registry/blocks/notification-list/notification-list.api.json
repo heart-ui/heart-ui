@@ -85,16 +85,16 @@
       ],
       "events": [
         {
-          "name": "select",
-          "payload": "[notification: NotificationListItem, elsewhere: boolean]"
-        },
-        {
           "name": "markAllRead",
           "payload": ""
         },
         {
           "name": "retry",
           "payload": ""
+        },
+        {
+          "name": "select",
+          "payload": "[notification: NotificationListItem, elsewhere: boolean]"
         }
       ]
     }

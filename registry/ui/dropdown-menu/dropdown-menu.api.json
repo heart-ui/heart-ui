@@ -53,12 +53,12 @@
       ],
       "events": [
         {
-          "name": "update:modelValue",
-          "payload": "boolean"
-        },
-        {
           "name": "select",
           "payload": "Event"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "boolean"
         }
       ]
     },
