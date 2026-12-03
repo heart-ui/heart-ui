@@ -30,6 +30,7 @@ describe('registry:build', () => {
       const names = (index.items as { name: string }[]).map((entry) => entry.name).sort()
       expect(names).toEqual([
         'accordion',
+        'activity-feed',
         'alert',
         'app-shell',
         'auth',

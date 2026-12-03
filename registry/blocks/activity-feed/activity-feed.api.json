@@ -1,0 +1,82 @@
+{
+  "name": "activity-feed",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ActivityFeed",
+      "props": [
+        {
+          "name": "events",
+          "type": "ActivityFeedEvent[]",
+          "required": false,
+          "default": "[]",
+          "description": "Newest first."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The events couldn't load: the error message and a retry button show."
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "The heading level of the title."
+        },
+        {
+          "name": "headingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Activity'",
+          "description": "Names the card and its region."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "default": "'No activity yet'"
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Loading activity'",
+          "description": "Read by screen readers while loading."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Activity couldn't load'"
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Try again'"
+        }
+      ],
+      "slots": [
+        {
+          "name": "emptyActions",
+          "description": "The next action in the empty state, such as a button that invites the customer."
+        }
+      ],
+      "events": [
+        {
+          "name": "retry",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}

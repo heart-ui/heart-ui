@@ -167,7 +167,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 | P2-33 | `table-toolbar` | review | P2-43 | `skeleton-page` | todo |
 | P2-34 | `stats-row` | review | P2-44 | `error-state` | todo |
 | P2-35 | `chart-card` | review | P2-45 | `no-results-state` | todo |
-| P2-36 | `activity-feed` | todo | P2-46 | `sign-in-card` | todo |
+| P2-36 | `activity-feed` | review | P2-46 | `sign-in-card` | todo |
 | P2-37 | `form-section` | todo | P2-47 | `profile-summary` | todo |
 
 `file-upload-panel` uses a native file input until P3-09 adds
