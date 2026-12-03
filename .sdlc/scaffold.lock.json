@@ -1,5 +1,5 @@
 {
-  "scaffold_version": "3.26.0",
+  "scaffold_version": "3.26.1",
   "hosts": [
     "claude-code",
     "antigravity"
@@ -7,48 +7,48 @@
   "files": {
     ".github/workflows/sdlc-verify.yml": {
       "class": "seeded",
-      "sha256": "7068f1cd364e56eafaf5a802c344b30cf9cc20674e0f79b0247c454d37f0f14b",
+      "sha256": "15a2896a9fe5f7b9f99140093852811985dd1fabc943264011f1e6dab42912d2",
       "template": "builtin:ci",
-      "render_sha256": "364b57ae3851c0a95b0c1150b162a9257923d54f75835c98c2c9e5c8b4b57fcb"
+      "render_sha256": "98169c9b6cd3670d393598c1842f14ba25e71a5475840abd9d28a931e53473cf"
     },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
-      "sha256": "5d8b4e7a17c442f9a95b49258b621c12f2ca3b031a0eab1402a942c75c3e1ebc",
+      "sha256": "bd2f2f4ad85fd61ee185b8876817bac2b871fc7d564e6f5802f0626b4b54192e",
       "template": "templates/project/ci/invariants.py"
     },
     ".claude/rules/sdlc.md": {
       "class": "generated",
-      "sha256": "6e4d6138a6066d13aca00e6b24062b0bd519ec0f1ac619b264800fd35acc9f69",
+      "sha256": "c33771f446177a7ab3c37125b0e7bcc34357eb7e8dad6069cff5c381d410f55b",
       "template": "templates/project/rules/sdlc.md"
     },
     ".claude/rules/sdlc-code-style.md": {
       "class": "generated",
-      "sha256": "3f341fdc3dd91d3349c9299cfd40255f01e0b6c7dc55abb51c33fa329c3ae616",
+      "sha256": "9ff365706544902b4bee328c53b8be1772e367c6b7389e2c8383c13286d2f52a",
       "template": "templates/project/rules/code-style.md"
     },
     ".claude/rules/sdlc-tests.md": {
       "class": "generated",
-      "sha256": "eeb9e38f5dd4a9e9c105960253408e6c41a0286a84bacaba1510d976c4436074",
+      "sha256": "1cd6d5f6d1051633b06ad54e12f45978118ea73a1fe168d8be6438acde9ea1e7",
       "template": "templates/project/rules/tests.md"
     },
     ".claude/rules/sdlc-migrations.md": {
       "class": "generated",
-      "sha256": "bf82307adb11cb72793703ebc2f9738b45833b688fe77cfe5146673af0688330",
+      "sha256": "4a6e17bb2ed83ca5d3eb8c44e6b7f380ea9bc9883e1eb2c7d4ea364af05dda36",
       "template": "templates/project/rules/migrations.md"
     },
     ".claude/rules/sdlc-sensitive.md": {
       "class": "generated",
-      "sha256": "692a78d02edd78ef70fd746008f96a35957b1a065c2d166170d5f17913e75e91",
+      "sha256": "d373089f932dff9f76d7f8fb7068c76494258aa15fd06b26e34b75244f1f50a1",
       "template": "templates/project/rules/sensitive.md"
     },
     ".claude/rules/sdlc-ci.md": {
       "class": "generated",
-      "sha256": "717e756102540a12b02dfb0368c29125b4221bc6149c045aad835328759b3a34",
+      "sha256": "61bb7bccd17de0a1ce4a8560cc0ecdfe8b8631b5fc01860bda39e1db7bcf2268",
       "template": "templates/project/rules/ci.md"
     },
     ".claude/rules/sdlc-ui.md": {
       "class": "generated",
-      "sha256": "94450e7521dd06ecb974190db89ca2c7b1750c2da495852c4ec6e17506d51b0b",
+      "sha256": "1e8b6531baf9c090fcd68508318052f6adc1e3ecfeba83bea5f36e5676f18e93",
       "template": "templates/project/rules/ui.md"
     },
     ".claude/hookify/sdlc-console-log.md": {
@@ -113,7 +113,7 @@
     },
     ".claude/hookify/sdlc-sensitive-files.md": {
       "class": "seeded",
-      "sha256": "13995ed7006bc4c0a417076deb78bf673650c29c681ee13026f889fc88da7f05",
+      "sha256": "18b55b3d70b3db4ad5d0f35ad9e5f3820765c76d4852acff6578109f9088646c",
       "template": "templates/project/hookify/sdlc-sensitive-files.md"
     },
     ".claude/hookify/sdlc-suppressions.md": {
