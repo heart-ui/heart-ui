@@ -13,7 +13,7 @@
     },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
-      "sha256": "5d8b4e7a17c442f9a95b49258b621c12f2ca3b031a0eab1402a942c75c3e1ebc",
+      "sha256": "bd2f2f4ad85fd61ee185b8876817bac2b871fc7d564e6f5802f0626b4b54192e",
       "template": "templates/project/ci/invariants.py"
     },
     ".claude/rules/sdlc.md": {
@@ -113,7 +113,7 @@
     },
     ".claude/hookify/sdlc-sensitive-files.md": {
       "class": "seeded",
-      "sha256": "13995ed7006bc4c0a417076deb78bf673650c29c681ee13026f889fc88da7f05",
+      "sha256": "18b55b3d70b3db4ad5d0f35ad9e5f3820765c76d4852acff6578109f9088646c",
       "template": "templates/project/hookify/sdlc-sensitive-files.md"
     },
     ".claude/hookify/sdlc-suppressions.md": {
