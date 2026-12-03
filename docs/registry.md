@@ -45,6 +45,7 @@ Fields Heart UI adds go under `meta`, which the schema leaves free-form.
 | `regions` | Layouts | Named slots with what belongs in each |
 | `data` | Blocks, layouts | Shape of the props the item expects |
 | `states` | Blocks, layouts | Subset of `empty`, `loading`, `error`, `long` that the item renders |
+| `demoStates` | Blocks, optional | States from the same four that the block's demo screen renders around it, though the block doesn't, such as the data region below `filter-bar`. The gallery and the visual, axe and SSR runners show them; agents read `states` |
 
 `version` is required everywhere. Blocks need every field that applies to
 them (`useWhen`, `avoidWhen`, `data`, `states`), and layouts need `regions`

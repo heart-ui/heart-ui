@@ -81,3 +81,4 @@
 - 2026-12-02 update knowledge/gotchas/test-harness.md — blocks one theme, Docker and --grep, toolchain prettier flake (from agent memory)
 - 2026-12-02 update knowledge/gotchas/toolchain.md — stale Vite dep cache (from agent memory)
 - 2026-12-03 update knowledge/gotchas/test-harness.md — measure an Input by its box; A5 on demos of blocks without data states (P2-32)
+- 2026-12-03 update knowledge/gotchas/test-harness.md — A5 gotcha now points to meta.demoStates

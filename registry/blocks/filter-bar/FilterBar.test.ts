@@ -395,8 +395,45 @@ describe('FilterBar', () => {
     })
   })
 
+  describe('demo data states', () => {
+    it('shows skeleton rows in a busy data region while loading, with the bar in place', async () => {
+      await mountDemo('filter-bar', { state: 'loading' })
+      await settle()
+      expect(root()).toBeTruthy()
+      expect(document.querySelector('[aria-busy="true"]')).not.toBeNull()
+      expect(document.querySelectorAll('[data-slot="skeleton"]').length).toBeGreaterThan(0)
+      expect(document.querySelectorAll('tbody tr').length).toBe(0)
+      // Pagination shows only while there are rows to page.
+      expect(page.getByRole('navigation', { name: 'Pagination' }).query()).toBeNull()
+    })
+
+    it('shows an error with Retry, which brings the rows back', async () => {
+      await mountDemo('filter-bar', { state: 'error' })
+      await settle()
+      expect(root()).toBeTruthy()
+      expect(document.querySelector('[role="alert"], [data-slot="alert"]')).not.toBeNull()
+      expect(document.querySelectorAll('tbody tr').length).toBe(0)
+      expect(page.getByRole('navigation', { name: 'Pagination' }).query()).toBeNull()
+      await userEvent.click(page.getByRole('button', { name: 'Retry' }).element())
+      await settle()
+      expect(document.querySelectorAll('tbody tr').length).toBeGreaterThan(0)
+      expect(page.getByRole('navigation', { name: 'Pagination' }).query()).not.toBeNull()
+    })
+  })
+
+  describe('demo retry focus', () => {
+    it('moves focus to the search field when Retry, chosen by keyboard, goes away', async () => {
+      await mountDemo('filter-bar', { state: 'error' })
+      await settle()
+      ;(page.getByRole('button', { name: 'Retry' }).element() as HTMLElement).focus()
+      await userEvent.keyboard('{Enter}')
+      await settle()
+      expect(document.activeElement).toBe(page.getByRole('searchbox').element())
+    })
+  })
+
   describe('axe', () => {
-    const states = ['default', 'long'] as const
+    const states = ['default', 'loading', 'error', 'long'] as const
 
     it.each(['light', 'dark'] as const)(
       'reports no violations in each %s demo state',
@@ -404,6 +441,8 @@ describe('FilterBar', () => {
         for (const state of states) {
           await mountDemo('filter-bar', { mode, state })
           await settle()
+          // A state the demo doesn't offer falls back to default, so check it is the one shown.
+          expect(document.querySelector('[aria-pressed="true"]')?.textContent?.trim()).toBe(state)
           await expectNoAxeViolations()
           unmountAll()
         }
@@ -416,6 +455,7 @@ describe('FilterBar', () => {
         await page.viewport(375, 800)
         await mountDemo('filter-bar', { state })
         await settle()
+        expect(document.querySelector('[aria-pressed="true"]')?.textContent?.trim()).toBe(state)
         await expectNoAxeViolations()
         expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth)
         if (state !== 'long') return
