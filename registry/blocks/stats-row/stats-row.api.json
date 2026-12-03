@@ -1,0 +1,77 @@
+{
+  "name": "stats-row",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "StatsRow",
+      "props": [
+        {
+          "name": "stats",
+          "type": "StatsRowStat[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The stats couldn't load: the error message and a retry button show."
+        },
+        {
+          "name": "groupLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Key figures'",
+          "description": "Names the row's group."
+        },
+        {
+          "name": "positiveLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Improved'",
+          "description": "Read by screen readers before a positive change."
+        },
+        {
+          "name": "negativeLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Worsened'",
+          "description": "Read by screen readers before a negative change."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Loading stats'",
+          "description": "Read by screen readers while loading."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Stats couldn't load'"
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Try again'"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "retry",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}
