@@ -80,3 +80,4 @@
 - 2026-12-02 update knowledge/gotchas/registry-items.md — A5 reactive arrays, focus on display:none, Reka select modifiers, CSS-variable classes, self-removing controls (from agent memory, P2-25 to P2-31)
 - 2026-12-02 update knowledge/gotchas/test-harness.md — blocks one theme, Docker and --grep, toolchain prettier flake (from agent memory)
 - 2026-12-02 update knowledge/gotchas/toolchain.md — stale Vite dep cache (from agent memory)
+- 2026-12-03 update knowledge/gotchas/test-harness.md — measure an Input by its box; A5 on demos of blocks without data states (P2-32)

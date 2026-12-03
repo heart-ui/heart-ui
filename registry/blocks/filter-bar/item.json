@@ -1,0 +1,24 @@
+{
+  "name": "filter-bar",
+  "type": "registry:block",
+  "title": "Filter bar",
+  "description": "A search field first, then up to four filter selects (more collapse into a Filters popover) and a button that clears them, directly above the records they filter.",
+  "registryDependencies": ["badge", "button", "input", "label", "popover", "select", "utils"],
+  "files": ["FilterBar.vue", "filter-bar.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A list of many records of one type needs search and a few filters: in the filters region of list-filters, directly above the data it filters.",
+    "avoidWhen": "Rows are selected for bulk actions: use table-toolbar. One search field with no filters: an input of type search. A form that edits records: form-section.",
+    "data": {
+      "filters": "{ id: string (unique, the key in values); label: string (its visible label, naming its select); options: { value: string (never ''); label: string }[] }[], optional: in order; past four they collapse into a Filters popover",
+      "search": "string, v-model:search, default '': the search text, on every keystroke",
+      "values": "Record<string, string>, v-model:values, default {}: each set filter's id and option value; a filter set to Any has no key",
+      "searchLabel": "string, optional: names the search field and is its placeholder, default 'Search'",
+      "filtersLabel": "string, optional: the popover button's text past four filters, default 'Filters'; the button also shows how many filters are set",
+      "anyLabel": "string, optional: the first option of every filter, which unsets it, default 'Any'",
+      "clearLabel": "string, optional: default 'Clear filters'; the button shows only while the search or any key in values has a value, and empties both",
+      "setLabel": "string, optional: read after the Filters button's count, default 'set' ('Filters 2 set')"
+    },
+    "states": ["long"]
+  }
+}

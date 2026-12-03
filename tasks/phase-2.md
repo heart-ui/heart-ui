@@ -163,7 +163,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 | P2-29 | `breadcrumb-bar` | review | P2-39 | `confirm-dialog` | todo |
 | P2-30 | `user-menu` | review | P2-40 | `wizard-footer` | todo |
 | P2-31 | `notification-list` | review | P2-41 | `file-upload-panel` | todo |
-| P2-32 | `filter-bar` | todo | P2-42 | `first-run-state` | todo |
+| P2-32 | `filter-bar` | review | P2-42 | `first-run-state` | todo |
 | P2-33 | `table-toolbar` | todo | P2-43 | `skeleton-page` | todo |
 | P2-34 | `stats-row` | todo | P2-44 | `error-state` | todo |
 | P2-35 | `chart-card` | todo | P2-45 | `no-results-state` | todo |
