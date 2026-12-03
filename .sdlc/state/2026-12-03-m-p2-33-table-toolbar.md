@@ -10,7 +10,7 @@ Started: 2026-12-03
 Base: 1fac4f0
 Owner: 3235400+tammai@users.noreply.github.com
 Tool: claude-code
-Verified: 1fac4f0 tree 3f1a9b5b3528ad2b779b397cc6583c73e1f86882
+Verified: 01d09d8 tree 8c013b279eb0001d2cd155b8f38a25a35512d11e
 Current: Stage 4 – Ship
 
 ## Stages
@@ -50,6 +50,8 @@ inline: this session builds it, one part
 - 2026-12-03 Stage 3: fail — code review r3: CR3-1 high; user chose at the review cap: fix and review once more
 - 2026-12-03 Stage 2: pass
 - 2026-12-03 Stage 3: pass
+- 2026-12-03 Stage 4: fail — user asked to fix the two tickets, CR4-1 and CR4-2: back to Build
+- 2026-12-03 Stage 2: pass
 
 ## Deviations
 - 2026-12-03 test-change registry/blocks/table-toolbar/TableToolbar.test.ts What: a non-null assertion on a row checkbox in the demo test. Why: typecheck (noUncheckedIndexedAccess); no behaviour change.
@@ -57,6 +59,10 @@ inline: this session builds it, one part
 - 2026-12-03 test-change registry/blocks/table-toolbar/TableToolbar.test.ts What: four focus tests for code review r2: a pointer-opened menu (CR2-1, seen failing first), another menu after the toolbar's closed (CR2-2; passes in Chromium without the fix, since the menu returns focus to its trigger, so it guards rather than proves), focus an action moved (CR2-3, seen failing first), and a window-switch blur (CR2-4, seen failing first). Why: code review r2.
 - 2026-12-03 test-change registry/blocks/table-toolbar/TableToolbar.test.ts What: a test that focus stays in a dialog holding the toolbar when the selection empties. Why: code review r3 CR3-1; seen failing first. CR3-2 and CR3-3 (low, unconfirmed) are fixed without a test: neither reproduces in Chromium.
 - 2026-12-03 docs/sdlc/recurring-defects.md What: one line on focus hand-off from a portaled action. Why: the lesson of code review rounds 1 to 3. Effect: docs only.
+- 2026-12-03 test-change registry/blocks/table-toolbar/TableToolbar.test.ts What: tests that a panel open before the toolbar was used keeps focus (CR4-1) and that a dialog a menu item opens after the menu unmounted hands focus to the toolbar (CR4-2). Why: the user asked to fix both tickets; each seen failing first.
+- 2026-12-03 test-change registry/blocks/table-toolbar/TableToolbar.test.ts What: the test's sample actions grow and wrap their labels, as the spec now asks of a caller. Why: CI (Linux fonts are wider) failed the 375 px check on the test's own unwrapped long action at 396 px; the assertion is unchanged, and the toolbar's own controls fitted.
+- 2026-12-03 registry/blocks/table-toolbar/table-toolbar.md What: Do asks callers to let a long action label wrap. Why: a nowrap Button with a long label overflows at 375 px (CI). Effect: docs only.
+- 2026-12-03 test-change registry/blocks/table-toolbar/TableToolbar.test.ts What: the menu-to-dialog test runs with Reka's default focus restore (CR5-1; passes in Chromium before the fix, so it guards) and with the restore skipped after a 1.2 s pause on the item (CR5-2, seen failing first); a submenu test returns to the parent after a pause (CR5-2, seen failing first). Why: code review r5.
 
 ## Open questions
 -

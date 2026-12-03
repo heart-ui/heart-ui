@@ -83,6 +83,9 @@ usually `button`s. The root is a labelled `group`; attributes go to it.
 Put it at the top of the `data` region, above a table whose rows have
 checkboxes bound to the same `selected` keys, and a header checkbox that
 selects the rows on the page. Show it only while the table has rows.
+Give an action with a long or translated label room to wrap, as "Clear
+selection" does (`class="h-auto min-h-control-md max-w-full py-1"` and a
+label with `whitespace-normal`), so it fits at 375 px.
 
 ## Do not
 

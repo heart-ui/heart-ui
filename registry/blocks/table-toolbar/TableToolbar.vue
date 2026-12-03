@@ -42,22 +42,38 @@ const count = computed(() =>
 const rootRef = useTemplateRef<HTMLElement>('rootRef')
 const controls = useTemplateRef<HTMLElement>('controls')
 const holding = ref(false)
-// An action may open a menu or dialog in a portal, outside the controls. The toolbar owns the
-// overlay that takes focus after a press or focus in its controls (a pointer-opened menu takes
-// the first focus where buttons don't on click), and any it opens in turn; a press or focus
-// anywhere else ends that.
+// An action may open a menu or dialog in a portal, outside the controls. The toolbar owns an
+// overlay that opened after a press or focus in its controls and then takes focus (a
+// pointer-opened menu takes the first focus where buttons don't on click), and one an owned
+// overlay opens in turn: while it is open (a submenu, and back), or soon after it closed (a menu
+// item that opens a dialog). An overlay open before the press is the page's. A press or focus anywhere
+// else ends ownership.
 const overlay = '[role="menu"], [role="dialog"], [role="alertdialog"], [role="listbox"]'
+const handOn = 1000
 let armed = false
 let owned: Element | null = null
+let lastInOwned = 0
+let present = new Set<Element>()
 function claim(target: Element) {
   // An overlay holding the toolbar (a dialog with the table in it) is the page, not one it opened.
   const found = target.closest(overlay)
   const box = found && !found.contains(rootRef.value ?? null) ? found : null
+  const now = Date.now()
   if (controls.value?.contains(target)) {
     armed = true
+    // The overlay it owns stays its own: a closing menu gives focus back to its trigger while the
+    // dialog it opened is already showing.
+    present = new Set([...document.querySelectorAll(overlay)].filter((box) => box !== owned))
     owned = null
-  } else if (box) {
-    owned = armed || owned?.isConnected ? box : null
+  } else if (box && box === owned) {
+    lastInOwned = now
+  } else if (
+    box &&
+    !present.has(box) &&
+    (armed || owned?.isConnected || (owned && now - lastInOwned < handOn))
+  ) {
+    owned = box
+    lastInOwned = now
     armed = false
   } else {
     armed = false
@@ -66,13 +82,20 @@ function claim(target: Element) {
 }
 const onFocusin = (event: FocusEvent) => claim(event.target as Element)
 const onPointerdown = (event: PointerEvent) => claim(event.target as Element)
+// Choosing an item by key fires no focus event, so a key press in the owned overlay restarts the
+// window it hands on in once it closes.
+const onKeydown = (event: KeyboardEvent) => {
+  if (owned?.contains(event.target as Node)) lastInOwned = Date.now()
+}
 onMounted(() => {
   document.addEventListener('focusin', onFocusin)
   document.addEventListener('pointerdown', onPointerdown, true)
+  document.addEventListener('keydown', onKeydown, true)
 })
 onBeforeUnmount(() => {
   document.removeEventListener('focusin', onFocusin)
   document.removeEventListener('pointerdown', onPointerdown, true)
+  document.removeEventListener('keydown', onKeydown, true)
 })
 
 watch(any, (now) => {

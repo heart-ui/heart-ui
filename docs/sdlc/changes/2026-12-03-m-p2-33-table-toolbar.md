@@ -74,9 +74,15 @@ The working loop's next ready task is P2-33 `table-toolbar` (tasks/phase-2.md, R
   - CR2-3: the deferred hand-off moves focus only while it is lost or still in the closing overlay.
   - CR2-4: a window switch no longer removes the toolbar's `tabindex`.
   - CR3-2 and CR3-3 (unconfirmed, no Chromium repro, so no test): ownership doesn't pass on from a closed overlay; the toolbar stays focusable only if focus lands on it.
+- **Fixed after the PR opened (the user asked to fix both tickets):**
+  - CR4-1: an overlay counts as the toolbar's only if it wasn't open at the last press or focus in its controls, so a panel already open keeps focus.
+  - CR4-2: ownership passes from an owned overlay to one it opens while it is open (a submenu, and back) or within 1 s of the last key, press or focus in it after it closed (a menu item that opens a dialog).
+  - Code, round 5 (`code-reviewer-r5.md`, PASS) found two mediums in that fix, both fixed with tests:
+    - CR5-1: the overlay it owns is left out of the snapshot. Its test passes in Chromium without the fix, so it guards.
+    - CR5-2: the window applies only once the overlay has closed, and a key press in it restarts the window (seen failing first).
+  - CI on the first push failed the 375 px check on the test's own unwrapped long action (Linux fonts are wider). The test's sample actions now wrap, as the spec now asks of callers. The assertion is unchanged.
 - **Tickets:**
-  - CR4-1 (medium): an overlay already open on the page (a non-modal side panel, an always-mounted listbox) can still be taken as one the toolbar opened when focus goes there from the controls. Fix: own only an overlay whose trigger in the controls has `aria-controls` naming it, or one that mounted after the press.
-  - CR4-2 (low, unconfirmed): a dialog opened from a toolbar menu item may not be owned if the menu unmounts before the dialog takes focus.
+  - CR5-3 (low, unconfirmed): an overlay a consumer keeps mounted but hidden before the press (`forceMount` with `v-show`) is never owned. No Heart UI component does this.
 - **Drift and manual checks:**
   - Deviations: each test change, recorded red at the base; AC-003 widened to menus an action opens (accepted by the user at the trust anchor).
   - No manual ACs. 30 new baselines await approval at merge.

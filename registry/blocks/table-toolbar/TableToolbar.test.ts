@@ -6,8 +6,12 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import {
   expectNoAxeViolations,
   mountDemo,
@@ -48,13 +52,15 @@ function renderToolbar(
             actionLabels.map((label) =>
               h(
                 Button,
+                // As the spec asks of a caller's action: it grows and its label wraps.
                 {
+                  class: 'h-auto min-h-control-md max-w-full py-1 *:min-w-0',
                   onClick: () => {
                     given.push([...keys])
                     if (label === 'Archive') selected.value = []
                   },
                 },
-                () => label,
+                () => h('span', { class: 'min-w-0 wrap-break-word whitespace-normal' }, label),
               ),
             ),
         },
@@ -322,6 +328,144 @@ describe('TableToolbar', () => {
       await new Promise((resolve) => setTimeout(resolve, 50))
       expect(document.activeElement).toBe(row)
       expect(root().hasAttribute('tabindex')).toBe(false)
+    })
+
+    it('leaves focus in a panel that was open before the toolbar was used', async () => {
+      const selected = ref<TableToolbarKey[]>(['a'])
+      render(() =>
+        h('div', [
+          h(
+            TableToolbar,
+            {
+              selected: selected.value,
+              'onUpdate:selected': (value: TableToolbarKey[]) => (selected.value = value),
+            },
+            { actions: () => h(Button, null, () => 'Export') },
+          ),
+          h('div', { role: 'dialog', 'aria-label': 'Details' }, [
+            h('button', { type: 'button', onClick: () => (selected.value = []) }, 'Deselect'),
+          ]),
+        ]),
+      )
+      await settle()
+      ;(button('Export').element() as HTMLElement).focus()
+      const deselect = button('Deselect').element() as HTMLElement
+      deselect.focus()
+      await userEvent.keyboard('{Enter}')
+      await wait()
+      expect(document.activeElement).toBe(deselect)
+      expect(root().hasAttribute('tabindex')).toBe(false)
+    })
+
+    // A menu item that opens a dialog: as Reka's default leaves it (focus goes back to the
+    // trigger as the menu closes), or with that skipped and the dialog opening after the menu
+    // unmounted. A pause on the item before choosing it is the keyboard user's.
+    async function chooseDialogFromMenu(options: { skipRestore: boolean; pause: number }) {
+      const selected = ref<TableToolbarKey[]>(['a'])
+      const open = ref(false)
+      const openDialog = () =>
+        options.skipRestore ? setTimeout(() => (open.value = true), 300) : (open.value = true)
+      render(() =>
+        h('div', [
+          h(
+            TableToolbar,
+            {
+              selected: selected.value,
+              'onUpdate:selected': (value: TableToolbarKey[]) => (selected.value = value),
+            },
+            {
+              actions: () =>
+                h(DropdownMenu, null, () => [
+                  h(DropdownMenuTrigger, { asChild: true }, () => h(Button, null, () => 'More')),
+                  h(
+                    DropdownMenuContent,
+                    options.skipRestore
+                      ? { onCloseAutoFocus: (event: Event) => event.preventDefault() }
+                      : null,
+                    () => h(DropdownMenuItem, { onSelect: openDialog }, () => 'Archive…'),
+                  ),
+                ]),
+            },
+          ),
+          h(
+            Dialog,
+            { open: open.value, 'onUpdate:open': (value: boolean) => (open.value = value) },
+            () =>
+              h(DialogContent, null, () => [
+                h(DialogTitle, null, () => 'Archive customers'),
+                h(
+                  Button,
+                  {
+                    onClick: () => {
+                      selected.value = []
+                      open.value = false
+                    },
+                  },
+                  () => 'Archive',
+                ),
+              ]),
+          ),
+        ]),
+      )
+      await settle()
+      ;(button('More').element() as HTMLElement).focus()
+      await userEvent.keyboard('{Enter}')
+      await wait()
+      await new Promise((resolve) => setTimeout(resolve, options.pause))
+      await userEvent.keyboard('{Enter}')
+      await wait()
+      await expect.element(page.getByRole('dialog', { name: 'Archive customers' })).toBeVisible()
+      await userEvent.click(button('Archive').element())
+      await wait()
+      expect(document.activeElement).toBe(root())
+    }
+
+    it('moves focus to the toolbar when a dialog a menu item opened clears the selection', () =>
+      chooseDialogFromMenu({ skipRestore: false, pause: 0 }))
+
+    it('does so when the dialog opens after the menu unmounted, chosen after a pause', () =>
+      chooseDialogFromMenu({ skipRestore: true, pause: 1200 }))
+
+    it('moves focus to the toolbar from a parent menu item after a pause in a submenu', async () => {
+      const selected = ref<TableToolbarKey[]>(['a'])
+      render(() =>
+        h(
+          TableToolbar,
+          {
+            selected: selected.value,
+            'onUpdate:selected': (value: TableToolbarKey[]) => (selected.value = value),
+          },
+          {
+            actions: () =>
+              h(DropdownMenu, null, () => [
+                h(DropdownMenuTrigger, { asChild: true }, () => h(Button, null, () => 'More')),
+                h(DropdownMenuContent, null, () => [
+                  h(DropdownMenuItem, { onSelect: () => (selected.value = []) }, () => 'Archive'),
+                  h(DropdownMenuSub, null, () => [
+                    h(DropdownMenuSubTrigger, null, () => 'Move to'),
+                    h(DropdownMenuSubContent, null, () =>
+                      h(DropdownMenuItem, null, () => 'Another workspace'),
+                    ),
+                  ]),
+                ]),
+              ]),
+          },
+        ),
+      )
+      await settle()
+      ;(button('More').element() as HTMLElement).focus()
+      await userEvent.keyboard('{Enter}')
+      await wait()
+      await userEvent.keyboard('{ArrowDown}{ArrowRight}')
+      await wait()
+      await expect.element(page.getByRole('menuitem', { name: 'Another workspace' })).toHaveFocus()
+      await new Promise((resolve) => setTimeout(resolve, 1200))
+      await userEvent.keyboard('{ArrowLeft}{ArrowUp}')
+      await wait()
+      await expect.element(page.getByRole('menuitem', { name: 'Archive' })).toHaveFocus()
+      await userEvent.keyboard('{Enter}')
+      await wait()
+      expect(document.activeElement).toBe(root())
     })
 
     it('is not focusable once focus leaves it', async () => {
