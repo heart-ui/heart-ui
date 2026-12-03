@@ -3,7 +3,7 @@ import { inject, ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import { demoStateKey, type DemoState, type ProvidedDemoState } from './demo-state'
 
-// The states come from the gallery, which reads them from the item's meta.states, so the switch
+// The states come from the gallery, which reads them from the item's meta (statesFor), so the switch
 // and the visual, axe and SSR runners always agree.
 export type DemoStatesProps = { groupLabel?: string }
 

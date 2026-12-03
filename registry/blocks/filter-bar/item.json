@@ -19,6 +19,7 @@
       "clearLabel": "string, optional: default 'Clear filters'; the button shows only while the search or any key in values has a value, and empties both",
       "setLabel": "string, optional: read after the Filters button's count, default 'set' ('Filters 2 set')"
     },
-    "states": ["long"]
+    "states": ["long"],
+    "demoStates": ["loading", "error"]
   }
 }

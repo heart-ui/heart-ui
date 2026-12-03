@@ -19,6 +19,11 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "enum": ["empty", "loading", "error", "long"] }
+    },
+    "demoStates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["empty", "loading", "error", "long"] }
     }
   }
 }

@@ -47,7 +47,7 @@ export function demoStates(kind: DemoKind, name: string, registry = registryDir)
   if (kind === 'ui') return statesFor(kind, undefined)
   const itemPath = join(registry, kind, name, 'item.json')
   if (!existsSync(itemPath)) return statesFor(kind, undefined)
-  let item: { meta?: { states?: unknown } } | null
+  let item: { meta?: { states?: unknown; demoStates?: unknown } } | null
   try {
     item = JSON.parse(readFileSync(itemPath, 'utf8')) as typeof item
   } catch {

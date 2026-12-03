@@ -58,7 +58,8 @@ interface FilterBarProps {
   counts the filters that are set ("Filters 2 set" to screen readers).
 
 The bar holds no data of its own: the data region below it renders
-`empty`, `loading` and `error`. A search or filter that matches nothing
+`empty`, `loading` and `error` (the demo shows them through
+`meta.demoStates`). A search or filter that matches nothing
 is a no-results state there, offering "Clear filters".
 
 "Clear filters" shows only while the search or a filter is set (any key

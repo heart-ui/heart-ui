@@ -41,11 +41,12 @@ export class RegistryError extends Error {}
 // Each source folder, the item type its items must have, and the meta fields that apply to it
 // (docs/registry.md, Registry format and Item metadata). Blocks and layouts need every field
 // they take: agents match screens on useWhen and avoidWhen, and demos render each of states.
+// A block may add demoStates: states its demo screen renders around it, which it doesn't.
 const blockMeta = ['version', 'useWhen', 'avoidWhen', 'data', 'states'] as const
 const layoutMeta = ['version', 'useWhen', 'avoidWhen', 'regions', 'data', 'states'] as const
 const kinds = {
   ui: { type: 'registry:ui', meta: ['version', 'tier'], required: ['version'] },
-  blocks: { type: 'registry:block', meta: blockMeta, required: blockMeta },
+  blocks: { type: 'registry:block', meta: [...blockMeta, 'demoStates'], required: blockMeta },
   layouts: { type: 'registry:block', meta: layoutMeta, required: layoutMeta },
   lib: { type: 'registry:lib', meta: ['version'], required: ['version'] },
 } as const

@@ -23,7 +23,7 @@ export const demos = indexDemos(
 )
 
 // The whole module, not its `meta` export: an item.json without meta must not break the gallery.
-const items = import.meta.glob<{ default?: { meta?: { states?: unknown } } }>(
+const items = import.meta.glob<{ default?: { meta?: { states?: unknown; demoStates?: unknown } } }>(
   '@registry/{blocks,layouts}/*/item.json',
   { eager: true },
 )
@@ -83,7 +83,7 @@ export function galleryAttrs(query: Record<string, unknown>) {
   }
 }
 
-/** What the gallery provides a demo: its `state` query parameter and the states its item renders. */
+/** What the gallery provides a demo: its `state` query parameter and the states its demo shows. */
 export function galleryState(name: string, query: Record<string, unknown>): ProvidedDemoState {
   return { state: first(query.state), states: demoStatesOf(name) }
 }

@@ -970,3 +970,7 @@ Gaps and conflicts found while building. Format in
   as a real list screen does, both false in the demo. Why: the demo is a
   screen the audit judges; adding states the block doesn't render to its
   `meta.states` would mislead agents. Decided by the agent (delegated).
+  Answer (owner, 2026-12-03): add an optional `meta.demoStates` that the
+  gallery and the visual, axe and SSR runners read; `filter-bar`'s demo
+  offers loading and error through it. Moved into
+  [registry.md](registry.md#item-metadata).

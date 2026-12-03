@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -94,10 +94,19 @@ const longFilters: FilterBarFilter[] = [
   },
 ]
 
-// A real screen sets these from its fetch. The bar has no loading or error state of its own, so
-// the demo offers only default and long; a search or filter that matches nothing shows no-results.
-const pending = ref(false)
-const failed = ref(false)
+// The bar has no loading or error state of its own; the screen's data region does, so the demo
+// offers them through meta.demoStates. A search or filter that matches nothing shows no-results.
+const retried = ref(false)
+const bar = useTemplateRef<{ $el: HTMLElement }>('bar')
+// Retry goes away once chosen; focus that was on it moves to the search, above the rows it loaded.
+function retry(event: MouseEvent) {
+  const hadFocus = event.currentTarget === document.activeElement
+  retried.value = true
+  if (!hadFocus) return
+  void nextTick(() =>
+    bar.value?.$el.querySelector<HTMLInputElement>('input[type="search"]')?.focus(),
+  )
+}
 const pageSize = 10
 const page = ref(1)
 const search = ref('')
@@ -118,6 +127,12 @@ watch([search, values], () => {
 function reset() {
   search.value = ''
   values.value = {}
+}
+// Pagination shows only while the table has rows to page (list-filters).
+const hasRows = (state: string) => state !== 'loading' && !(state === 'error' && !retried.value)
+function changeState() {
+  reset()
+  retried.value = false
 }
 const statusVariant: Record<Customer['status'], 'success' | 'info' | 'neutral'> = {
   active: 'success',
@@ -152,13 +167,14 @@ const statusVariant: Record<Customer['status'], 'success' | 'info' | 'neutral'> 
       <span class="truncate font-medium">Customers</span>
     </template>
 
-    <DemoStates v-slot="{ state }" @change="reset">
-      <ListFilters :loading="pending">
+    <DemoStates v-slot="{ state }" @change="changeState">
+      <ListFilters :loading="state === 'loading'">
         <template #header>
           <h1 class="text-2xl font-semibold">Customers</h1>
         </template>
         <template #filters>
           <FilterBar
+            ref="bar"
             v-model:search="search"
             v-model:values="values"
             :filters="state === 'long' ? longFilters : filters"
@@ -170,7 +186,7 @@ const statusVariant: Record<Customer['status'], 'success' | 'info' | 'neutral'> 
           />
         </template>
         <template #data>
-          <div v-if="pending" class="flex flex-col gap-gap-sm">
+          <div v-if="state === 'loading'" class="flex flex-col gap-gap-sm">
             <div v-for="row in 7" :key="row" class="grid grid-cols-3 gap-gap-md">
               <Skeleton
                 v-for="column in 3"
@@ -179,12 +195,15 @@ const statusVariant: Record<Customer['status'], 'success' | 'info' | 'neutral'> 
               />
             </div>
           </div>
-          <div v-else-if="failed" class="flex flex-col items-start gap-gap-md">
+          <div
+            v-else-if="state === 'error' && !retried"
+            class="flex flex-col items-start gap-gap-md"
+          >
             <Alert variant="danger">
               <AlertTitle>Customers couldn't load</AlertTitle>
               <AlertDescription>Check your connection, then try again.</AlertDescription>
             </Alert>
-            <Button variant="outline" @click="failed = false">Retry</Button>
+            <Button variant="outline" @click="retry">Retry</Button>
           </div>
           <EmptyState
             v-else-if="matching.length === 0"
@@ -220,7 +239,7 @@ const statusVariant: Record<Customer['status'], 'success' | 'info' | 'neutral'> 
             </TableBody>
           </Table>
         </template>
-        <template v-if="matching.length > pageSize" #pagination>
+        <template v-if="hasRows(state) && matching.length > pageSize" #pagination>
           <Pagination v-model:page="page" :total="matching.length" :page-size="pageSize" />
         </template>
       </ListFilters>
