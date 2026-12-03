@@ -974,3 +974,13 @@ Gaps and conflicts found while building. Format in
   gallery and the visual, axe and SSR runners read; `filter-bar`'s demo
   offers loading and error through it. Moved into
   [registry.md](registry.md#item-metadata).
+
+- 2026-12-03 P2-36: the `avatar` change record (P2-06) names
+  `activity-feed` among the blocks that need a person's picture, but the
+  block catalog row and layout-rules say nothing of avatars, and an
+  event's actor may be a system or an integration with no picture.
+  Chose: the first `activity-feed` shows the actor as text only, with no
+  `avatar` dependency; an optional picture field can be added later
+  without breaking the API. Why: closest to the reference blocks
+  (`notification-list` has no avatars), and it keeps the item to what the
+  catalog asks. Decided by the agent (delegated).

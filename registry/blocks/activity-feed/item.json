@@ -1,0 +1,35 @@
+{
+  "name": "activity-feed",
+  "type": "registry:block",
+  "title": "Activity feed",
+  "description": "What happened to one record or account, newest first: each event's summary, who did it and when, in a card with its loading, empty and error states.",
+  "registryDependencies": [
+    "alert",
+    "button",
+    "card",
+    "empty-state",
+    "separator",
+    "skeleton",
+    "utils"
+  ],
+  "files": ["ActivityFeed.vue", "activity-feed.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A screen shows the history of one record or account, such as a customer's sign-ins, upgrades and comments: in the detail-page or dashboard layout's aside or main region.",
+    "avoidWhen": "News that concerns the signed-in person, with unread ones marked: use notification-list. Records people filter, sort or page through: a table in list-filters. An audit log people search: a table.",
+    "data": {
+      "events": "{ id: string; summary: string; actor?: string; description?: string; time: string; datetime?: string }[], optional: newest first; summary is a whole sentence, time is shown as given, with datetime the time is a <time>; none shows the empty state",
+      "loading": "boolean, optional: three event-shaped skeleton rows hidden from screen readers; a status announces loadingLabel",
+      "error": "boolean, optional: a danger alert and a retry button",
+      "headingLevel": "2 | 3 | 4 | 5 | 6, optional: the title's heading level, default 2",
+      "headingLabel": "string, optional: names the card and its region, default 'Activity'",
+      "emptyLabel": "string, optional: default 'No activity yet'",
+      "loadingLabel": "string, optional: default 'Loading activity'",
+      "errorLabel": "string, optional: default \"Activity couldn't load\"",
+      "retryLabel": "string, optional: default 'Try again'",
+      "retry": "event: the person chose retry",
+      "emptyActions": "slot: the next action in the empty state"
+    },
+    "states": ["empty", "loading", "error", "long"]
+  }
+}
