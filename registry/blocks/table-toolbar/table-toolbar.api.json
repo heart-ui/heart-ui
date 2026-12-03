@@ -1,0 +1,51 @@
+{
+  "name": "table-toolbar",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "TableToolbar",
+      "props": [
+        {
+          "name": "selectedLabel",
+          "type": "string",
+          "required": false,
+          "default": "'{count} selected'",
+          "description": "Shown and announced while rows are selected; `{count}` becomes their number."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Clear selection'"
+        },
+        {
+          "name": "toolbarLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Table actions'",
+          "description": "Names the toolbar's group."
+        },
+        {
+          "name": "selected",
+          "type": "TableToolbarKey[]",
+          "required": false,
+          "default": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:selected",
+          "payload": "TableToolbarKey[]"
+        }
+      ]
+    }
+  ]
+}

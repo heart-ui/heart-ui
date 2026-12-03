@@ -71,6 +71,7 @@ describe('block demos', () => {
       'filter-bar',
       'notification-list',
       'page-header',
+      'table-toolbar',
       'user-menu',
     ])
   })

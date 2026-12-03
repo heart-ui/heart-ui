@@ -69,6 +69,7 @@ describe('registry:build', () => {
         'skeleton',
         'switch',
         'table',
+        'table-toolbar',
         'tabs',
         'textarea',
         'toast',
