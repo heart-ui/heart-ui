@@ -1,0 +1,41 @@
+{
+  "name": "form-section",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "FormSection",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Names the group of fields."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "One or two lines on what the fields are for; screen readers read it with the group."
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "The heading level of the title."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "description": "The fields, one column."
+        },
+        {
+          "name": "footer",
+          "description": "The section's own actions, such as its save button, the primary one last."
+        }
+      ],
+      "events": []
+    }
+  ]
+}
