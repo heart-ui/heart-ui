@@ -38,11 +38,11 @@
       ],
       "events": [
         {
-          "name": "update:open",
+          "name": "update:collapsed",
           "payload": "boolean"
         },
         {
-          "name": "update:collapsed",
+          "name": "update:open",
           "payload": "boolean"
         }
       ]

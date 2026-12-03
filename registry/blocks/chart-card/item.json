@@ -1,0 +1,30 @@
+{
+  "name": "chart-card",
+  "type": "registry:block",
+  "title": "Chart card",
+  "description": "A card that frames one chart with its title, description and controls, and shows its loading, empty and error states.",
+  "registryDependencies": ["alert", "button", "card", "empty-state", "skeleton", "utils"],
+  "files": ["ChartCard.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A screen shows a measure over time or a breakdown people read at a glance: in the dashboard layout's main or aside region.",
+    "avoidWhen": "The few headline figures of a screen: use stats-row. Values people compare, sort or look up exactly: a table. A chart that is the whole page's subject: the chart alone in the page's default region.",
+    "data": {
+      "title": "string, required: names the card and its region",
+      "description": "string, optional: what the chart shows, such as its period and unit",
+      "headingLevel": "2 | 3 | 4 | 5 | 6, optional: the title's heading level, default 2",
+      "loading": "boolean, optional: a chart-shaped skeleton hidden from screen readers; a status announces loadingLabel",
+      "error": "boolean, optional: a danger alert and a retry button",
+      "empty": "boolean, optional: an empty state titled emptyLabel with the emptyActions slot",
+      "emptyLabel": "string, optional: default 'No data yet'",
+      "loadingLabel": "string, optional: default 'Loading chart'",
+      "errorLabel": "string, optional: default \"Chart couldn't load\"",
+      "retryLabel": "string, optional: default 'Try again'",
+      "retry": "event: the person chose retry",
+      "default": "slot: the chart",
+      "actions": "slot: controls beside the title, such as a period switch",
+      "emptyActions": "slot: the next action in the empty state"
+    },
+    "states": ["empty", "loading", "error", "long"]
+  }
+}

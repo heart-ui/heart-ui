@@ -52,3 +52,7 @@ One line per defect: what it looks like, then the severity.
 - A focus hand-off for a control removed by its own action that checks only whether focus is inside the control's container, missing an action whose menu or dialog sits in a portal; ownership keyed to focus history alone also misses a menu opened by pointer where the clicked button takes no focus (Safari, Firefox on macOS), and takes an overlay holding the component as one it opened: high.
 - A meaning given by colour (good or bad news, a status) with words only for screen readers, so sighted people who can't tell the colours apart lose it (WCAG 1.4.1); add a visible cue such as an icon or text: high.
 - `aria-busy="true"` on an element that holds a live region (the loading status), which lets screen readers hold back the status's words until it clears; keep busy off any ancestor of the status, or drop it: medium.
+- A slot for content of any width (a chart, a table) with no scroll container of its own, passing only because the demo's content brings one; a wider child then scrolls the page: high.
+- A scroll container that turns into a tab stop when it overflows but measures only its children at mount, so content that grows or is swapped later is never measured; watch mutations in the subtree too: high.
+- An empty state's action styled `primary` beside a page header's primary action, so one view has two primary buttons: high.
+- A snapshot or generated list that keeps the order a shared type checker returns, which shifts when an unrelated item is added; sort it: medium.
