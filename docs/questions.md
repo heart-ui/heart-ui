@@ -963,3 +963,10 @@ Gaps and conflicts found while building. Format in
   shows only "No notifications" (`emptyLabel`) in its `empty-state`.
   Why: inventing an action (a settings link) would be filler the block
   can't know. Decided by the agent (delegated).
+- 2026-12-03 P2-32: audit A5 requires a block demo's screen to handle
+  loading and error in its data region, but `filter-bar` renders neither
+  (its `meta.states` is `long` only), so the demo can't show them.
+  Chose: the demo's data region handles `pending` and `failed` page state,
+  as a real list screen does, both false in the demo. Why: the demo is a
+  screen the audit judges; adding states the block doesn't render to its
+  `meta.states` would mislead agents. Decided by the agent (delegated).

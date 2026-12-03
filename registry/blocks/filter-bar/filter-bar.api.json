@@ -1,0 +1,74 @@
+{
+  "name": "filter-bar",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "FilterBar",
+      "props": [
+        {
+          "name": "filters",
+          "type": "FilterBarFilter[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Search'",
+          "description": "Names the search field, and is its placeholder."
+        },
+        {
+          "name": "filtersLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Filters'",
+          "description": "The popover button's text past four filters."
+        },
+        {
+          "name": "anyLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Any'",
+          "description": "The option that unsets a filter."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Clear filters'"
+        },
+        {
+          "name": "setLabel",
+          "type": "string",
+          "required": false,
+          "default": "'set'",
+          "description": "Read after the Filters button's count: \"Filters 2 set\"."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "values",
+          "type": "Record<string, string>",
+          "required": false,
+          "default": "{}"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "update:search",
+          "payload": "string"
+        },
+        {
+          "name": "update:values",
+          "payload": "Record<string, string>"
+        }
+      ]
+    }
+  ]
+}
