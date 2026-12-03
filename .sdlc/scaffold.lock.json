@@ -7,9 +7,9 @@
   "files": {
     ".github/workflows/sdlc-verify.yml": {
       "class": "seeded",
-      "sha256": "822d53801cd504beb4518aac345c7798bfb03e2c44028fd9d90e24511f8ce96a",
+      "sha256": "7068f1cd364e56eafaf5a802c344b30cf9cc20674e0f79b0247c454d37f0f14b",
       "template": "builtin:ci",
-      "render_sha256": "c5cccb29c4ef48ed8335592cc299041dfd63d671cc1487739b0569df92a9ffcc"
+      "render_sha256": "364b57ae3851c0a95b0c1150b162a9257923d54f75835c98c2c9e5c8b4b57fcb"
     },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
