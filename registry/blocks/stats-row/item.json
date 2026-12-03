@@ -1,0 +1,27 @@
+{
+  "name": "stats-row",
+  "type": "registry:block",
+  "title": "Stats row",
+  "description": "A row of key measures, each in a card with its label, its value, and how it changed, marked by colour, an icon and words by whether that is good news.",
+  "registryDependencies": ["alert", "badge", "button", "card", "skeleton", "icon", "utils"],
+  "files": ["StatsRow.vue", "stats-row.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A screen leads with the few measures that matter most: in the dashboard layout's stats region, or a record's headline figures in the detail-page layout's summary region.",
+    "avoidWhen": "A measure over time: use chart-card. Many measures people compare or sort: a table. One record's fields and values: the detail-page's main region.",
+    "data": {
+      "stats": "{ id: string (unique); label: string; value: string (formatted); change?: string (formatted, such as '+12.4%'); trend?: 'positive' | 'negative' | 'neutral' (whether the change is good news); description?: string (such as 'vs last month') }[], optional",
+      "loading": "boolean, optional: skeleton cards, one per stat or four, hidden from screen readers; a status announces loadingLabel",
+      "error": "boolean, optional: a danger alert and a retry button",
+      "groupLabel": "string, optional: names the row's group, default 'Key figures'",
+      "positiveLabel": "string, optional: read before a positive change, default 'Improved'",
+      "negativeLabel": "string, optional: read before a negative change, default 'Worsened'",
+      "loadingLabel": "string, optional: default 'Loading stats'",
+      "errorLabel": "string, optional: default \"Stats couldn't load\"",
+      "retryLabel": "string, optional: default 'Try again'",
+      "retry": "event: the person chose retry"
+    },
+    "states": ["loading", "error", "long"],
+    "demoStates": ["empty"]
+  }
+}
