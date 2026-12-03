@@ -102,12 +102,11 @@ export function apiSlots(component: ApiComponent): ApiSlot[] {
   return component.slots.map(({ name, description }) => ({ name, description }))
 }
 
+// By name: the checker's order depends on which components it checked before this one.
 export function apiEvents(component: ApiComponent): ApiEvent[] {
-  return component.events.map(({ name, type, description }) => ({
-    name,
-    payload: payloadText(type),
-    description,
-  }))
+  return component.events
+    .map(({ name, type, description }) => ({ name, payload: payloadText(type), description }))
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
 }
 
 const unquote = (text: string) => text.replace(/^(['"])(.*)\1$/, '$2')
