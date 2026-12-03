@@ -67,6 +67,7 @@ describe('block demos', () => {
 
   it('include every block built so far', () => {
     expect(blocks.map((entry) => entry.name).sort()).toEqual([
+      'activity-feed',
       'breadcrumb-bar',
       'chart-card',
       'filter-bar',
