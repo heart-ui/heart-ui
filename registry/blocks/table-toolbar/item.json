@@ -1,0 +1,22 @@
+{
+  "name": "table-toolbar",
+  "type": "registry:block",
+  "title": "Table toolbar",
+  "description": "The bar above a table that, while rows are selected, says how many and offers the actions that apply to all of them, with a button that clears the selection.",
+  "registryDependencies": ["button", "utils"],
+  "files": ["TableToolbar.vue", "table-toolbar.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "Users select rows in a table to act on several records at once: at the top of the data region of list-filters, directly above the table whose rows it acts on.",
+    "avoidWhen": "Search and filters for the list: use filter-bar. Actions on the whole page, such as creating a record: page-header. An action on one row: a trailing menu on the row.",
+    "data": {
+      "selected": "(string | number)[], v-model:selected, default []: the selected rows' keys; Clear selection empties it",
+      "selectedLabel": "string, optional: shown and announced while rows are selected, {count} becomes their number, default '{count} selected'",
+      "clearLabel": "string, optional: default 'Clear selection'; shows only while rows are selected",
+      "toolbarLabel": "string, optional: names the toolbar's group, default 'Table actions'",
+      "slots": "default: shown while nothing is selected (a row count, view options); actions ({ selected }): the bulk actions, shown only while rows are selected"
+    },
+    "states": ["long"],
+    "demoStates": ["empty", "loading", "error"]
+  }
+}
