@@ -13,7 +13,7 @@
     },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
-      "sha256": "dc781332502df596ade45fe9f268cb09f31fd31f154e9326db78e1e04bf108ce",
+      "sha256": "5d8b4e7a17c442f9a95b49258b621c12f2ca3b031a0eab1402a942c75c3e1ebc",
       "template": "templates/project/ci/invariants.py"
     },
     ".claude/rules/sdlc.md": {
