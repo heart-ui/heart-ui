@@ -56,3 +56,6 @@ One line per defect: what it looks like, then the severity.
 - A scroll container that turns into a tab stop when it overflows but measures only its children at mount, so content that grows or is swapped later is never measured; watch mutations in the subtree too: high.
 - An empty state's action styled `primary` beside a page header's primary action, so one view has two primary buttons: high.
 - A snapshot or generated list that keeps the order a shared type checker returns, which shifts when an unrelated item is added; sort it: medium.
+- A button below a field that validates on blur (or shows a message after an async step), pressed with the mouse: the blur adds or clears the message and moves the button before mouseup, so the click is lost; keep focus in the field on press: high.
+- An Escape handler that cancels an edit without checking `defaultPrevented`, `isComposing` or an expanded control in it, or that stops propagation only when it acts, so Escape closes a combobox's edit or reaches an outer dialog while the edit waits: high.
+- A cancel allowed while an async save is in flight that drops the save's result, so the server holds a value the UI never shows; wait for the save, or apply its result: high.

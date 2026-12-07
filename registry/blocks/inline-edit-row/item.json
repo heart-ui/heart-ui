@@ -1,0 +1,24 @@
+{
+  "name": "inline-edit-row",
+  "type": "registry:block",
+  "title": "Inline edit row",
+  "description": "One field of a record shown as its label and value, with an Edit button that swaps the row for the field's control, Cancel and Save, validated on blur and on save.",
+  "registryDependencies": ["button", "form", "input", "utils"],
+  "files": ["InlineEditRow.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "One field of a record is changed on its own, in place: in the default region of settings, or a record's summary, such as a member's name or email, each saved by itself.",
+    "avoidWhen": "Several fields change together or depend on each other: a form-section with one save, or form-page. A field that applies at once with no draft: a switch. A short blocking decision: a dialog.",
+    "data": {
+      "label": "string, required: names the field, shown above its value and control and in the Edit button's name",
+      "modelValue": "string, v-model: the saved value",
+      "editing": "boolean, v-model:editing, optional: whether the control shows",
+      "validate": "(value: string) => string | undefined | Promise, optional: the message to show on blur and on save",
+      "onSave": "(value: string) => void | string | Promise, bind as @save: awaited; a returned message shows under the field and keeps the row open",
+      "editLabel, saveLabel, cancelLabel, emptyLabel, saveErrorLabel": "string, optional: button text, the text for an empty value, and the message when @save rejects",
+      "control": "slot ({ field }): replaces the default input; v-bind field on a control that takes v-model, such as an email input or a select"
+    },
+    "states": ["empty", "long"],
+    "demoStates": ["loading", "error"]
+  }
+}

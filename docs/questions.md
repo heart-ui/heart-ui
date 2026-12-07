@@ -994,3 +994,14 @@ Gaps and conflicts found while building. Format in
   `settings` demo, which already groups its fields in cards; a group names
   the section as focus enters a field, like a fieldset, without adding a
   landmark per section. Decided by the agent (delegated).
+
+- 2026-12-07 P2-38: the block catalog says `inline-edit-row` fits a
+  record's `summary`, and `form-section`'s `avoidWhen` sends "one field
+  edited in place on a summary" to it, but `detail-page.md` says "Don't
+  put the record's editable fields in the summary: editing goes to
+  `form-page`, or a `drawer`". Chose: the block keeps the catalog's
+  `default` and `summary`; its demo is `settings`, which has no such
+  rule, and `detail-page.md` is left as it is until answered. Why: the
+  catalog is the item list agents match against, and the settings demo
+  shows the block without taking a side. Decided by the agent
+  (delegated).

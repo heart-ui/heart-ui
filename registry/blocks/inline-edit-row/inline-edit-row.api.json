@@ -1,0 +1,91 @@
+{
+  "name": "inline-edit-row",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "InlineEditRow",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Names the field: shown above its value and its control, and in the Edit button's name."
+        },
+        {
+          "name": "validate",
+          "type": "((value: string) => string | Promise<string | undefined> | undefined)",
+          "required": false,
+          "description": "Checks a value on blur and on save; returns the message to show, or nothing."
+        },
+        {
+          "name": "onSave",
+          "type": "((value: string) => string | void | Promise<string | void>)",
+          "required": false,
+          "description": "Bind as `@save`. Awaited; a returned message shows under the field and keeps the row open."
+        },
+        {
+          "name": "editLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Edit'"
+        },
+        {
+          "name": "saveLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Save'"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Cancel'"
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Not set'",
+          "description": "Shown in place of an empty value."
+        },
+        {
+          "name": "saveErrorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Couldn't save. Try again.'",
+          "description": "Shown under the field when `@save` rejects, such as on a network failure."
+        },
+        {
+          "name": "modelValue",
+          "type": "string",
+          "required": false,
+          "default": "''",
+          "description": "The saved value."
+        },
+        {
+          "name": "editing",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Whether the row shows its control; works without a binding."
+        }
+      ],
+      "slots": [
+        {
+          "name": "control",
+          "description": "Replaces the default input: bind `field` on a control that takes `v-model`."
+        }
+      ],
+      "events": [
+        {
+          "name": "update:editing",
+          "payload": "boolean"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "string"
+        }
+      ]
+    }
+  ]
+}

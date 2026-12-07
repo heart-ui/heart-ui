@@ -72,6 +72,7 @@ describe('block demos', () => {
       'chart-card',
       'filter-bar',
       'form-section',
+      'inline-edit-row',
       'notification-list',
       'page-header',
       'stats-row',
