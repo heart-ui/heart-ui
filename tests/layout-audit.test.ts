@@ -79,6 +79,7 @@ describe('block demos', () => {
       'stats-row',
       'table-toolbar',
       'user-menu',
+      'wizard-footer',
     ])
   })
 

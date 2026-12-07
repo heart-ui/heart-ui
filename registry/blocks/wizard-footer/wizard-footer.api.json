@@ -1,0 +1,62 @@
+{
+  "name": "wizard-footer",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "WizardFooter",
+      "props": [
+        {
+          "name": "step",
+          "type": "number",
+          "required": true,
+          "description": "The current step, from 1."
+        },
+        {
+          "name": "stepCount",
+          "type": "number",
+          "required": true,
+          "description": "How many steps the wizard has."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The step is being checked or saved: the primary button shows loading and Back waits."
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Back'",
+          "description": "Back's text."
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Next'",
+          "description": "The primary button's text before the last step."
+        },
+        {
+          "name": "finishLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Finish'",
+          "description": "The primary button's text on the last step, such as \"Create customer\"."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "back",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}

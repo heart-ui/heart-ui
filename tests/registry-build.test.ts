@@ -82,6 +82,7 @@ describe('registry:build', () => {
         'tooltip',
         'user-menu',
         'utils',
+        'wizard-footer',
       ])
 
       for (const name of names) {
