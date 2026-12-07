@@ -1,4 +1,5 @@
-# Runs the full gate (docs/conventions.md, Checks) on every pull request.
+# Runs the full gate (docs/conventions.md, Checks) on every pull request: each step of `pnpm check`
+# as its own job, side by side, so the run takes about as long as its slowest step, not their sum.
 # Actions are pinned to commits (a tag can be moved); the version is in the comment.
 name: check
 
@@ -10,10 +11,33 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces the older run's result; every run on main finishes.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
+    name: ${{ matrix.step }} ${{ matrix.args }}
+    strategy:
+      fail-fast: false
+      # The steps of scripts/check.ts, in its order; tests/check.test.ts keeps the two lists equal.
+      matrix:
+        include:
+          - step: lint
+          - step: typecheck
+          - step: test:unit
+          - step: test:browser
+          # The slowest step, split in two by Playwright's sharding.
+          - step: test:visual
+            args: --shard=1/2
+          - step: test:visual
+            args: --shard=2/2
+          - step: test:ssr
+          - step: registry:build
+          - step: test:cli-e2e
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,9 +52,26 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Chromium for browser and SSR tests
         run: pnpm test:install --with-deps
-      - run: pnpm check
-      # It proves the gate itself, which changes rarely: once per merge to main is enough, and
-      # pull requests save its four to five minutes.
-      - name: Every check still fails on a seeded regression
-        if: github.event_name == 'push'
-        run: pnpm test:harness
+      - run: pnpm run ${{ matrix.step }} ${{ matrix.args }}
+
+  # It proves the gate itself, which changes rarely: once per merge to main is enough, and
+  # pull requests save its four to five minutes.
+  harness:
+    if: github.event_name == 'push'
+    name: Every check still fails on a seeded regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.x
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Chromium for browser and SSR tests
+        run: pnpm test:install --with-deps
+      - run: pnpm test:harness

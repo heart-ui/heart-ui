@@ -142,7 +142,10 @@ pull request.
 `pnpm check` runs, in order: `lint`, `typecheck`, `test:unit`,
 `test:browser`, `test:visual`, `test:ssr`, `registry:build`, `test:cli-e2e`. Each is also
 a standalone script. `check:item <name>` filters every step to one item.
-CI runs `pnpm check` on each pull request and blocks merge on failure.
+CI runs every step of `pnpm check` on each pull request and blocks merge
+on failure: each step is its own job in `.github/workflows/check.yml`, side
+by side, with `test:visual` split into two shards, so a new step goes in
+that workflow's matrix too (`tests/check.test.ts` keeps them equal).
 
 ## Docs site
 
