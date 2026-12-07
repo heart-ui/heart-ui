@@ -48,9 +48,12 @@ for (const { kind, name } of demoFiles()) {
             if (kind !== 'ui') {
               // The state switch shows which state the demo took from ?state=. A modal open on
               // load hides the page from the accessibility tree, the switch included, so only
-              // then is a hidden switch accepted.
+              // then is a hidden switch accepted. Reka sets no aria-modal; a modal dialog or
+              // drawer is the one with an overlay, which a popover's role="dialog" lacks.
               const includeHidden =
-                (await page.locator('[role="dialog"], [role="alertdialog"]').count()) > 0
+                (await page
+                  .locator('[data-slot="dialog-overlay"], [data-slot="drawer-overlay"]')
+                  .count()) > 0
               await expect(
                 page
                   .getByRole('group', { name: 'Demo state', includeHidden })
