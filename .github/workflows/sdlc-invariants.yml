@@ -1,0 +1,33 @@
+# Managed by the sdlc plugin v3.26.1 (seeded: replaced on upgrade only while unedited).
+# Checks the record and the baseline of active features: see .sdlc/ci/invariants.py. The generated
+# sdlc-verify.yml runs the same check as its first step; this workflow is for a repo without it.
+name: sdlc invariants
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: "shared sdlc files"
+        env:  # branch names reach the shell only as variables
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          py=python3; command -v python3 >/dev/null 2>&1 || py=python
+          if [ -n "$BASE_REF" ]; then
+            $py .sdlc/ci/invariants.py --base "origin/$BASE_REF" --require-ancestor
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+            $py .sdlc/ci/invariants.py --base "$BEFORE"
+          else
+            $py .sdlc/ci/invariants.py
+          fi

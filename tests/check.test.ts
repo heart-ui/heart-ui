@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -119,17 +119,56 @@ describe('check:item', () => {
 describe('CI workflow', () => {
   const workflow = readFileSync(join(root, '.github/workflows/check.yml'), 'utf8')
 
-  it('runs pnpm check on pull requests with Chromium and Docker available', () => {
+  // The matrix's entries in order, each `{ step, args }`.
+  function matrix() {
+    const block = workflow.slice(workflow.indexOf('include:'), workflow.indexOf('runs-on:'))
+    return [...block.matchAll(/- step: (\S+)(?:\n\s+args: (.+))?/g)].map((match) => ({
+      step: match[1]!,
+      args: match[2]?.trim() ?? '',
+    }))
+  }
+
+  it('runs each pnpm check step as its own job on pull requests and pushes to main', () => {
     expect(workflow).toMatch(/on:\s*\n\s+pull_request:/)
+    expect(workflow).toMatch(/push:\s*\n\s+branches: \[main\]/)
     expect(workflow).toMatch(/runs-on: ubuntu-/)
+    expect(workflow).toMatch(/fail-fast: false/)
     expect(workflow).toMatch(/pnpm install --frozen-lockfile/)
     expect(workflow).toMatch(/pnpm test:install --with-deps/)
-    expect(workflow).toMatch(/run: pnpm check\n/)
+    expect(workflow).toMatch(/run: pnpm run \$\{\{ matrix\.step \}\} \$\{\{ matrix\.args \}\}\n/)
+    expect(workflow).not.toMatch(/run: pnpm check\n/)
+    const entries = matrix()
+    expect([...new Set(entries.map((entry) => entry.step))]).toEqual(steps)
+    for (const entry of entries.filter((each) => each.step !== 'test:visual'))
+      expect(entry.args, entry.step).toBe('')
+    expect(
+      entries.filter((entry) => entry.step === 'test:visual').map((entry) => entry.args),
+    ).toEqual(['--shard=1/2', '--shard=2/2'])
   })
 
-  it('runs the seeded-regression harness only on pushes to main', () => {
-    expect(workflow).toMatch(/push:\s*\n\s+branches: \[main\]/)
-    expect(workflow).toMatch(/if: github\.event_name == 'push'\n\s+run: pnpm test:harness\n/)
+  it('runs the seeded-regression harness only on pushes to main, in its own job', () => {
+    expect(workflow).toMatch(/\n {2}harness:\n\s+if: github\.event_name == 'push'\n/)
+    const at = workflow.indexOf('\n  harness:')
+    expect(workflow.slice(at)).toMatch(/run: pnpm test:harness\n/)
+    expect(workflow.slice(0, at)).not.toMatch(/test:harness/)
+  })
+
+  it('cancels a superseded pull request run, never one on main', () => {
+    expect(workflow).toMatch(/concurrency:\s*\n\s+group: check-\$\{\{ github\.ref \}\}/)
+    expect(workflow).toMatch(/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/)
+  })
+
+  it('leaves the sdlc record checks to the invariants workflow', () => {
+    const workflows = join(root, '.github/workflows')
+    expect(existsSync(join(workflows, 'sdlc-verify.yml'))).toBe(false)
+    const invariants = readFileSync(join(workflows, 'sdlc-invariants.yml'), 'utf8')
+    expect(invariants).toMatch(/pull_request/)
+    expect(invariants).toMatch(/\.sdlc\/ci\/invariants\.py/)
+    const lock = JSON.parse(readFileSync(join(root, '.sdlc/scaffold.lock.json'), 'utf8')) as {
+      files: Record<string, unknown>
+    }
+    expect(Object.keys(lock.files)).toContain('.github/workflows/sdlc-invariants.yml')
+    expect(Object.keys(lock.files)).not.toContain('.github/workflows/sdlc-verify.yml')
   })
 
   it('pins every action to a commit and keeps no token in the checkout', () => {

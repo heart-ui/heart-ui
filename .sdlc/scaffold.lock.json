@@ -5,12 +5,6 @@
     "antigravity"
   ],
   "files": {
-    ".github/workflows/sdlc-verify.yml": {
-      "class": "seeded",
-      "sha256": "15a2896a9fe5f7b9f99140093852811985dd1fabc943264011f1e6dab42912d2",
-      "template": "builtin:ci",
-      "render_sha256": "98169c9b6cd3670d393598c1842f14ba25e71a5475840abd9d28a931e53473cf"
-    },
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
       "sha256": "bd2f2f4ad85fd61ee185b8876817bac2b871fc7d564e6f5802f0626b4b54192e",
@@ -125,6 +119,11 @@
       "class": "seeded",
       "sha256": "d7f4d41d1230d4c7b1b6de2b58597556b9783ab160ba8cf2471a79e8e9934cd2",
       "template": "templates/project/hookify/sdlc-ui-hardcoded-values.md"
+    },
+    ".github/workflows/sdlc-invariants.yml": {
+      "class": "seeded",
+      "sha256": "350115f7253fdc413802582cb29a8e85a1652290791b5a4044cfc63537022c74",
+      "template": "builtin:invariants"
     }
   },
   "merged": {
@@ -213,5 +212,7 @@
       }
     }
   },
-  "declined": []
+  "declined": [
+    ".github/workflows/sdlc-verify.yml"
+  ]
 }
