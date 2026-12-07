@@ -1,0 +1,119 @@
+{
+  "name": "file-upload-panel",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "FileUploadPanel",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Names the panel, as a form field's label does."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "What files fit, such as \"PDF or image, up to 10 MB\"; read with the title."
+        },
+        {
+          "name": "files",
+          "type": "FileUploadPanelFile[]",
+          "required": false,
+          "default": "[]",
+          "description": "The files chosen so far, in the order shown."
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Types the picker offers and the panel takes, as the input's accept: \".pdf,image/*\". Checked in the browser only."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "More than one file per choice."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "The largest file the panel takes, in bytes. Checked in the browser only."
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "The heading level of the title."
+        },
+        {
+          "name": "chooseLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Choose files'"
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "default": "'No files yet'"
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Remove'",
+          "description": "Read before a file's name on its remove button."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Try again'",
+          "description": "Read before a file's name on its retry button."
+        },
+        {
+          "name": "uploadingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Uploading'"
+        },
+        {
+          "name": "uploadedLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Uploaded'"
+        },
+        {
+          "name": "failedLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Upload failed'"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "reject",
+          "payload": "FileUploadPanelRejection[]"
+        },
+        {
+          "name": "remove",
+          "payload": "string"
+        },
+        {
+          "name": "retry",
+          "payload": "string"
+        },
+        {
+          "name": "select",
+          "payload": "File[]"
+        }
+      ]
+    }
+  ]
+}

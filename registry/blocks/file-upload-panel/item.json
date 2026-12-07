@@ -1,0 +1,28 @@
+{
+  "name": "file-upload-panel",
+  "type": "registry:block",
+  "title": "File upload panel",
+  "description": "A card where people add files to a form and follow each one's upload: its name and size, a progress bar while it uploads, then uploaded or failed, with remove and retry.",
+  "registryDependencies": ["button", "card", "icon", "progress", "utils"],
+  "files": ["FileUploadPanel.vue", "file-upload-panel.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A form takes files that upload as they are chosen, such as receipts on an expense claim or a signed contract: in the default region of form-page or settings, beside the form-sections.",
+    "avoidWhen": "One image that is the record's picture, such as an avatar: an avatar with a change button. Files people browse, sort or share later: a table in list-filters.",
+    "data": {
+      "title": "string, required: names the panel as a field's label does",
+      "description": "string, optional: what files fit, read with the title",
+      "files": "{ id: string; name: string; size?: string; status?: 'uploading' | 'done' | 'error'; progress?: number; error?: string }[], optional: in the order shown; status defaults to done; progress 0 to 100, unset shows an upload of unknown length; error says why it failed",
+      "accept": "string, optional: types the picker offers and the panel takes, as the input's accept; checked in the browser only, so the server checks each file again",
+      "multiple": "boolean, optional: more than one file per choice, default true",
+      "maxSize": "number, optional: the largest file taken, in bytes; checked in the browser only, so the server checks each file again",
+      "headingLevel": "2 | 3 | 4 | 5 | 6, optional: the title's heading level, default 2",
+      "chooseLabel, emptyLabel, removeLabel, retryLabel, uploadingLabel, uploadedLabel, failedLabel": "string, optional: text; removeLabel and retryLabel are read before the file's name",
+      "select": "event: File[], the chosen files that fit; the page uploads them and adds them to files",
+      "reject": "event: { file: File; reason: 'type' | 'size' }[], the chosen files that don't fit",
+      "remove": "event: id, cancel an upload or drop a file",
+      "retry": "event: id, upload a failed file again"
+    },
+    "states": ["empty", "loading", "error", "long"]
+  }
+}

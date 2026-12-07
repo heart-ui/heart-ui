@@ -13,3 +13,4 @@ description: Background commands in Review, code-review targets, ship.py staging
 - **Acceptance-test Run commands run only the named tests** (`-t '<name>'` for Vitest, `--grep` for the visual runner), never a whole heavy file.
 - **A test changed after Review starts asks a trust-anchor question.** Expect the stop; answer it before going on.
 - **`ship.py`'s `git add` fails on a file already `git rm`ed.** Unstage the deletion first. Never chain `ship.py … | tail && git commit`: the pipe hides a failed ship, and a stale message once got committed.
+- **`verify.py red --at <Base>` is not the first red.** It re-locks a test changed after red; the first red is plain `verify.py red AC-…`, run with the feature's code absent (set aside, then put back). A feature whose only red was `--at` fails verify with "no red run recorded". After a test change, `red --at` must name every AC that uses that test file.
