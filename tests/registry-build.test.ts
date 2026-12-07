@@ -55,6 +55,7 @@ describe('registry:build', () => {
         'form-page',
         'form-section',
         'icon',
+        'inline-edit-row',
         'input',
         'label',
         'list-detail',

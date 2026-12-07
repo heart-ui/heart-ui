@@ -159,7 +159,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 | ID | Item | Status | ID | Item | Status |
 | --- | --- | --- | --- | --- | --- |
-| P2-28 | `page-header` | review | P2-38 | `inline-edit-row` | todo |
+| P2-28 | `page-header` | review | P2-38 | `inline-edit-row` | review |
 | P2-29 | `breadcrumb-bar` | review | P2-39 | `confirm-dialog` | todo |
 | P2-30 | `user-menu` | review | P2-40 | `wizard-footer` | todo |
 | P2-31 | `notification-list` | review | P2-41 | `file-upload-panel` | todo |
