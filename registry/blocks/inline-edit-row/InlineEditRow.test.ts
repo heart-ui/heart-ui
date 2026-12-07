@@ -234,6 +234,19 @@ describe('InlineEditRow', () => {
       expect(root().textContent).toContain('ada@acme.example')
     })
 
+    it('closes when onSave resolves to a value that is not a string', async () => {
+      // An inline handler such as @save="api.update(id, $event)" hands back what the request
+      // resolved to.
+      const onSave = (async () => ({ ok: true })) as unknown as (value: string) => Promise<void>
+      const { emitted } = renderRow({ onSave })
+      await open()
+      await userEvent.fill(field(), 'ada@acme.example')
+      await press('Enter')
+      await expect.poll(() => document.querySelector('input')).toBeNull()
+      expect(emitted.value).toEqual(['ada@acme.example'])
+      expect(root().textContent).not.toContain('[object Object]')
+    })
+
     it('saves on Enter in the field', async () => {
       const calls: string[] = []
       renderRow({ onSave: (value: string) => void calls.push(value) })

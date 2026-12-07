@@ -128,7 +128,7 @@ async function save() {
   }
   const mine = ++run
   saving.value = true
-  let message: string | void
+  let message: unknown
   try {
     message = await props.onSave?.(value)
   } catch {
@@ -136,7 +136,8 @@ async function save() {
   }
   if (mine !== run) return
   saving.value = false
-  if (message) {
+  // Only a string is a message: an inline handler hands back whatever the request resolved to.
+  if (typeof message === 'string' && message) {
     const here = focusIsHere()
     form.value?.setErrors([{ name: 'value', message }])
     // Focus on the field reads its message, as a failed check does.
