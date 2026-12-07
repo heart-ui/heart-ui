@@ -1,0 +1,23 @@
+{
+  "name": "wizard-footer",
+  "type": "registry:block",
+  "title": "Wizard footer",
+  "description": "A multi-step form's actions: Back, then Next, or Finish on the last step, as a submit button so the step validates before it moves on.",
+  "registryDependencies": ["button", "utils"],
+  "files": ["WizardFooter.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A form split into steps users take in order, most often form-page with steps, needs its Back and Next buttons in the footer region.",
+    "avoidWhen": "A one-step form: put its submit button in the footer on its own. A long form whose parts users fill in any order: form-sections on one page, or settings.",
+    "data": {
+      "step": "number, required: the current step, from 1",
+      "stepCount": "number, required: how many steps the wizard has",
+      "loading": "boolean, optional: the step is being checked or saved; the primary button shows loading and Back waits",
+      "backLabel, nextLabel, finishLabel": "string, optional: button text; finishLabel names the last step's action, such as Create customer",
+      "back": "event: Back was pressed; the primary button is a submit button and emits nothing",
+      "default": "slot, optional: content at the row's start, such as a saved status"
+    },
+    "states": ["loading"],
+    "demoStates": ["error", "long"]
+  }
+}
