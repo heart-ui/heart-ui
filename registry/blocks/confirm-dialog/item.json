@@ -1,0 +1,25 @@
+{
+  "name": "confirm-dialog",
+  "type": "registry:block",
+  "title": "Confirm dialog",
+  "description": "A small alert dialog that asks before an action runs, most often a destructive one: a title naming it, what it changes, Cancel and a confirm button that waits for the action and shows its message.",
+  "registryDependencies": ["alert", "button", "dialog"],
+  "files": ["ConfirmDialog.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "An action needs a yes before it runs: a destructive one (delete, remove, revoke) from a row menu or a page header, or one that signs the user out or sends something that can't be recalled.",
+    "avoidWhen": "The action can be undone: run it and offer undo in a toast. A choice with fields to fill: a dialog with a form. A warning that needs no answer: an alert.",
+    "data": {
+      "title": "string, required: the question, naming the action and what it acts on",
+      "description": "string, optional: what the action changes and whether it can be undone",
+      "open": "boolean, v-model:open, optional: whether the dialog shows",
+      "variant": "'danger' | 'primary', optional: the confirm button's variant, default danger",
+      "onConfirm": "() => void | string | Promise, bind as @confirm: awaited; a returned message shows in the dialog and keeps it open",
+      "confirmLabel, cancelLabel, confirmErrorLabel": "string, optional: button text, and the message when @confirm rejects",
+      "close": "event: after the dialog has closed; move focus here when the action removed its trigger",
+      "trigger": "slot, optional: the control that opens the dialog, such as a Button"
+    },
+    "states": ["long"],
+    "demoStates": ["empty", "loading", "error"]
+  }
+}

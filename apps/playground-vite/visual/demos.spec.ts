@@ -46,11 +46,15 @@ for (const { kind, name } of demoFiles()) {
               ),
             )
             if (kind !== 'ui') {
-              // The state switch shows which state the demo took from ?state=.
+              // The state switch shows which state the demo took from ?state=. A modal open on
+              // load hides the page from the accessibility tree, the switch included, so only
+              // then is a hidden switch accepted.
+              const includeHidden =
+                (await page.locator('[role="dialog"], [role="alertdialog"]').count()) > 0
               await expect(
-                page.getByRole('group', { name: 'Demo state' }).getByRole('button', {
-                  pressed: true,
-                }),
+                page
+                  .getByRole('group', { name: 'Demo state', includeHidden })
+                  .getByRole('button', { pressed: true, includeHidden }),
               ).toHaveText(state)
             }
             // The build minifies the value, so the browser resolves both sides to one color.

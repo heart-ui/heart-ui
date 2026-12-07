@@ -43,6 +43,7 @@ describe('registry:build', () => {
         'chart-card',
         'checkbox',
         'combobox',
+        'confirm-dialog',
         'dashboard',
         'detail-page',
         'dialog',

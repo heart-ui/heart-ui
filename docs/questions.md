@@ -1005,3 +1005,19 @@ Gaps and conflicts found while building. Format in
   catalog is the item list agents match against, and the settings demo
   shows the block without taking a side. Decided by the agent
   (delegated).
+
+- 2026-12-07 P2-39: no `alert-dialog` component exists in `registry/ui/`,
+  and blocks import `reka-ui` only through it, so `confirm-dialog` can't
+  use Reka's AlertDialog. Chose: build it from `dialog`, passing
+  `role="alertdialog"` through `DialogContent`'s attributes (Reka applies
+  them after its own `role="dialog"`) and blocking a click outside. Why:
+  no task names an `alert-dialog` component, and the result has the same
+  role, focus trap and dismiss rules. Decided by the agent (delegated).
+
+- 2026-12-07 P2-39: `confirm-dialog` has nine props counting `class` and
+  the `open` model, one over the conventions' soft limit of eight. Chose:
+  keep them. Why: three are `*Label` defaults the hard rules require for
+  any text the block shows (`confirmLabel`, `cancelLabel`,
+  `confirmErrorLabel`), and splitting a one-question dialog into parts
+  would only move them; `inline-edit-row` made the same call. Decided by
+  the agent (delegated).
