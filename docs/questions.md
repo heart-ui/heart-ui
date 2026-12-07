@@ -1021,3 +1021,9 @@ Gaps and conflicts found while building. Format in
   `confirmErrorLabel`), and splitting a one-question dialog into parts
   would only move them; `inline-edit-row` made the same call. Decided by
   the agent (delegated).
+- 2026-12-07 P2-39: row actions menus had no "more" icon, so the demo used
+  `chevron-down` while `breadcrumb-bar` draws three dots. Chose: the `icon`
+  item gains `more` (Fluent `more-horizontal-20-regular`) and moves to
+  0.3.0. Why: horizontal matches `breadcrumb-bar`'s dots. Only the demo uses
+  it, since `heart-ui add` keeps an installed `icon` 0.2.0. Decided by the
+  user.

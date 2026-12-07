@@ -69,7 +69,7 @@ The working loop's next ready task is P2-39 `confirm-dialog` (tasks/phase-2.md, 
     - high: CR-001 (any truthy `@confirm` result became a message, so `{ ok: true }` showed "[object Object]" and kept the dialog open);
     - medium: CR-002 (a trigger inside the row its action removes unmounts the dialog, so `close` never fires) and CR-006 (`includeHidden` loosened the visual state-switch check for every demo);
     - low: CR-003 (the message vanished on the first frame of the exit animation), CR-004 (menu focus return took a submenu's trigger, didn't split `aria-labelledby`, kept a detached button), CR-005 (deleting the last project dropped focus to the page) and CR-007 (nine props, over the soft limit of eight).
-  - **UI, round 1** (`sdlc:ui-reviewer`), `ui-reviewer-r1.md`: FAIL on UI-1 (high: Retry removed itself with focus on it). UI-2 and UI-3 (medium) and UI-4 (low) were fixed; UI-5 and UI-6 are tickets.
+  - **UI, round 1** (`sdlc:ui-reviewer`), `ui-reviewer-r1.md`: FAIL on UI-1 (high: Retry removed itself with focus on it). UI-2 and UI-3 (medium) and UI-4 (low) were fixed; UI-5 was fixed after the PR opened, at the user's choice; UI-6 is a ticket.
   - **Code, round 2** (`sdlc:code-reviewer`), `code-reviewer-r2.md`: PASS. CR2-001 (low) was fixed; CR2-002 is a ticket.
   - **UI, round 2** (`sdlc:ui-reviewer`), `ui-reviewer-r2.md`: PASS. UI-1 to UI-3 fixed; UI-4's leftover (the skeleton's actions column as wide as the others) was fixed after it.
 - **Fixed** (each test seen failing first, then `verify.py red --at` the base):
@@ -83,10 +83,10 @@ The working loop's next ready task is P2-39 `confirm-dialog` (tasks/phase-2.md, 
   - **UI-1:** Retry with focus moves it to the first row's menu button once the rows load.
   - **UI-2:** the empty state's description names New project; no second primary button.
   - **UI-3:** the loading area is `aria-busy`; it holds no live region.
+  - **UI-5 (the user chose horizontal, in this PR):** the `icon` item gains `more`, Fluent's `more-horizontal-20-regular`, and moves to 0.3.0; the demo's row menus use it instead of `chevron-down`, matching `breadcrumb-bar`'s three dots. Only the demo uses it, so a project with `icon` 0.2.0 can still add the block. Test: `tests/registry-helpers.test.ts` › "maps more to fluent:more-horizontal-20-regular".
   - **UI-4:** the loading skeleton has a header row and four columns, the last as narrow as the menu button (`w-control-md`).
 - **Tickets:**
   - **CR2-002:** any `role="dialog"` on the page turns on `includeHidden` in the visual state-switch check; checking `aria-modal` would be tighter. Low, unconfirmed.
   - **`inline-edit-row`:** its `onSave` treats any truthy result as a message, the same bug as CR-001. Code this change didn't touch.
-  - **UI-5 (for the user):** row menus use `chevron-down`, while `breadcrumb-bar`'s overflow trigger draws three dots; the icon set has no `more` icon. Adding one is a design-system decision.
   - **UI-6:** the demo's nav icons (`info`, `search`) are stand-ins from the small icon set, as in the sibling demos. Pre-existing.
 - **Deviations:** listed in the state file: the test harness fixes (array slot, `settle` waiting for finite animations), menu focus return added in Build after AC-006 failed, the visual check's `includeHidden`, Prettier-only test changes, and each review round's tests and fixes.

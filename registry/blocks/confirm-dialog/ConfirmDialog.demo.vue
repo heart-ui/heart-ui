@@ -219,7 +219,7 @@ const description = computed(() => {
                         data-row-menu
                         :aria-label="`Actions for ${project.name}`"
                       >
-                        <Icon name="chevron-down" class="size-4" />
+                        <Icon name="more" class="size-4" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">

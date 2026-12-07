@@ -48,6 +48,7 @@ describe('Icon', () => {
     ['minus-sm', 'fluent:subtract-12-filled'],
     ['chevron-down', 'fluent:chevron-down-20-regular'],
     ['close', 'fluent:dismiss-20-regular'],
+    ['more', 'fluent:more-horizontal-20-regular'],
     ['search', 'fluent:search-20-regular'],
     ['spinner', 'fluent:spinner-ios-20-regular'],
   ] as const)('maps %s to %s', (name, id) => {
