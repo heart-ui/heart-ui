@@ -1,0 +1,77 @@
+{
+  "name": "confirm-dialog",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ConfirmDialog",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The question, naming the action and what it acts on: \"Delete Website redesign?\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "What the action changes and whether it can be undone."
+        },
+        {
+          "name": "variant",
+          "type": "'danger' | 'primary'",
+          "required": false,
+          "default": "'danger'",
+          "description": "The confirm button's variant: `danger` for a destructive action."
+        },
+        {
+          "name": "onConfirm",
+          "type": "(() => string | void | Promise<string | void>)",
+          "required": false,
+          "description": "Bind as `@confirm`. Awaited; a returned message shows in the dialog and keeps it open."
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Confirm'"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Cancel'"
+        },
+        {
+          "name": "confirmErrorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Couldn't finish. Try again.'",
+          "description": "Shown in the dialog when `@confirm` rejects, such as on a network failure."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "description": "The control that opens the dialog, such as a `Button`."
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "payload": ""
+        },
+        {
+          "name": "update:open",
+          "payload": "boolean"
+        }
+      ]
+    }
+  ]
+}

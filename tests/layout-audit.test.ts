@@ -70,6 +70,7 @@ describe('block demos', () => {
       'activity-feed',
       'breadcrumb-bar',
       'chart-card',
+      'confirm-dialog',
       'filter-bar',
       'form-section',
       'inline-edit-row',
