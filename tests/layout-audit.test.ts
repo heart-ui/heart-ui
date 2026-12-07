@@ -71,6 +71,7 @@ describe('block demos', () => {
       'breadcrumb-bar',
       'chart-card',
       'confirm-dialog',
+      'file-upload-panel',
       'filter-bar',
       'form-section',
       'inline-edit-row',

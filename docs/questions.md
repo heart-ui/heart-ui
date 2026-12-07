@@ -1027,3 +1027,17 @@ Gaps and conflicts found while building. Format in
   0.3.0. Why: horizontal matches `breadcrumb-bar`'s dots. Only the demo uses
   it, since `heart-ui add` keeps an installed `icon` 0.2.0. Decided by the
   user.
+
+2026-12-07 P2-41: The block catalog names `file-upload-panel` (Forms,
+  `default`) and says it uses a native file input until P3-09, but gives no
+  API. Chose: a presentational card: `files` in (name, size as shown,
+  status, progress, error), `select`, `reject`, `remove` and `retry` out;
+  `accept`, `multiple` and `maxSize` with `reject` reasons `type` and
+  `size`, the names of the `file-upload` row, so P3-09 swaps the input
+  without changing the block's API. The native input is hidden and opened
+  by a "Choose files" button; no drag and drop until P3-09. Each file's
+  retry and remove stay inline on its row rather than in a trailing menu
+  (layout-rules, Actions), as in `notification-list`: two short actions.
+  Remove isn't confirmed: a file is chosen again in a moment. Why: the
+  page owns storage, and the native input's own text can't come from a
+  prop.

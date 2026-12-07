@@ -162,7 +162,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 | P2-28 | `page-header` | review | P2-38 | `inline-edit-row` | review |
 | P2-29 | `breadcrumb-bar` | review | P2-39 | `confirm-dialog` | review |
 | P2-30 | `user-menu` | review | P2-40 | `wizard-footer` | review |
-| P2-31 | `notification-list` | review | P2-41 | `file-upload-panel` | todo |
+| P2-31 | `notification-list` | review | P2-41 | `file-upload-panel` | review |
 | P2-32 | `filter-bar` | review | P2-42 | `first-run-state` | todo |
 | P2-33 | `table-toolbar` | review | P2-43 | `skeleton-page` | todo |
 | P2-34 | `stats-row` | review | P2-44 | `error-state` | todo |
