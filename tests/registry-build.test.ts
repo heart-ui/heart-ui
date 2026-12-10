@@ -52,6 +52,7 @@ describe('registry:build', () => {
         'empty-state',
         'file-upload-panel',
         'filter-bar',
+        'first-run-state',
         'form',
         'form-control',
         'form-page',

@@ -1,0 +1,38 @@
+{
+  "name": "first-run-state",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "FirstRunState",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "What is missing, in a few words, such as \"No orders yet\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "What the region is for and what fills it, in one or two sentences."
+        }
+      ],
+      "slots": [
+        {
+          "name": "icon",
+          "description": "One decorative `Icon`, above the title."
+        },
+        {
+          "name": "actions",
+          "description": "The `Button`s that fill the region, primary first."
+        },
+        {
+          "name": "help",
+          "description": "One line with a link to learn more, under the actions."
+        }
+      ],
+      "events": []
+    }
+  ]
+}

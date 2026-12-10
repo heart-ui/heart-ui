@@ -73,6 +73,7 @@ describe('block demos', () => {
       'confirm-dialog',
       'file-upload-panel',
       'filter-bar',
+      'first-run-state',
       'form-section',
       'inline-edit-row',
       'notification-list',
