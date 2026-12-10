@@ -1,0 +1,19 @@
+{
+  "name": "skeleton-page",
+  "type": "registry:block",
+  "title": "Skeleton page",
+  "description": "What a page's default region shows while its first data loads: a page-header shape above placeholders shaped like the list, detail, dashboard or form layout the page loads into.",
+  "registryDependencies": ["skeleton", "card"],
+  "files": ["SkeletonPage.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A whole page is waiting for its first data, in app-shell's default region, before its layout has anything to show.",
+    "avoidWhen": "Only one region is loading while the rest of the page shows: skeletons shaped like that region, inside it. An action is running: the button's loading. A wait with a measurable amount: progress. Data loaded but is empty: first-run-state or no-results-state.",
+    "data": {
+      "variant": "'list' | 'detail' | 'dashboard' | 'form', default 'list': the layout the page loads into (list-filters, detail-page, dashboard, form-page)",
+      "loadingLabel": "string, default 'Loading': what screen readers hear while the page loads"
+    },
+    "states": ["loading"],
+    "demoStates": ["empty", "error"]
+  }
+}

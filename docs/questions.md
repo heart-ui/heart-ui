@@ -1052,3 +1052,15 @@ Gaps and conflicts found while building. Format in
   ui-ontology empty-state pattern lists the first-use structure as icon,
   heading, a line on what the area is for, one primary action and an
   optional link to docs. Decided by the agent (delegated).
+
+2026-12-10 P2-43: The block catalog names `skeleton-page` (States,
+  `default`) but gives no API, and layout-rules asks for "skeletons that
+  match the final layout". Chose: a `variant` prop (`list`, `detail`,
+  `dashboard`, `form`) mirroring `list-filters`, `detail-page`,
+  `dashboard` and `form-page` under a page-header shape, with no counts
+  or toggles per region; screen readers hear `loadingLabel` from a status
+  that mounts empty and fills after a frame, with no `aria-busy` above it.
+  `settings`, `list-detail` and `auth` get no shape. Why: the ui-ontology
+  loading-skeleton pattern asks to reserve the final dimensions, and a
+  page with its own shape still builds it from `skeleton`. Decided by the
+  agent (delegated).

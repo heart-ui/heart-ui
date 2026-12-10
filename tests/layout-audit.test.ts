@@ -78,6 +78,7 @@ describe('block demos', () => {
       'inline-edit-row',
       'notification-list',
       'page-header',
+      'skeleton-page',
       'stats-row',
       'table-toolbar',
       'user-menu',

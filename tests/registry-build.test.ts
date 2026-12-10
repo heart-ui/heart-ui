@@ -74,6 +74,7 @@ describe('registry:build', () => {
         'settings',
         'sidebar',
         'skeleton',
+        'skeleton-page',
         'stats-row',
         'switch',
         'table',
