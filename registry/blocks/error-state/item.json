@@ -1,0 +1,21 @@
+{
+  "name": "error-state",
+  "type": "registry:block",
+  "title": "Error state",
+  "description": "What a data region shows when its data couldn't load: a danger alert saying what failed and what to do, and a button to try again.",
+  "registryDependencies": ["alert", "button"],
+  "files": ["ErrorState.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A data region's data couldn't load (a request failed or timed out), in any data region of a layout, so the person can try again.",
+    "avoidWhen": "A form submission or other action failed: an alert by the form, or a toast. The data loaded but is empty: first-run-state or no-results-state. The data is still loading: skeletons shaped like the content. A whole page is missing or forbidden: the page's own message.",
+    "data": {
+      "title": "string, required: what couldn't load, in a few words",
+      "description": "string: what the person can do about it",
+      "retryLabel": "string, default 'Try again': the retry button's text",
+      "retry": "event: the person chose to try again; show the region's loading in the block's place"
+    },
+    "states": ["long"],
+    "demoStates": ["empty", "loading"]
+  }
+}

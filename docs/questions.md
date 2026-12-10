@@ -1064,3 +1064,14 @@ Gaps and conflicts found while building. Format in
   loading-skeleton pattern asks to reserve the final dimensions, and a
   page with its own shape still builds it from `skeleton`. Decided by the
   agent (delegated).
+
+2026-12-10 P2-44: The block catalog names `error-state` (States, any
+  data region) but gives no API, and a block the page removes on retry
+  can't keep focus. Chose: a `danger` alert with a required `title`, an
+  optional `description` and an outline "Try again" button (`retryLabel`)
+  that emits `retry`; when the block is removed while focus is inside it,
+  focus moves to its parent element, focusable with `tabindex="-1"` only
+  until focus leaves it. Why: the shape and default label match the
+  alert-and-retry errors in `activity-feed`, `stats-row`, `chart-card` and
+  `notification-list`, and the region is the one element sure to stay.
+  Decided by the agent (delegated).
