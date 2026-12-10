@@ -42,7 +42,8 @@ export function demoKind(name: string) {
   return demoPaths.get(name)?.split('/').at(-3)
 }
 
-// A block demo hosted in app-shell, such as user-menu's, gets the page's main from the shell.
+// A block demo hosted in app-shell (user-menu's) or auth (sign-in-card's) gets the page's main from
+// that layout.
 const blockSources = import.meta.glob<string>('@registry/blocks/*/*.demo.vue', {
   query: '?raw',
   import: 'default',
@@ -50,7 +51,7 @@ const blockSources = import.meta.glob<string>('@registry/blocks/*/*.demo.vue', {
 })
 const shellHosted = new Set(
   Object.entries(blockSources)
-    .filter(([, source]) => /<AppShell[\s>]/.test(source))
+    .filter(([, source]) => /<(?:AppShell|Auth)[\s>]/.test(source))
     .map(([path]) => path.split('/').at(-2)!),
 )
 

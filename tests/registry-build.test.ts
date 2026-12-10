@@ -75,6 +75,7 @@ describe('registry:build', () => {
         'separator',
         'settings',
         'sidebar',
+        'sign-in-card',
         'skeleton',
         'skeleton-page',
         'stats-row',

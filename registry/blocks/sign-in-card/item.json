@@ -1,0 +1,23 @@
+{
+  "name": "sign-in-card",
+  "type": "registry:block",
+  "title": "Sign-in card",
+  "description": "The card on a sign-in screen: the page's heading, Email and Password fields that check themselves, and a Sign in button that awaits the page's handler and shows why a sign-in was refused.",
+  "registryDependencies": ["card", "form", "input", "button", "alert"],
+  "files": ["SignInCard.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A signed-out screen where people sign in with an email and password, in the default region of auth.",
+    "avoidWhen": "Signing up or resetting a password: a card with that form, as auth's examples show. Single sign-on only: a card with its buttons. Any signed-in screen: settings or form-page.",
+    "data": {
+      "submit": "handler (credentials: { email, password }) => unknown, awaited: a non-empty string it returns shows above the fields; a rejection shows submitErrorLabel",
+      "email": "v-model, string: prefill from an invitation; the password has no v-model",
+      "error": "string: a message shown above the fields; a changed value shows again (return a refusal from the handler instead)",
+      "headingLevel": "1 to 6, default 1: the page's heading in auth",
+      "headingLabel": "string, default 'Sign in': the title, which names the form",
+      "description": "string: one line under the title",
+      "forgotPassword": "slot: a link to reset the password, beside the Password label"
+    },
+    "states": ["error", "long"]
+  }
+}

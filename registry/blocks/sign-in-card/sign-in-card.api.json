@@ -1,0 +1,100 @@
+{
+  "name": "sign-in-card",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "SignInCard",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "((credentials: SignInCardCredentials) => unknown)",
+          "required": false,
+          "description": "Signs the person in. Awaited: a non-empty string it returns shows above the fields, and a\nrejection shows `submitErrorLabel`. Bind it as `@submit`."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "A message shown above the fields, such as \"That link has expired\". To report a refusal, return\nit from the handler; a page that sets this instead clears it as each submit starts."
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "1",
+          "description": "The heading level of the title: 1 in `auth`, where it is the page's heading."
+        },
+        {
+          "name": "headingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Sign in'",
+          "description": "The title, which also names the form."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "One line under the title, such as which account to use."
+        },
+        {
+          "name": "emailLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Email'"
+        },
+        {
+          "name": "passwordLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Password'"
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Sign in'"
+        },
+        {
+          "name": "emailInvalidLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Enter a full email address, like name@example.com.'",
+          "description": "Shown when the email isn't a full address."
+        },
+        {
+          "name": "passwordRequiredLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Enter your password.'",
+          "description": "Shown when the password is empty."
+        },
+        {
+          "name": "submitErrorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Couldn't sign in. Try again.'",
+          "description": "Shown when the handler rejects or throws, in place of its error."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "slots": [
+        {
+          "name": "forgotPassword",
+          "description": "A link to reset the password, such as a RouterLink, beside the Password label."
+        }
+      ],
+      "events": [
+        {
+          "name": "update:email",
+          "payload": "string"
+        }
+      ]
+    }
+  ]
+}
