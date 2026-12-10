@@ -166,7 +166,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 | P2-32 | `filter-bar` | review | P2-42 | `first-run-state` | review |
 | P2-33 | `table-toolbar` | review | P2-43 | `skeleton-page` | review |
 | P2-34 | `stats-row` | review | P2-44 | `error-state` | review |
-| P2-35 | `chart-card` | review | P2-45 | `no-results-state` | todo |
+| P2-35 | `chart-card` | review | P2-45 | `no-results-state` | review |
 | P2-36 | `activity-feed` | review | P2-46 | `sign-in-card` | todo |
 | P2-37 | `form-section` | review | P2-47 | `profile-summary` | todo |
 

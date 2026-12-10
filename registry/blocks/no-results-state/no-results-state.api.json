@@ -1,0 +1,37 @@
+{
+  "name": "no-results-state",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "NoResultsState",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "What matched nothing, in a few words, with the search term in quotes: No customers match “Acme”."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "What the person can try instead, in one sentence."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Clear search and filters'",
+          "description": "The button's text."
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "clear",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}

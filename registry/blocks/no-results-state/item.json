@@ -1,0 +1,21 @@
+{
+  "name": "no-results-state",
+  "type": "registry:block",
+  "title": "No-results state",
+  "description": "What a data region shows when a search or filter matched nothing: a title that says so, what to try instead, and a button that clears the search and filters.",
+  "registryDependencies": ["empty-state", "button"],
+  "files": ["NoResultsState.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A search or filter matched nothing in a data region that holds data, such as a list under filter-bar in list-filters.",
+    "avoidWhen": "Nothing has been created yet: first-run-state. The data couldn't load: error-state. The data is still loading: skeletons shaped like the content. A combobox or command list with no match: its own empty item.",
+    "data": {
+      "title": "string, required: what matched nothing, such as the search term",
+      "description": "string: what the person can try instead",
+      "clearLabel": "string, default 'Clear search and filters': the button's text, named apart from filter-bar's Clear filters",
+      "clear": "event: the person chose to clear the search and filters; show the region's data in the block's place"
+    },
+    "states": ["long"],
+    "demoStates": ["empty", "loading", "error"]
+  }
+}
