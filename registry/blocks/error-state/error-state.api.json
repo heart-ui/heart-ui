@@ -1,0 +1,37 @@
+{
+  "name": "error-state",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ErrorState",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "What couldn't load, in a few words, such as \"Orders couldn't load\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "What the person can do about it, in one sentence."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Try again'",
+          "description": "The button's text."
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "retry",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}
