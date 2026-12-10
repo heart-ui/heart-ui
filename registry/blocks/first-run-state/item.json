@@ -1,0 +1,22 @@
+{
+  "name": "first-run-state",
+  "type": "registry:block",
+  "title": "First-run state",
+  "description": "What a data region shows the first time it has nothing: a title, a line on what the region is for, the action that fills it, and an optional link to learn more.",
+  "registryDependencies": ["empty-state"],
+  "files": ["FirstRunState.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A data region is empty because nothing has been created yet: a new workspace's orders, customers or reports, in any data region of a layout.",
+    "avoidWhen": "A search or filter matched nothing: use no-results-state. The data couldn't load: use error-state. The data is still loading: skeletons shaped like the content. A small part of a card with nothing in it: empty-state.",
+    "data": {
+      "title": "string, required: what is missing, in a few words",
+      "description": "string, required: what the region is for and what fills it",
+      "icon": "slot: one decorative Icon above the title",
+      "actions": "slot: the Buttons that fill the region, primary first; one primary per view",
+      "help": "slot: one line with a link to learn more, under the actions"
+    },
+    "states": ["long"],
+    "demoStates": ["loading", "error"]
+  }
+}

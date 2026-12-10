@@ -65,3 +65,4 @@ One line per defect: what it looks like, then the severity.
 - A focus hand-off on a block's own `onBeforeUpdate`/`onUpdated` for rows rendered in a child component's slot (a card's content), which never runs when the page changes the list in place, since only the child re-renders: high.
 - A live region whose message replaces the last on each update, so events that end milliseconds apart (parallel uploads) are lost but the last; queue them until the message is said: high.
 - A colour override fixed for one mode (a progress track that shows on a dark card but swallows the fill in light mode); measure both modes: medium.
+- A part a block adds inside another component's flex row (a help line in empty-state's actions) holding text a user supplies, with no `min-w-0 wrap-anywhere` of its own, since the host puts them only on its own text column; test it with a word that has no break points (a URL with hyphens still breaks): high.

@@ -1041,3 +1041,14 @@ Gaps and conflicts found while building. Format in
   Remove isn't confirmed: a file is chosen again in a moment. Why: the
   page owns storage, and the native input's own text can't come from a
   prop.
+
+2026-12-10 P2-42: The block catalog names `first-run-state` (States, any
+  data region) and `empty-state` exists, but no API is given for the block.
+  Chose: built on `empty-state` with `title` and `description` both
+  required (a first-use state says what the region is for), slots `icon`,
+  `actions` and `help`; `help` is one line under the actions for a link to
+  the docs, kept out of `actions` so it never reads as a second button. The
+  title stays text, not a heading, as in `empty-state`. Why: the
+  ui-ontology empty-state pattern lists the first-use structure as icon,
+  heading, a line on what the area is for, one primary action and an
+  optional link to docs. Decided by the agent (delegated).
