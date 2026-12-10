@@ -1,0 +1,28 @@
+{
+  "name": "profile-summary",
+  "type": "registry:block",
+  "title": "Profile summary",
+  "description": "One person on a card: their picture or initials, name, a line such as their role, labelled fields whose columns follow the card's width, and actions, with empty, loading and error states.",
+  "registryDependencies": ["card", "avatar", "button", "alert", "skeleton", "utils"],
+  "files": ["ProfileSummary.vue", "profile-summary.ts", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "useWhen": "A person's key facts on a record: a contact or a team member in the detail-page layout's summary region, or a related person (an account owner) in its aside.",
+    "avoidWhen": "The signed-in person's account menu: user-menu. A record that isn't a person: a card with a description list, or stats-row for figures. Editing the fields: form-section or inline-edit-row.",
+    "data": {
+      "person": "{ name: string; subtitle?: string (such as a role); avatarUrl?: string; initials?: string }: initials default to the first letter or digit of the name's first and last words, leaving out a bracketed note such as pronouns",
+      "fields": "{ id: string (unique); label: string; value: string }[], optional: shown in order; one column in a narrow card, two from the container's sm size, four from 3xl",
+      "loading": "boolean, optional: a skeleton shaped like the card, hidden from screen readers; a status announces loadingLabel",
+      "error": "boolean, optional: a danger alert and a retry button",
+      "headingLevel": "1 to 6, default 2: the name's heading, under page-header's h1",
+      "emptyLabel": "string, optional: shown with no fields, default 'No details yet.'",
+      "loadingLabel": "string, optional: default 'Loading profile'",
+      "errorLabel": "string, optional: default \"Profile couldn't load\"",
+      "retryLabel": "string, optional: default 'Try again'",
+      "retry": "event: the person chose retry",
+      "actions": "slot, optional: actions on the person, such as Edit, beside the name; also the next step when there are no fields",
+      "value": "slot ({ field }), optional: a field's value, such as a mailto link, in place of its text"
+    },
+    "states": ["empty", "loading", "error", "long"]
+  }
+}

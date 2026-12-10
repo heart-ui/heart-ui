@@ -80,6 +80,7 @@ describe('block demos', () => {
       'no-results-state',
       'notification-list',
       'page-header',
+      'profile-summary',
       'sign-in-card',
       'skeleton-page',
       'stats-row',

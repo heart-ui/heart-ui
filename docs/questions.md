@@ -1099,3 +1099,17 @@ Gaps and conflicts found while building. Format in
   demo's shape, one awaited-handler contract across blocks, and the
   fewest places a password can leak. Approved by the maintainer as the
   plan (high risk), 2026-12-10.
+
+2026-12-10 P2-47: The block catalog names `profile-summary` (Account,
+  `summary` and `aside`) but gives no API, and the layout rules' breakpoints
+  are the window's, while this one block is wide in `summary` and narrow in
+  `aside` at the same window size. Chose: a card with an avatar, the name
+  at `headingLevel` (default 2), a `subtitle`, `fields` as a description
+  list with a `value` slot, an `actions` slot, and `stats-row`'s
+  `loading`/`error`/`retry` shape. The fields' columns use Tailwind's
+  container queries (`@container` on the card's content, which wraps the
+  fields, and `@sm:` and `@3xl:`), the registry's first use of them; they
+  are core Tailwind classes, not raw values. The container is not the card
+  itself: containment would collapse a card its parent sizes by content. The initials rule is copied from `user-menu`, since a block
+  can't import another. Why: closest to `stats-row` and `user-menu`, and
+  the only way one block reads well in both regions.

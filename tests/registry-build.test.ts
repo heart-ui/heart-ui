@@ -69,6 +69,7 @@ describe('registry:build', () => {
         'page-header',
         'pagination',
         'popover',
+        'profile-summary',
         'progress',
         'radio-group',
         'select',
