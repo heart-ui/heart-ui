@@ -1086,3 +1086,16 @@ Gaps and conflicts found while building. Format in
   Why: `filter-bar.md` and `list-filters.md` already describe this state
   and its button, and each registry item is copied on its own. Decided by
   the agent (delegated).
+
+2026-12-10 P2-46: The block catalog names `sign-in-card` (Account,
+  `default` of `auth`) but gives no API. Chose: a card titled at
+  `headingLevel` (default 1, the page's heading in `auth`) holding Email
+  (`autocomplete="username"`) and Password (`current-password`) fields
+  and a full-width primary button; the page's `@submit` handler is a
+  prop, awaited as `confirm-dialog`'s `@confirm` is: a non-empty string
+  it returns shows in a `danger` alert above the fields, a rejection
+  shows `submitErrorLabel`; an `error` prop shows a message before any
+  submit; email has `v-model:email`, the password none. Why: the `auth`
+  demo's shape, one awaited-handler contract across blocks, and the
+  fewest places a password can leak. Approved by the maintainer as the
+  plan (high risk), 2026-12-10.
