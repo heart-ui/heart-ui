@@ -77,6 +77,7 @@ describe('block demos', () => {
       'first-run-state',
       'form-section',
       'inline-edit-row',
+      'no-results-state',
       'notification-list',
       'page-header',
       'skeleton-page',

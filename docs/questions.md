@@ -1075,3 +1075,14 @@ Gaps and conflicts found while building. Format in
   alert-and-retry errors in `activity-feed`, `stats-row`, `chart-card` and
   `notification-list`, and the region is the one element sure to stay.
   Decided by the agent (delegated).
+
+2026-12-10 P2-45: The block catalog names `no-results-state` (States,
+  any data region) but gives no API. Chose: built on `empty-state`, a
+  required `title`, an optional `description` and an outline "Clear
+  search and filters" button (`clearLabel`, named apart from
+  `filter-bar`'s "Clear filters") that emits `clear`; a status says the
+  title, filled after a painted frame; when clearing removes it, focus
+  moves to its parent, as in `error-state`, whose hand-off it copies.
+  Why: `filter-bar.md` and `list-filters.md` already describe this state
+  and its button, and each registry item is copied on its own. Decided by
+  the agent (delegated).

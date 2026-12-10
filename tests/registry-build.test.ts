@@ -64,6 +64,7 @@ describe('registry:build', () => {
         'label',
         'list-detail',
         'list-filters',
+        'no-results-state',
         'notification-list',
         'page-header',
         'pagination',
