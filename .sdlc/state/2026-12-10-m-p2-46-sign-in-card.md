@@ -46,6 +46,7 @@ inline: this session builds it, one part
 - 2026-12-10 Stage 3: fail — review r2: security PASS (M-1 = CR-003, L-1 = CR-005); code FAIL CR-003 (high: error cleared during the handler hides its message), CR-004 doc, CR-005/006 test gaps, CR-007 trimmed email, CR-008 duplicate class
 - 2026-12-10 Stage 2: pass
 - 2026-12-10 Stage 3: pass
+- 2026-12-10 merged PR #67 as a2688c6 (user approved merge and the 18 baselines)
 
 ## Deviations
 - 2026-12-10 test-change registry/blocks/sign-in-card/SignInCard.test.ts What: fields are found by /^Email/ and /^Password/ (their accessible names end in the required marker's words), and the 375 px height test measures each field's box rather than the bare input inside its border. Why: both tests were wrong, not the block: auth's tests match the names the same way, and the box is the tap target.

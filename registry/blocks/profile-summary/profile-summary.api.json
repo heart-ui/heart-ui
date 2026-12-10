@@ -1,0 +1,84 @@
+{
+  "name": "profile-summary",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ProfileSummary",
+      "props": [
+        {
+          "name": "person",
+          "type": "ProfileSummaryPerson",
+          "required": false
+        },
+        {
+          "name": "fields",
+          "type": "ProfileSummaryField[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The profile couldn't load: the error message and a retry button show."
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "The heading level of the name: 2 under page-header's h1."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "default": "'No details yet.'",
+          "description": "Shown under the name when there are no fields."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Loading profile'",
+          "description": "Read by screen readers while loading."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Profile couldn't load'"
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Try again'"
+        }
+      ],
+      "slots": [
+        {
+          "name": "actions",
+          "description": "Actions on the person, such as Edit, beside the name."
+        },
+        {
+          "name": "value",
+          "description": "A field's value, such as a mailto link, in place of its text."
+        }
+      ],
+      "events": [
+        {
+          "name": "retry",
+          "payload": ""
+        }
+      ]
+    }
+  ]
+}
