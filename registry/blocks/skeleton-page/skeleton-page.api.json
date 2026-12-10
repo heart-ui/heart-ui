@@ -1,0 +1,27 @@
+{
+  "name": "skeleton-page",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "SkeletonPage",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'form' | 'list' | 'detail' | 'dashboard'",
+          "required": false,
+          "default": "'list'",
+          "description": "The layout the page loads into: `list-filters`, `detail-page`, `dashboard` or `form-page`."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Loading'",
+          "description": "What screen readers hear while the page loads."
+        }
+      ],
+      "slots": [],
+      "events": []
+    }
+  ]
+}
