@@ -1,5 +1,5 @@
 {
-  "scaffold_version": "3.27.1",
+  "scaffold_version": "3.29.1",
   "hosts": [
     "claude-code",
     "antigravity"
@@ -138,7 +138,10 @@
       "extraKnownMarketplaces.sdlc",
       "enabledPlugins.sdlc@sdlc",
       "enabledPlugins.sdlc-extras@sdlc",
-      "enabledPlugins.sdlc-stepper@sdlc"
+      "enabledPlugins.sdlc-stepper@sdlc",
+      "extraKnownMarketplaces.claude-plugins-official",
+      "enabledPlugins.security-guidance@claude-plugins-official",
+      "env.ENABLE_STOP_REVIEW"
     ],
     ".claude/settings.local.json#plugin": [],
     ".gitignore": [
@@ -156,7 +159,8 @@
   "migrations": {
     "applied": [
       "3.6.0-deploy-target",
-      "3.26.0-review-rounds-top"
+      "3.26.0-review-rounds-top",
+      "3.29.0-security-guidance-companion"
     ],
     "skipped": {}
   },
