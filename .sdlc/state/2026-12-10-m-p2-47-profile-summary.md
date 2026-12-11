@@ -42,6 +42,7 @@ inline: this session builds it, one part
 - 2026-12-10 Stage 3: fail — review r1: security PASS (S-1 mailto encoding, S-2 test gap); UI FAIL UI-1 (high: skeleton lacks the actions row, 52 px jump), UI-2..UI-5; code CR-001 (empty heading without person), CR-002 (high: @container containment collapses a content-sized card)
 - 2026-12-10 Stage 2: pass
 - 2026-12-10 Stage 3: pass
+- 2026-12-10 merged PR #68 (user approved merge and the 30 baselines)
 
 ## Deviations
 - 2026-12-10 ProfileSummaryPerson What: registry/blocks/profile-summary/index.ts also exports the types ProfileSummaryPerson and ProfileSummaryField, the person and fields props' shapes. Why: a page types its data with them, as stats-row exports StatsRowStat. Effect: two type exports, in the API snapshot; no runtime code.

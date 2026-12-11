@@ -145,3 +145,60 @@ export function skillMarkdown(items: AgentItem[], template?: string): string {
   }
   return source.replace('{{items}}', () => rows)
 }
+
+/** Where the registry is served: llms.txt links are absolute, so they work wherever it is copied. */
+export const REGISTRY_HOST = 'https://registry.heart.tammai.me'
+
+/** One registry item as `llms.txt` lists it. */
+export interface LlmsItem {
+  name: string
+  /** The registry folder it sits in: `ui`, `blocks`, `layouts` or `lib`. */
+  kind: string
+  /** The item's `type`, such as `registry:block`. */
+  type: string
+  description: string
+  useWhen?: string
+  /** Whether the build publishes `docs/<name>.md` for it. */
+  doc: boolean
+}
+
+// The kinds in the order an agent picks them: a screen's layout first, then its blocks.
+const llmsSections: [kind: string, heading: string][] = [
+  ['layouts', 'Layouts'],
+  ['blocks', 'Blocks'],
+  ['ui', 'Components'],
+  ['lib', 'Lib'],
+]
+const flat = (text: string) => text.replace(/\s+/g, ' ').trim()
+
+/**
+ * `llms.txt` (llmstxt.org): the project, the layout rules and tokens, then an H2 per kind with
+ * `- [<name>](<url>): <type>. <description>`, and `Use when: <useWhen>` for layouts and blocks.
+ */
+export function llmsTxt(items: LlmsItem[]): string {
+  const url = (item: LlmsItem) =>
+    item.doc ? `${REGISTRY_HOST}/docs/${item.name}.md` : `${REGISTRY_HOST}/r/${item.name}.json`
+  const line = (item: LlmsItem) => {
+    const head = `- [${item.name}](${url(item)}): ${item.type}. ${flat(item.description)}`
+    const choosing = item.kind === 'layouts' || item.kind === 'blocks'
+    return choosing && item.useWhen?.trim() ? `${head} Use when: ${flat(item.useWhen)}` : head
+  }
+  return [
+    '# Heart UI',
+    '',
+    '> A Vue 3 UI library on Reka UI: components, blocks, layouts and themes, copied into a project as source files by the heart-ui CLI from a shadcn-format registry.',
+    '',
+    "Add an item with `npx heart-ui add <name>`; it brings the items it needs. Pick a screen's layout first, then the blocks for its regions, following the layout rules.",
+    '',
+    // Under an H2: llmstxt.org's reference tool expands only the links in H2 sections.
+    '## Docs',
+    '',
+    `- [Layout rules](${REGISTRY_HOST}/docs/layout-rules.md): which layout and blocks a screen uses, and the rules every screen follows`,
+    `- [Tokens](${REGISTRY_HOST}/docs/tokens.md): the design tokens and the utilities that read them; no raw values`,
+    ...llmsSections.flatMap(([kind, heading]) => {
+      const lines = items.filter((item) => item.kind === kind).map(line)
+      return lines.length > 0 ? ['', `## ${heading}`, '', ...lines] : []
+    }),
+    '',
+  ].join('\n')
+}

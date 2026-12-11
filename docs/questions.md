@@ -1113,3 +1113,12 @@ Gaps and conflicts found while building. Format in
   itself: containment would collapse a card its parent sizes by content. The initials rule is copied from `user-menu`, since a block
   can't import another. Why: closest to `stats-row` and `user-menu`, and
   the only way one block reads well in both regions.
+
+2026-12-10 P2-48: agent-support.md says each item's `<name>.md` is
+  published and `llms.txt` gives every item a URL, but the three `lib`
+  items (`utils`, `icon`, `form-control`) have no `<name>.md`. Chose: no
+  doc for them, and their `llms.txt` line links their item JSON
+  (`/r/<name>.json`). The published `layout-rules.md` and `tokens.md` come
+  from the repository's `docs/` whatever `--registry` is, as written; their
+  links to other repository files don't resolve on the registry host. Why:
+  "no hand-written copies", and the item JSON is what the CLI installs.
