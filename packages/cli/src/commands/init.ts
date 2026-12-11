@@ -1,6 +1,6 @@
-import { readdir, readFile, realpath } from 'node:fs/promises'
+import { lstat, readdir, readFile, realpath } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { dirname, join, relative, sep } from 'node:path'
+import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import type { Knobs } from '@heart-ui/theme'
 import defaultPreset from '../../../../registry/themes/default.json' with { type: 'json' }
 import forestPreset from '../../../../registry/themes/forest.json' with { type: 'json' }
@@ -129,7 +129,17 @@ async function init(
     fetch: deps.fetch,
     onWarn: (message) => io.stderr(`heart-ui: ${message}\n`),
   })
-  const items = await Promise.all(helpers.map((name) => client.fetchItem(name)))
+  const [index, skill, ...items] = await Promise.all([
+    // The index goes between the block's markers, so one inside it would end the block early.
+    client.fetchText(
+      'agents/api-index.md',
+      (text) => text.startsWith('# Heart UI API\n') && !text.includes('<!-- heart-ui:'),
+    ),
+    client.fetchText('skills/heart-ui/SKILL.md', (text) =>
+      /^---\r?\nname: heart-ui\r?\n/.test(text),
+    ),
+    ...helpers.map((name) => client.fetchItem(name)),
+  ])
   for (const item of items) checkSpecs(item, '@heart-ui')
 
   // Loaded here, not at startup, so other commands don't pay for the colour library.
@@ -162,9 +172,28 @@ async function init(
     }
   }
 
-  const agents = await agentFiles(root, config, aliasDir, show)
+  const agents = await agentFiles(root, config, aliasDir, show, index ?? '')
   for (const { path } of agents.edits) await refuseOutside(root, path, show, 'init')
   creates.push(...agents.creates)
+  // A skill already there, from `npx skills add` or the user's own edits, stays as it is; two
+  // paths one link makes the same file (.claude/skills -> .agents/skills) are written once.
+  const kept: string[] = []
+  const targets = new Set<string>()
+  for (const folder of skill === undefined ? [] : ['.agents', '.claude']) {
+    const path = join(root, folder, 'skills', 'heart-ui', 'SKILL.md')
+    if (exists(path)) {
+      kept.push(show(path))
+      continue
+    }
+    const target = await newFileTarget(root, path, show)
+    if (targets.has(target)) continue
+    targets.add(target)
+    creates.push({ path, content: skill! })
+  }
+  const skipped = [
+    ...(index === undefined ? ['agents/api-index.md'] : []),
+    ...(skill === undefined ? ['skills/heart-ui/SKILL.md'] : []),
+  ]
   const entry = await cssEntry(src, themePath)
   const edits = [...agents.edits, ...(entry ? [entry] : [])]
   const installs = await missingDependencies(root, items)
@@ -193,6 +222,12 @@ async function init(
   await install(project.packageManager, installs, root, deps.install)
 
   io.stdout(`Wrote:\n${plan.map((path) => `  ${path}\n`).join('')}`)
+  if (kept.length) io.stdout(`Kept:\n${kept.map((path) => `  ${path}\n`).join('')}`)
+  if (skipped.length) {
+    io.stdout(
+      `Skipped, since the @heart-ui template names items outside its file name and these sit beside its items:\n${skipped.map((path) => `  ${path}\n`).join('')}`,
+    )
+  }
   if (installs.length) io.stdout(`Installed:\n  ${installs.join('\n  ')}\n`)
   if (!entry) {
     io.stdout(
@@ -247,10 +282,11 @@ async function agentFiles(
   config: Config,
   aliasDir: (alias: string) => string,
   show: (path: string) => string,
+  index: string,
 ): Promise<{ creates: Write[]; edits: Edit[] }> {
   const creates: Write[] = []
   const edits: Edit[] = []
-  const block = agentsBlock(config, (alias) => show(aliasDir(alias)))
+  const block = agentsBlock(config, (alias) => show(aliasDir(alias)), index)
   const agentsPath = join(root, 'AGENTS.md')
   const agents = await readText(agentsPath)
   if (agents === undefined) {
@@ -277,6 +313,51 @@ async function agentFiles(
     })
   }
   return { creates, edits }
+}
+
+// Where a new file at `path` would really land: the real path of its deepest existing folder, plus
+// the rest. Refused outside the project, as edits through a link are.
+async function newFileTarget(
+  root: string,
+  path: string,
+  show: (path: string) => string,
+): Promise<string> {
+  const base = await realpath(root)
+  let existing = dirname(path)
+  let rest = relative(existing, path)
+  for (;;) {
+    try {
+      const target = join(await realpath(existing), rest)
+      const inside = relative(base, target)
+      if (inside === '' || inside.split(sep)[0] === '..' || isAbsolute(inside)) {
+        throw new CliError(
+          `${show(path)} would be written through a link outside the project, so init will not write it. Replace the link with a folder and run heart-ui init again.`,
+        )
+      }
+      return target
+    } catch (error) {
+      if (error instanceof CliError) throw error
+      const code = (error as { code?: unknown }).code
+      // A dangling link is there but unresolvable: its target could be anywhere.
+      if ((code !== 'ENOENT' && code !== 'ENOTDIR') || (await isLink(existing))) {
+        throw new CliError(
+          `${show(path)} would be written through a link init cannot follow, so it will not write it. Replace the link with a folder and run heart-ui init again.`,
+        )
+      }
+      const parent = dirname(existing)
+      if (parent === existing) throw error
+      rest = join(relative(parent, existing), rest)
+      existing = parent
+    }
+  }
+}
+
+async function isLink(path: string): Promise<boolean> {
+  try {
+    return (await lstat(path)).isSymbolicLink()
+  } catch {
+    return false
+  }
 }
 
 const withNewline = (text: string) => (text.endsWith('\n') || text === '' ? text : `${text}\n`)

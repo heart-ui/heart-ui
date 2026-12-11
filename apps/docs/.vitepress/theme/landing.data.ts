@@ -38,6 +38,8 @@ function agents() {
       registries: {},
     },
     (alias) => alias.replace(/^@\//, 'src/'),
+    // The panel stops before the rules, so the API index after them doesn't matter here.
+    '',
   )
   const start = block.indexOf('# Heart UI')
   const end = block.indexOf('## Rules')

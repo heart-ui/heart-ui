@@ -120,6 +120,8 @@ export function createRegistryClient(options: RegistryClientOptions) {
     // `an invalid item for "button"` or `an invalid index`.
     invalid: string
     notFound: string
+    // The body as the value `check` tests; JSON when absent.
+    parse?: (text: string) => unknown
   }
 
   async function readCache<T>(file: string, check: (value: unknown) => value is T) {
@@ -204,7 +206,7 @@ export function createRegistryClient(options: RegistryClientOptions) {
 
     let value: unknown
     try {
-      value = JSON.parse(text)
+      value = subject.parse ? subject.parse(text) : JSON.parse(text)
     } catch {
       value = undefined
     }
@@ -254,24 +256,30 @@ export function createRegistryClient(options: RegistryClientOptions) {
    * The default registry's index: `registry.json` beside the `r/` folder that holds the items
    * (docs/registry.md, Hosting), or beside the items when they sit in another folder.
    */
-  async function fetchIndex(): Promise<RegistryIndex> {
-    const scope = DEFAULT_REGISTRY
-    const template = templateFor(scope)
+  // A file the default registry publishes beside the `r/` folder that holds its items; undefined
+  // when the template names items outside its file name, so there is no such folder to look in.
+  function besideItems(path: string): string | undefined {
+    const template = templateFor(DEFAULT_REGISTRY)
     const marked = new URL(template.replaceAll('{name}', 'heart-ui-item-name'))
     const file = marked.pathname.slice(marked.pathname.lastIndexOf('/') + 1)
     if (!file.includes('heart-ui-item-name') || marked.search.includes('heart-ui-item-name')) {
+      return undefined
+    }
+    const folder = new URL('.', marked)
+    const url = new URL(path, folder.pathname.endsWith('/r/') ? new URL('..', folder) : folder)
+    // A private registry's token travels in the query; relative resolution would drop it.
+    url.search = marked.search
+    return url.href
+  }
+
+  async function fetchIndex(): Promise<RegistryIndex> {
+    const scope = DEFAULT_REGISTRY
+    const url = besideItems('registry.json')
+    if (url === undefined) {
       throw new CliError(
         `The ${scope} template names items outside its file name, so list cannot find its index.`,
       )
     }
-    const folder = new URL('.', marked)
-    const index = new URL(
-      'registry.json',
-      folder.pathname.endsWith('/r/') ? new URL('..', folder) : folder,
-    )
-    // A private registry's token travels in the query; relative resolution would drop it.
-    index.search = marked.search
-    const url = index.href
     return getJson({
       scope,
       url,
@@ -284,7 +292,32 @@ export function createRegistryClient(options: RegistryClientOptions) {
     }).then((index) => ({ items: index.items.filter(isIndexItem) }))
   }
 
-  return { fetchItem, fetchIndex }
+  /**
+   * A text file the default registry publishes, such as `agents/api-index.md`; `check` refuses a
+   * body that isn't that file (a captive portal's page), as for items. Undefined when the template
+   * gives no folder to find it in.
+   */
+  async function fetchText(
+    path: string,
+    check: (text: string) => boolean,
+  ): Promise<string | undefined> {
+    const scope = DEFAULT_REGISTRY
+    const url = besideItems(path)
+    if (url === undefined) return undefined
+    return getJson({
+      scope,
+      url,
+      check: (value: unknown): value is string => typeof value === 'string' && check(value),
+      parse: (text) => text,
+      about: path,
+      cached: `the cached ${path}`,
+      cachedOf: `the cached ${path}`,
+      invalid: `an unexpected ${path}`,
+      notFound: `${scope} has no ${path} at ${shown(url)}.`,
+    })
+  }
+
+  return { fetchItem, fetchIndex, fetchText }
 }
 
 const isStringArray = (value: unknown) =>

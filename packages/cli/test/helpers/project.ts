@@ -22,16 +22,23 @@ export function buildRegistry(): string {
   return out
 }
 
-/** A fetch that serves `<out>/r/<name>.json`, with `overrides` replacing whole items. */
+/**
+ * A fetch that serves the built registry in `out` by path, with `overrides` replacing whole items
+ * (by name) or files (by path, such as `agents/api-index.md`; a Response is sent as it is).
+ */
 export function registryFetch(out: string, overrides: Record<string, unknown> = {}) {
   const calls: string[] = []
   const fetch = async (input: string | URL | Request) => {
     const url = String(input)
     calls.push(url)
-    const name = /\/r\/([^/]+)\.json$/.exec(url)?.[1] ?? ''
-    if (name in overrides) return new Response(JSON.stringify(overrides[name]))
+    const path = decodeURIComponent(new URL(url).pathname.slice(1))
+    const name = /^r\/([^/]+)\.json$/.exec(path)?.[1] ?? ''
+    const override =
+      path in overrides ? overrides[path] : name in overrides ? overrides[name] : undefined
+    if (override instanceof Response) return override.clone()
+    if (override !== undefined) return new Response(JSON.stringify(override))
     try {
-      return new Response(readFileSync(join(out, 'r', `${name}.json`), 'utf8'))
+      return new Response(readFileSync(join(out, path), 'utf8'))
     } catch {
       return new Response('Not found', { status: 404 })
     }
