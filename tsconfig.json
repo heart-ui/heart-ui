@@ -18,6 +18,8 @@
     "packages/eslint-plugin/test/**/*.ts",
     "packages/cli/src/**/*.ts",
     "packages/cli/test/**/*.ts",
+    "packages/mcp/src/**/*.ts",
+    "packages/mcp/test/**/*.ts",
     "scripts/**/*.ts"
   ],
   "exclude": ["packages/cli/test/fixtures/**", "tests/cli-e2e/templates/**"]

@@ -1122,3 +1122,13 @@ Gaps and conflicts found while building. Format in
   from the repository's `docs/` whatever `--registry` is, as written; their
   links to other repository files don't resolve on the registry host. Why:
   "no hand-written copies", and the item JSON is what the CLI installs.
+
+2026-12-11 P2-49: agent-support.md scores search over name, description,
+  categories, `useWhen` and `avoidWhen`, and P2-49 requires "table with
+  filters" to rank `list-filters` first, but `list-filters` says "table"
+  only in its `data` region. With those five fields, `table-toolbar` wins
+  on "table" in its name. Chose: score a layout's `regions` and the title
+  too, take each word's heaviest field rather than summing them, weigh a
+  layout by 1.25, and ignore hyphenated references to other items. The
+  weights are in agent-support.md. Why: regions say what a layout holds;
+  editing `list-filters`' text to suit the test would hide the gap.
