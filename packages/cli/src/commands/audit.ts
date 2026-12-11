@@ -57,7 +57,11 @@ function readInside(root: string): (path: string) => string | undefined {
   }
 }
 
-function audit(cwd: string, args: string[], json: boolean, io: Io): number {
+/** What `heart-ui audit --json` prints: every check of every file. */
+export type AuditReport = { ok: boolean; files: { file: string; checks: CheckResult[] }[] }
+
+/** Audits the files at `args`, resolved against `cwd`; throws `CliError` for a file it can't audit. */
+export function auditFiles(cwd: string, args: string[]): AuditReport {
   if (!args.length) throw new CliError('Name the files to audit: heart-ui audit <file...>.', 2)
   const inputs = args.map((arg) => {
     const path = resolve(cwd, arg)
@@ -92,11 +96,18 @@ function audit(cwd: string, args: string[], json: boolean, io: Io): number {
       throw new CliError(`Can't audit ${input.shown}: ${why}.`, 2)
     }
   })
+  const ok = files.every(({ checks }) => checks.every((check) => check.findings.length === 0))
+  return { ok, files }
+}
+
+function audit(cwd: string, args: string[], json: boolean, io: Io): number {
+  const report = auditFiles(cwd, args)
+  const { files } = report
   const failures = files.flatMap(({ checks }) => checks.flatMap((check) => check.findings))
   const failing = files.filter(({ checks }) => checks.some((check) => !check.pass)).length
 
   if (json) {
-    io.stdout(`${escapeControls(JSON.stringify({ ok: failures.length === 0, files }))}\n`)
+    io.stdout(`${escapeControls(JSON.stringify(report))}\n`)
     return failures.length ? 1 : 0
   }
   for (const { file, checks } of files) {

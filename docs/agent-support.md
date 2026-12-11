@@ -16,9 +16,10 @@ over the same files, so they cannot drift apart.
 ## MCP server
 
 Package `@heart-ui/mcp`, stdio transport, built on the official TypeScript
-MCP SDK. It reads the hosted registry (or a local path with
-`--registry`). Tools are read-only except `audit_screen`, which reads
-local files.
+MCP SDK. It reads the hosted registry, `https://registry.heart.tammai.me`
+(or a built registry folder with `--registry <dir>`). Tools are read-only
+except `audit_screen`, which reads local files: only those inside the folder
+the server runs in, the project.
 
 | Tool | Input | Returns |
 | --- | --- | --- |
@@ -30,8 +31,13 @@ local files.
 | `get_tokens` | none | Semantic token names and the utilities that map to them |
 | `audit_screen` | `paths[]` | Checklist results, same as `heart-ui audit --json` |
 
-Search is keyword scoring over name, description, categories, `useWhen`,
-and `avoidWhen`. No embeddings.
+Search is keyword scoring over name, title, description, categories,
+`useWhen`, `avoidWhen`, and a layout's `regions`. No embeddings. Each query
+word scores the heaviest field it appears in: name 6, title 4, categories
+3, `useWhen` 3, description 2, regions 2, `avoidWhen` 1. The sum is
+multiplied by the share of query words matched, and by 1.25 for a layout,
+since screens start from one. A hyphenated reference to another item
+(`use list-filters`) doesn't count as the item's own words.
 
 ## Project rule files
 

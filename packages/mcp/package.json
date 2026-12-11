@@ -1,8 +1,39 @@
 {
   "name": "@heart-ui/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.0",
   "private": true,
-  "description": "Heart UI MCP server. Stub until Phase 2.",
+  "description": "Heart UI MCP server: search, read and install registry items, and audit screens, over stdio.",
   "license": "MIT",
-  "type": "module"
+  "homepage": "https://heart.tammai.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heart-ui/heart-ui.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/heart-ui/heart-ui/issues",
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "bin": {
+    "heart-ui-mcp": "./dist/index.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "prepare": "tsdown",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@babel/parser": "8.1.2",
+    "@heart-ui/theme": "workspace:*",
+    "@modelcontextprotocol/server": "2.5.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "tsdown": "0.23.7",
+    "vitest": "5.1.0"
+  }
 }

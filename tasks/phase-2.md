@@ -190,7 +190,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-49 MCP server
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P2-48
 - Read: [agent-support.md](../docs/agent-support.md#mcp-server)

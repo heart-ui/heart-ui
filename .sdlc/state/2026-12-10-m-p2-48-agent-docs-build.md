@@ -44,6 +44,7 @@ inline: this session builds it, one part
 - 2026-12-11 Stage 3: fail — review r2: code CR-003 (high: reserved names checked only with a doc), CR-004 (medium: blank useWhen/description), CR-005..CR-007 lows
 - 2026-12-11 Stage 2: pass
 - 2026-12-11 Stage 3: pass
+- 2026-12-11 merged PR #69 (user approved merge)
 
 ## Deviations
 - 2026-12-10 test-change tests/agent-docs.test.ts What: AC-003's item-line pattern matches lowercase names only, and a stray '+ 0' is gone. Why: the pattern also matched the '- [Tokens](...)' project-doc link, which isn't an item; item names are lowercase by the build's name rule. No assertion loosened.
