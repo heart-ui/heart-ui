@@ -1,4 +1,4 @@
-# Managed by the sdlc plugin v3.26.1 (seeded: replaced on upgrade only while unedited).
+# Managed by the sdlc plugin v3.27.1 (seeded: replaced on upgrade only while unedited).
 # Checks the record and the baseline of active features: see .sdlc/ci/invariants.py. The generated
 # sdlc-verify.yml runs the same check as its first step; this workflow is for a repo without it.
 name: sdlc invariants
