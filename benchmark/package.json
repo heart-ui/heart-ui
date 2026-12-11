@@ -2,7 +2,11 @@
   "name": "benchmark",
   "version": "0.0.0",
   "private": true,
-  "description": "Agent benchmark: screen specs, runner, scorer. Stub until Phase 2.",
+  "description": "Agent benchmark: screen specs, runner, scorer.",
   "license": "MIT",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "axe-core": "4.14.0",
+    "playwright": "1.65.0"
+  }
 }

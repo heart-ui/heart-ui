@@ -41,6 +41,7 @@ inline: this session builds it, one part
 - 2026-12-11 Stage 3: fail — code review r1 FAIL: CR-001 CR-002 CR-004 (fix round also takes CR-003 CR-005..CR-009 CR-012)
 - 2026-12-11 Stage 2: pass
 - 2026-12-11 Stage 3: pass
+- 2026-12-11 merged PR #72 (user approved merge)
 
 ## Deviations
 - 2026-12-11 test-change tests/benchmark-specs.test.ts What: review round 1 tightened the checks: each mustInclude name must sit in Required elements with its kind of control said beside it (role words), no section may be empty, item names match with spaces or underscores too, and only folders with item.json count as items. Why: CR-004, CR-007, CR-009, CR-010; nothing loosened.

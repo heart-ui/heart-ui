@@ -226,7 +226,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-52 Benchmark runner
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P2-49, P2-50, P2-51
 - Deliver: `benchmark/run.ts` and the scorer; `pnpm benchmark` and

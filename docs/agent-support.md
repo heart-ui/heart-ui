@@ -120,8 +120,37 @@ ignoring case, equals the given name or
 starts with it followed by a space or punctuation ("Unread 35" matches
 "Unread"; "Unread" doesn't match "Read").
 
-Pass rate = passed specs / 20. Results are written to
-`benchmark/results/<date>.json` and summarized in the release notes.
+Run it with `pnpm benchmark` (all 20), `pnpm benchmark --spec <n>` (one),
+or `pnpm benchmark --self-test` (hand-built screens, no agent). Each agent
+session runs `claude-sonnet-5-5` with a $2 cap, under `dontAsk`:
+
+- It may read the project, write only under `src/`, and use the MCP server.
+- Its only shell commands are `heart-ui …` and `pnpm build`. The
+  `heart-ui` it gets refuses `init`, `--cwd`, `--registry`, and audit
+  paths outside the project. `pnpm build` runs `vite build` with its
+  environment variables cleared but PATH and a HOME of its own. That
+  clears variables only: build-time code still runs as the maintainer and
+  can read their files by absolute path.
+- Its environment leaves out the maintainer's variables, except the real
+  HOME and the ones that name Claude Code's login (`CLAUDE_CONFIG_DIR`,
+  an API key or OAuth token when set). Its commands inherit those.
+
+The scorer's build and preview run with only PATH, LANG, TMPDIR, CI, a
+temp HOME and a temp cache.
+
+What stays exposed: the agent's code in `src/` runs during `vite build`
+and in Chromium, where it can reach the network. Run the benchmark on a
+machine where that is acceptable.
+
+The screen is `src/App.vue` and the files it adds outside the item
+folders. Audit covers those files only, and `app-shell` doesn't count as
+the layout. Results go to `benchmark/results/<date>.json` (`-2`, `-3` for
+later runs that day; a one-spec run writes `<date>-spec-<n>.json`,
+replacing that day's earlier one). Each file records the commit, is
+written after each spec, and has its paths redacted. The temp projects
+stay in the system temp folder for reading.
+
+Pass rate = passed specs / 20. Results are summarized in the release notes.
 
 Spec list:
 
