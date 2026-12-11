@@ -1132,3 +1132,24 @@ Gaps and conflicts found while building. Format in
   layout by 1.25, and ignore hyphenated references to other items. The
   weights are in agent-support.md. Why: regions say what a layout holds;
   editing `list-filters`' text to suit the test would hide the gap.
+
+2026-12-11 P2-51: the task says no benchmark spec "names a Heart UI
+  component, block, or layout in its body", but fourteen item names are
+  everyday words (`table`, `dialog`, `tabs`, `card`, `settings`,
+  `dashboard`), and agent-support.md's own spec list uses them. Chose: a
+  body names an item when it holds a hyphenated item name, an item name in
+  backticks, a component tag, a multi-word PascalCase identifier, or
+  "Heart UI"; plain words for what users see are allowed. Why: a product
+  spec can't describe a table of invoices without the word, and the check
+  is that the spec doesn't hand over the answer.
+
+2026-12-11 P2-51: agent-support.md says `mustInclude` is "checked by role
+  and accessible name" but not how a name matches, whether several
+  matches pass, at what width, or whether the agent sees the frontmatter.
+  Tabs carry counts ("Unread 35"), per-row buttons repeat, and a phone
+  width hides a pane. Chose: at 1280 px, at load, before any
+  interaction, at least one visible match, the name equal to the given
+  one or starting with it at a word boundary, ignoring case; the agent gets the body only. Written into
+  agent-support.md for P2-52. Why: exact matching fails counts, substring
+  matching lets "Read" pass on "Unread", and the frontmatter lists the
+  accepted layouts.

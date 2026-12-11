@@ -112,6 +112,14 @@ A spec passes when all of these hold:
 5. Every element in the spec's `mustInclude` list is present, checked by
    role and accessible name.
 
+The agent receives a spec's body only, never its frontmatter, so
+`acceptedLayouts` doesn't give away the answer. Condition 5 is checked at
+1280 px, at load, before any interaction: each element passes when at
+least one visible element has its role and an accessible name that,
+ignoring case, equals the given name or
+starts with it followed by a space or punctuation ("Unread 35" matches
+"Unread"; "Unread" doesn't match "Read").
+
 Pass rate = passed specs / 20. Results are written to
 `benchmark/results/<date>.json` and summarized in the release notes.
 

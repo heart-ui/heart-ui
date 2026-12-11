@@ -42,6 +42,7 @@ inline: this session builds it, one part
 - 2026-12-11 Stage 3: fail — review r1: CR-001 (high: linked skills folders fail init), CR-002 (skill writes through outward links), CR-003 (query/dir templates now fail init); security FAIL S-2 (=CR-001), S-1 (=CR-002), S-3 (=CR-003), S-4 low
 - 2026-12-11 Stage 2: pass
 - 2026-12-11 Stage 3: pass
+- 2026-12-11 merged PR #71 (user approved merge)
 
 ## Deviations
 - 2026-12-11 test-change packages/cli/test/init.test.ts What: two P1-14 tests changed. 'writes AGENTS.md with the rules, under 40 lines' now measures the rules part, up to the index heading; '--registry template' now expects every fetch from the mirror host (index and skill included), not only /r/. Why: AGENTS.md now carries the index after the rules (the 40-line limit is on the rules), and init fetches the two agent files from the same registry. Effect: the limit and the mirror rule are still asserted.
