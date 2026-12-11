@@ -1,4 +1,6 @@
 # Written by scripts/generate.ts from registry/ and docs/ before every dev and build.
 /components/
+/blocks/
+/layouts/
 /demo/
 /guide/

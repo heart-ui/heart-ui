@@ -1162,3 +1162,14 @@ Gaps and conflicts found while building. Format in
   reports no failures"), so a split screen fails today. Why: auditing only
   `App.vue` would let raw values in the parts through. P2-53 may treat it
   as a tool gap: A1 could skip components that no route or entry renders.
+
+2026-12-11 P2-54: the task asks for "guides for building a screen, using
+  Heart UI with coding agents, and the MCP server", but the site's `guide/`
+  folder is generated from `docs/` (the maintainers' specs) and
+  git-ignored. Chose: the three are hand-written site pages in
+  `apps/docs/start/`, building a screen in Get started and the other two
+  in a Coding agents group. Why: `start/` is where the site's own pages
+  for users already live, and `docs/` stays the maintainers' source.
+  Blocks and layouts specs follow block-spec.md (Regions, Data), not the
+  component Props, Slots and Events tables, so on their pages a table the
+  spec has is merged and checked, and one it leaves out is not an error.

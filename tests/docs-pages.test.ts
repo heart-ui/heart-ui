@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { registryDir } from '../apps/demo-files.ts'
 import { docsItems, escapeHtml, markdownTitle } from '../apps/docs/scripts/items.ts'
 import {
   type ApiComponent,
@@ -672,20 +673,125 @@ describe('the get started pages', () => {
     }
   })
 
-  it('has a component page for every Tier 1 item', () => {
+  it('has a component page for every Tier 1 and Tier 2 item', () => {
     const ui = join(import.meta.dirname, '../registry/ui')
-    const tier1 = readdirSync(ui).filter((name) => {
+    const tiered = readdirSync(ui).filter((name) => {
       try {
         const item = JSON.parse(readFileSync(join(ui, name, 'item.json'), 'utf8')) as {
           meta?: { tier?: number }
         }
-        return item.meta?.tier === 1
+        return item.meta?.tier === 1 || item.meta?.tier === 2
       } catch {
         return false
       }
     })
-    expect(tier1.length).toBeGreaterThan(0)
+    expect(tiered.length).toBeGreaterThan(0)
     const documented = docsItems().map((item) => item.name)
-    for (const name of tier1) expect(documented, name).toContain(name)
+    for (const name of tiered) expect(documented, name).toContain(name)
+  })
+})
+
+describe('P2-54 block and layout pages', () => {
+  const rendered = {
+    blocks: renderPages(registryDir, 'blocks'),
+    layouts: renderPages(registryDir, 'layouts'),
+  }
+  const screen = (kind: 'blocks' | 'layouts', name: string) => {
+    const found = rendered[kind].find((entry) => entry.name === name)
+    if (!found) throw new Error(`no page for ${kind}/${name}`)
+    return found
+  }
+
+  it('P2-54 AC-001 gives each block and layout with a spec a page: preview first, a full-width link, no code', () => {
+    for (const kind of ['blocks', 'layouts'] as const) {
+      const dir = join(registryDir, kind)
+      const specced = readdirSync(dir)
+        .filter((name) => existsSync(join(dir, name, `${name}.md`)))
+        .filter((name) => readdirSync(join(dir, name)).some((file) => file.endsWith('.demo.vue')))
+        .sort()
+      expect(specced.length, kind).toBeGreaterThan(5)
+      expect(rendered[kind].map((entry) => entry.name)).toEqual(specced)
+      for (const { name, item, demoPage } of rendered[kind]) {
+        const preview = item.indexOf(`<DemoPreview name="${name}"`)
+        expect(preview, name).toBeGreaterThan(item.indexOf('\n# '))
+        expect(preview, name).toBeLessThan(item.indexOf('\n## '))
+        expect(item, name).toContain(`path="/demo/${kind}/${name}"`)
+        expect(item, name).toContain(`](/demo/${kind}/${name})`)
+        expect(item, name).not.toContain('class="demo-code"')
+        expect(demoPage, name).toMatch(/^---\n(.*\n)*layout: false\n(.*\n)*---\n/)
+        expect(demoPage, name).toMatch(
+          new RegExp(`import Demo from '@registry/${kind}/${name}/[A-Za-z]+\\.demo\\.vue'`),
+        )
+        expect(demoPage, name).toContain('<div class="heart-demo"><Demo /></div>')
+      }
+    }
+    expect(rendered.blocks.map((entry) => entry.name)).not.toContain('placeholder-block')
+    expect(screen('blocks', 'page-header').item).toMatch(/^---\ntitle: "Page header"\n---\n/)
+    expect(screen('blocks', 'page-header').demoPage).toContain(
+      "import Demo from '@registry/blocks/page-header/PageHeader.demo.vue'",
+    )
+    expect(screen('layouts', 'dashboard').demoPage).toContain(
+      "import Demo from '@registry/layouts/dashboard/Dashboard.demo.vue'",
+    )
+  })
+
+  it('P2-54 AC-002 merges and checks the API tables a block spec has, and allows the ones it leaves out', () => {
+    const types = typesOf('Sample', {
+      props: [prop('title')],
+      slots: [{ name: 'footer', type: '{}', description: '' }],
+    })
+    const prose = '# Sample\n\nA block.\n\n## Data\n\nA title.\n'
+    expect(() => itemPage(sampleItem, prose, [types])).toThrow(/has no Props table/)
+    const page = itemPage(sampleItem, prose, [types], false, 'blocks')
+    expect(page).toContain(
+      '<DemoPreview name="sample" title="Sample" path="/demo/blocks/sample" />',
+    )
+    expect(page).toContain('](/demo/blocks/sample)')
+
+    const titled = spec(['| `title` | `string` | none | The heading |'])
+    expect(itemPage(sampleItem, titled, [types], false, 'layouts')).toMatch(
+      /::: v-pre\n\n\| Prop \| Type \| Default \| Notes \|[\s\S]*\| `title` \| `string` \| none \| The heading \|/,
+    )
+    const wrong = spec(['| `heading` | `string` | none | The heading |'])
+    expect(() => itemPage(sampleItem, wrong, [types], false, 'blocks')).toThrow(
+      /`heading` is in sample\.md but not in the types[\s\S]*`title` is in the types/,
+    )
+  })
+})
+
+describe('P2-54 guides', () => {
+  const read = (path: string) => readFileSync(join(import.meta.dirname, '..', path), 'utf8')
+  const guides = [
+    ['building-a-screen', 'Building a screen'],
+    ['coding-agents', 'Using Heart UI with coding agents'],
+    ['mcp-server', 'MCP server'],
+  ] as const
+
+  it.each(guides)('P2-54 AC-005 start/%s.md exists and is in the sidebar as %s', (name, title) => {
+    expect(markdownTitle(read(`apps/docs/start/${name}.md`))).toBe(title)
+    expect(read('apps/docs/.vitepress/config.ts')).toContain(
+      `{ text: '${title}', link: '/start/${name}' }`,
+    )
+  })
+
+  it('P2-54 AC-006 the guides name every MCP tool, every audit check and the rule files', () => {
+    const tools = [...read('packages/mcp/src/server.ts').matchAll(/registerTool\(\s*'([a-z_]+)'/g)]
+    expect(tools.length).toBeGreaterThan(5)
+    const mcp = read('apps/docs/start/mcp-server.md')
+    for (const [, tool] of tools) expect(mcp, tool).toContain(`\`${tool}\``)
+
+    const checks = [...read('docs/agent-support.md').matchAll(/^\| `(A\d+)` \|/gm)]
+    expect(checks.length).toBeGreaterThan(5)
+    const building = read('apps/docs/start/building-a-screen.md')
+    for (const [, id] of checks) expect(building, id).toContain(`\`${id}\``)
+
+    const agents = read('apps/docs/start/coding-agents.md')
+    for (const path of [
+      'AGENTS.md',
+      '.agents/skills/heart-ui/SKILL.md',
+      '.claude/skills/heart-ui/SKILL.md',
+    ]) {
+      expect(agents, path).toContain(`\`${path}\``)
+    }
   })
 })
