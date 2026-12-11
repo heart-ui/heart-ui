@@ -18,3 +18,5 @@ playwright-report/
 .sdlc/state/*.commands/
 .claude/*.local.md
 .vitest/
+# A results file mid-write; renamed over the real one when complete.
+benchmark/results/.*.tmp

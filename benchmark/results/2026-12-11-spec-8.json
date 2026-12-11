@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "commit": "e8403a9",
+  "dirty": true,
+  "model": "claude-sonnet-5-5",
+  "budgetUsd": 2,
+  "passRate": 1,
+  "specs": [
+    {
+      "spec": 8,
+      "file": "08-sign-in.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.11838270000000001,
+      "durationMs": 35670,
+      "summary": "The sign-in screen is now `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I didn't screenshot it at 375, 768 and 1280 px or try it in a browser, so the layout and the keyboard-open case at 375 px are untested.\n\nThe page uses the `Auth` layout with the `SignInCard` block:\n\n- **Brand:** the logo is a small tokenised \"T\" mark with the name \"Taskwise\". I made both up, since you didn't give a product name or logo.\n- **Heading and fields:** the `h1` reads \"Sign in\". \"Email\" and \"Password\" are labelled fields, and the primary \"Sign in\" button is full width.\n- **Links:** \"Forgot password?\" sits beside the Password label. \"Create an account\" is in the footer. They point to `/forgot-password` and `/sign-up`, which are placeholders.\n- **Empty fields:** submitting with empty fields shows a message under each one. The email message reads \"Enter a full email address, like name@example.com.\" and the password message reads \"Enter your password.\"\n- **Loading:** the button shows its busy state while the sign-in call runs.\n- **Wrong credentials:** an alert above the fields reads \"Wrong email or password. Check both and try again.\" It doesn't say which one was wrong.\n- **Long content:** the card wraps long text instead of overflowing.\n\nThe sign-in call in `src/App.vue` is a stand-in. It waits 1.2 seconds and accepts only the password `correct-password`. Replace it with your real call.",
+      "denied": []
+    }
+  ]
+}

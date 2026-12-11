@@ -1153,3 +1153,12 @@ Gaps and conflicts found while building. Format in
   agent-support.md for P2-52. Why: exact matching fails counts, substring
   matching lets "Read" pass on "Unread", and the frontmatter lists the
   accepted layouts.
+
+2026-12-11 P2-52: audit's A1 ("uses a Heart UI layout as the root")
+  applies to every `.vue` file it is given. A screen an agent splits into
+  its own components (`src/parts/Toolbar.vue`) fails A1 on each part,
+  though the screen itself has a layout. Chose: the benchmark audits every
+  file of the screen outside the item folders, as written ("heart-ui audit
+  reports no failures"), so a split screen fails today. Why: auditing only
+  `App.vue` would let raw values in the parts through. P2-53 may treat it
+  as a tool gap: A1 could skip components that no route or entry renders.

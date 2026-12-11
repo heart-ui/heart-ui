@@ -1,42 +1,17 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { readSpec } from '../benchmark/spec.ts'
 
 const repo = join(import.meta.dirname, '..')
 const folder = join(repo, 'benchmark/specs')
-
-type Element = { role: string; name: string }
-type Spec = { file: string; acceptedLayouts: string[]; mustInclude: Element[]; body: string }
-
-// The frontmatter is YAML whose values are JSON (docs/sdlc/changes, P2-51): one line per key, and
-// one `- {...}` line per mustInclude entry.
-function parse(file: string): Spec {
-  const text = readFileSync(join(folder, file), 'utf8')
-  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
-  if (!match) throw new Error(`${file}: no frontmatter`)
-  const spec: Spec = { file, acceptedLayouts: [], mustInclude: [], body: match[2]! }
-  let list: 'mustInclude' | undefined
-  for (const line of match[1]!.split('\n')) {
-    const entry = /^ {2}- (.+)$/.exec(line)
-    if (entry && list) {
-      spec.mustInclude.push(JSON.parse(entry[1]!) as Element)
-      continue
-    }
-    const pair = /^([A-Za-z]+):(?: (.+))?$/.exec(line)
-    if (!pair) throw new Error(`${file}: unreadable frontmatter line ${line}`)
-    if (pair[1] === 'acceptedLayouts') spec.acceptedLayouts = JSON.parse(pair[2]!) as string[]
-    else if (pair[1] === 'mustInclude' && pair[2] === undefined) list = 'mustInclude'
-    else throw new Error(`${file}: unknown frontmatter key ${pair[1]}`)
-  }
-  return spec
-}
 
 const files = existsSync(folder)
   ? readdirSync(folder)
       .filter((file) => file.endsWith('.md'))
       .sort()
   : []
-const specs = files.map(parse)
+const specs = files.map((file) => readSpec(join(folder, file)))
 
 // From the registry folder, not a build: the unit tests run without one.
 const itemNames = readdirSync(join(repo, 'registry'), { withFileTypes: true })
