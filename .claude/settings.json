@@ -14,11 +14,21 @@
         "source": "github",
         "repo": "tammai/sdlc"
       }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
     }
   },
   "enabledPlugins": {
     "sdlc@sdlc": true,
     "sdlc-extras@sdlc": true,
-    "sdlc-stepper@sdlc": true
+    "sdlc-stepper@sdlc": true,
+    "security-guidance@claude-plugins-official": true
+  },
+  "env": {
+    "ENABLE_STOP_REVIEW": "0"
   }
 }
