@@ -7,7 +7,7 @@
   "files": {
     ".sdlc/ci/invariants.py": {
       "class": "seeded",
-      "sha256": "e1147d37191f09fee6e059819210cc20f47eff81a925816f10c14897ce78d249",
+      "sha256": "644ec61a3ce4aabf7b092fced359bea54f0b7ca1e5769996edb7c8e34397f7b9",
       "template": "templates/project/ci/invariants.py"
     },
     ".claude/rules/sdlc.md": {
@@ -122,7 +122,7 @@
     },
     ".github/workflows/sdlc-invariants.yml": {
       "class": "seeded",
-      "sha256": "8e09951684f6c57f40b543e090686c37248b213d61b81560e04077bb1b26d3cc",
+      "sha256": "d36e86b689fc2a38e99d48cc2518be53b2164e1498c326997da98b4843a4ab1d",
       "template": "builtin:invariants"
     }
   },
