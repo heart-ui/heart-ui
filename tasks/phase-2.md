@@ -177,7 +177,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-48 Agent docs build
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P2-20 to P2-47
 - Read: [agent-support.md](../docs/agent-support.md#agent-docs)

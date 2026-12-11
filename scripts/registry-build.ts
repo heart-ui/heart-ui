@@ -19,6 +19,7 @@ import {
   type AgentItem,
   AgentContextError,
   apiIndex,
+  llmsTxt,
   moduleExports,
   skillMarkdown,
 } from './agent-context.ts'
@@ -32,6 +33,9 @@ const indexSchemaId = 'https://ui.shadcn.com/schema/registry.json'
 const scope = '@heart-ui'
 // The agent context the build writes beside the items: the API index, then the skill.
 const agentFiles = ['agents/api-index.md', 'skills/heart-ui/SKILL.md']
+// The project docs published beside the item docs (docs/agent-support.md, Agent docs), from the
+// repository whatever --registry is; an item doc may not take their paths.
+const projectDocs = ['layout-rules', 'tokens']
 // Lists what the build wrote into --out, so a rebuild deletes exactly that and nothing else.
 const markerName = '.heart-ui-registry-build.json'
 
@@ -65,6 +69,16 @@ type BuiltItem = Omit<SourceItem, 'files'> & { name: string; $schema: string; fi
 
 function errorCode(error: unknown) {
   return (error as { code?: string }).code ?? 'unknown error'
+}
+
+function readText(path: string, label: string): string {
+  try {
+    return readFileSync(path, 'utf8')
+  } catch (error) {
+    const code = errorCode(error)
+    const reason = code === 'ENOENT' ? 'is missing' : `cannot be read (${code})`
+    throw new RegistryError(`${label}: ${relative(repo, path)} ${reason}`)
+  }
 }
 
 function readJson(path: string, label: string): unknown {
@@ -167,6 +181,10 @@ function writeOut(out: string, registry: string, files: Map<string, string>) {
           (file.startsWith('docs/') &&
             file.endsWith('.api.json') &&
             namePattern.test(file.slice(5, -9))) ||
+          (file.startsWith('docs/') &&
+            file.endsWith('.md') &&
+            namePattern.test(file.slice(5, -3))) ||
+          file === 'llms.txt' ||
           agentFiles.includes(file))
       if (!Array.isArray(listed) || !listed.every(owned)) {
         throw new RegistryError(`--out ${out}: ${markerName} is not one this build wrote`)
@@ -261,6 +279,8 @@ export function buildRegistry({ registry, out }: { registry: string; out: string
 
   const items: BuiltItem[] = []
   const labels = new Map<string, string>()
+  // Each item's folder and kind, for its doc and its llms.txt section.
+  const sources = new Map<string, { dir: string; kind: string }>()
   for (const [kind, rules] of Object.entries(kinds)) {
     const kindDir = join(registry, kind)
     if (!existsSync(kindDir)) continue
@@ -423,6 +443,7 @@ export function buildRegistry({ registry, out }: { registry: string; out: string
         throw new RegistryError(`${label}: ${describe(validateItem.errors)}`)
       }
       items.push(built)
+      sources.set(item.name, { dir, kind })
     }
   }
   if (items.length === 0) throw new RegistryError(`--registry ${registry} holds no items`)
@@ -527,6 +548,63 @@ export function buildRegistry({ registry, out }: { registry: string; out: string
     if (error instanceof AgentContextError) throw new RegistryError(error.message)
     throw error
   }
+
+  // The agent docs: each item's own doc as written, the project docs, and llms.txt listing them.
+  const documented = new Set<string>()
+  for (const item of items) {
+    const source = sources.get(item.name)!
+    // Reserved whether or not the item has a doc: one added later would replace the project's.
+    if (projectDocs.includes(item.name)) {
+      throw new RegistryError(
+        `${labels.get(item.name)}: the name is taken by the published docs/${item.name}.md; rename the item`,
+      )
+    }
+    // llms.txt shows these as text: blank ones would leave a line saying nothing.
+    if (typeof item.description !== 'string' || !item.description.trim()) {
+      throw new RegistryError(`${labels.get(item.name)}: description is blank`)
+    }
+    const useWhen = (item.meta as { useWhen?: unknown } | undefined)?.useWhen
+    if (
+      (source.kind === 'blocks' || source.kind === 'layouts') &&
+      (typeof useWhen !== 'string' || !useWhen.trim())
+    ) {
+      throw new RegistryError(`${labels.get(item.name)}: meta.useWhen is blank`)
+    }
+    const doc = join(source.dir, `${item.name}.md`)
+    const label = `${labels.get(item.name)}/${item.name}.md`
+    // lstat, not exists: a link would publish whatever it points at, and a broken one would hide.
+    let found: ReturnType<typeof lstatSync> | undefined
+    try {
+      found = lstatSync(doc)
+    } catch (error) {
+      if (errorCode(error) !== 'ENOENT') {
+        throw new RegistryError(`${label}: cannot be read (${errorCode(error)})`)
+      }
+    }
+    if (found && !found.isFile()) {
+      throw new RegistryError(`${label}: is a link or not a file; the doc must be the file itself`)
+    }
+    // An item without a doc gets none; tests/agent-docs.test.ts holds this registry to having one.
+    if (!found) continue
+    output.set(`docs/${item.name}.md`, readText(doc, label))
+    documented.add(item.name)
+  }
+  for (const name of projectDocs) {
+    output.set(`docs/${name}.md`, readText(join(repo, 'docs', `${name}.md`), `docs/${name}.md`))
+  }
+  output.set(
+    'llms.txt',
+    llmsTxt(
+      items.map((item) => ({
+        name: item.name,
+        kind: sources.get(item.name)!.kind,
+        type: typeof item.type === 'string' ? item.type : '',
+        description: item.description as string,
+        useWhen: (item.meta as { useWhen?: string } | undefined)?.useWhen,
+        doc: documented.has(item.name),
+      })),
+    ),
+  )
   writeOut(out, registry, output)
   return items.map((item) => item.name)
 }
