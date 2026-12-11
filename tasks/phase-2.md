@@ -216,7 +216,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-51 Benchmark specs
 
-- Status: todo
+- Status: review
 - Owner: agent drafts, human reviews
 - Depends on: P2-20 to P2-47
 - Read: [agent-support.md](../docs/agent-support.md#benchmark)
