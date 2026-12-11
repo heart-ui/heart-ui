@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
-import { docsItems, escapeHtml, guides, markdownTitle, sitePages } from '../scripts/items.ts'
+import {
+  allDocsItems,
+  docsItems,
+  escapeHtml,
+  guides,
+  markdownTitle,
+  sitePages,
+} from '../scripts/items.ts'
 import { siteLinks } from './links.ts'
 import { steps } from './steps.ts'
 
@@ -16,6 +23,8 @@ const ogImageAlt =
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 const registry = `${repo}registry`
 const items = docsItems()
+const blocks = docsItems(undefined, 'blocks')
+const layouts = docsItems(undefined, 'layouts')
 const github = 'https://github.com/heart-ui/heart-ui'
 // VitePress exports its dist files but doesn't re-export these components from vitepress/theme.
 const appearance = (name: string) =>
@@ -32,12 +41,28 @@ const start: DefaultTheme.SidebarItem = {
     { text: 'Installation with Nuxt', link: '/start/installation-nuxt' },
     { text: 'Theming', link: '/start/theming' },
     { text: 'Dark mode', link: '/start/dark-mode' },
+    { text: 'Building a screen', link: '/start/building-a-screen' },
   ],
 }
+
+const agents: DefaultTheme.SidebarItem = {
+  text: 'Coding agents',
+  items: [
+    { text: 'Using Heart UI with coding agents', link: '/start/coding-agents' },
+    { text: 'MCP server', link: '/start/mcp-server' },
+  ],
+}
+
+const itemGroup = (text: string, folder: string, list: typeof items) => ({
+  text,
+  link: `/${folder}/`,
+  items: list.map((item) => ({ text: escapeHtml(item.title), link: `/${folder}/${item.name}` })),
+})
 
 // VitePress renders sidebar text as HTML.
 const sidebar: DefaultTheme.SidebarItem[] = [
   start,
+  agents,
   {
     text: 'Guides',
     items: guides.map((name) => ({
@@ -45,14 +70,9 @@ const sidebar: DefaultTheme.SidebarItem[] = [
       link: `/guide/${name}`,
     })),
   },
-  {
-    text: 'Components',
-    link: '/components/',
-    items: items.map((item) => ({
-      text: escapeHtml(item.title),
-      link: `/components/${item.name}`,
-    })),
-  },
+  itemGroup('Components', 'components', items),
+  itemGroup('Layouts', 'layouts', layouts),
+  itemGroup('Blocks', 'blocks', blocks),
 ]
 
 export default defineConfig({
@@ -115,18 +135,24 @@ export default defineConfig({
       { text: 'Guides', link: `/guide/${guides[0]}`, activeMatch: '^/guide/' },
       { text: 'Components', link: '/components/', activeMatch: '^/components/' },
     ],
-    sidebar: { '/start/': sidebar, '/components/': sidebar, '/guide/': sidebar },
+    sidebar: {
+      '/start/': sidebar,
+      '/components/': sidebar,
+      '/layouts/': sidebar,
+      '/blocks/': sidebar,
+      '/guide/': sidebar,
+    },
     search: { provider: 'local' },
     outline: { level: [2, 3], label: 'On this page' },
     socialLinks: [{ icon: 'github', link: github, ariaLabel: 'Heart UI on GitHub' }],
-    // Component and guide pages are generated, so the link goes to the file they are generated from.
+    // Item and guide pages are generated, so the link goes to the file they are generated from.
     // VitePress sends this function to the browser as source, so it names nothing outside itself.
     editLink: {
       pattern: ({ filePath }) => {
-        const component = /^components\/(.+)\.md$/.exec(filePath)?.[1]
+        const [, folder, name] = /^(components|blocks|layouts)\/(.+)\.md$/.exec(filePath) ?? []
         const guide = /^guide\/(.+)\.md$/.exec(filePath)?.[1]
-        const source = component
-          ? `registry/ui/${component}/${component}.md`
+        const source = name
+          ? `registry/${folder === 'components' ? 'ui' : folder}/${name}/${name}.md`
           : guide
             ? `docs/${guide}.md`
             : `apps/docs/${filePath}`
@@ -139,7 +165,7 @@ export default defineConfig({
   markdown: {
     // The high-contrast pair keeps every token at 4.5:1 or more on the code background.
     theme: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
-    config: (md) => md.use(siteLinks, { pages: sitePages(items) }).use(steps),
+    config: (md) => md.use(siteLinks, { pages: sitePages(allDocsItems()) }).use(steps),
   },
   vite: {
     plugins: [tailwindcss()],

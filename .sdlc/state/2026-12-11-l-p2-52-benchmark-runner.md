@@ -52,6 +52,7 @@ inline: this session builds it, one part
 - 2026-12-11 Stage 3: fail — r3 FAIL: CR-017; user chose fix and ship without another round (CR-017 CR-019 CR-018 S-14 FP-5 FP-6)
 - 2026-12-11 Stage 2: pass
 - 2026-12-11 Stage 3: pass
+- 2026-12-11 merged PR #73 (user approved merge, then stop)
 
 ## Deviations
 - 2026-12-11 test-change tests/benchmark-runner.test.ts What: AC-003's fixture project now writes heart-ui.json with aliases.layouts '@/layouts', as init writes, in place of components.json. Why: the CLI's config file is heart-ui.json; the first self-test run showed it. Nothing loosened.

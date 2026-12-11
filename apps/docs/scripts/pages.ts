@@ -13,8 +13,15 @@ import {
   defaultValue,
   itemComponents,
 } from '../../../scripts/api-snapshot.ts'
-import { registryDir } from '../../demo-files.ts'
-import { type DocsItem, docsItems, escapeHtml, headingLines, markdownLines } from './items.ts'
+import { type DemoKind, registryDir } from '../../demo-files.ts'
+import {
+  type DocsItem,
+  demoPath,
+  docsItems,
+  escapeHtml,
+  headingLines,
+  markdownLines,
+} from './items.ts'
 
 export interface DocsPages {
   name: string
@@ -26,11 +33,11 @@ export interface DocsPages {
 
 export { type ApiComponent, componentExports }
 
-/** Every item's pages. Throws once, listing the drift in every item, when a spec and its types disagree. */
-export function renderPages(registry = registryDir): DocsPages[] {
+/** Every page of one kind. Throws once, listing the drift in every item, when a spec and its types disagree. */
+export function renderPages(registry = registryDir, kind: DemoKind = 'ui'): DocsPages[] {
   const checker = apiChecker(registry)
   const drift: string[] = []
-  const pages = docsItems(registry).map((item) => {
+  const pages = docsItems(registry, kind).map((item) => {
     const markdown = readFileSync(join(item.dir, `${item.name}.md`), 'utf8')
     const components = itemComponents(checker, item.dir)
     if (components.length === 0) {
@@ -38,7 +45,9 @@ export function renderPages(registry = registryDir): DocsPages[] {
         `docs: ${item.name}/index.ts re-exports no component as default from a .vue file`,
       )
     }
-    const built = buildItemPage(item, markdown, components, opensOverlay(item.dir), demoCode(item))
+    // Block and layout demos are test screens (state switchers, fixtures); their spec's Usage shows the item.
+    const code = kind === 'ui' ? demoCode(item) : undefined
+    const built = buildItemPage(item, markdown, components, opensOverlay(item.dir), kind, code)
     drift.push(...built.drift)
     return { name: item.name, item: built.page, demoPage: demoPage(item) }
   })
@@ -46,8 +55,8 @@ export function renderPages(registry = registryDir): DocsPages[] {
   return pages
 }
 
-/** `components/index.md`: every published item, linked, with its one-line description. */
-export function indexPage(items: Pick<DocsItem, 'name' | 'title' | 'dir'>[]) {
+/** A kind's index page (`components/index.md`): every item, linked, with its one-line description. */
+export function indexPage(items: Pick<DocsItem, 'name' | 'title' | 'dir'>[], title = 'Components') {
   const rows = items.map((item) => {
     const meta = JSON.parse(readFileSync(join(item.dir, 'item.json'), 'utf8')) as {
       description?: string
@@ -55,8 +64,8 @@ export function indexPage(items: Pick<DocsItem, 'name' | 'title' | 'dir'>[]) {
     return `- [${escapeHtml(item.title)}](./${item.name}): ${prose(meta.description ?? '')}`
   })
   // Generated from every item.json, so there is no one file to edit.
-  const meta = ['title: Components', 'editLink: false']
-  return ['---', ...meta, '---', '', '# Components', '', ...rows, ''].join('\n')
+  const meta = [`title: ${title}`, 'editLink: false']
+  return ['---', ...meta, '---', '', `# ${title}`, '', ...rows, ''].join('\n')
 }
 
 /** `guide/<name>.md`: a repo doc as written. v-pre, because VitePress compiles Markdown as a Vue template. */
@@ -82,8 +91,9 @@ export function itemPage(
   markdown: string,
   components: ApiComponent[],
   overlay = false,
+  kind: DemoKind = 'ui',
 ) {
-  const { page, drift } = buildItemPage(item, markdown, components, overlay)
+  const { page, drift } = buildItemPage(item, markdown, components, overlay, kind)
   if (drift.length > 0) throw driftError(drift)
   return page
 }
@@ -109,6 +119,7 @@ function buildItemPage(
   markdown: string,
   components: ApiComponent[],
   overlay: boolean,
+  kind: DemoKind,
   code?: string,
 ) {
   const found: { section: Section; text: string }[] = []
@@ -130,6 +141,8 @@ function buildItemPage(
       )
     }
     const missing = members.filter((member) => !matched.has(member))
+    // A block or layout spec documents props under Data and slots under Regions, so a table is optional.
+    if (ofSection.length === 0 && kind !== 'ui') continue
     if (ofSection.length === 0 && missing.length > 0) {
       const names = missing.map((member) => label(member.part, member.name)).join(', ')
       report(`${item.name}.md has no ${section} table, but the types have ${names}`)
@@ -145,10 +158,15 @@ function buildItemPage(
     page = `${page.slice(0, table.start)}${merged.get(table) ?? ''}${page.slice(table.end)}`
   }
   const room = overlay ? ' overlay' : ''
-  const preview = demoCard(
-    `<DemoPreview name="${item.name}" title="${escapeHtml(item.title)}"${room} />`,
+  // Blocks and layouts reflow up to desktop widths, wider than the page's column.
+  const path = kind === 'ui' ? '' : ` path="${demoPath({ kind, name: item.name })}"`
+  const card = demoCard(
+    `<DemoPreview name="${item.name}" title="${escapeHtml(item.title)}"${path}${room} />`,
     code,
   )
+  const preview = path
+    ? `${card}[Open the preview full width](${demoPath({ kind, name: item.name })})\n\n`
+    : card
   page = insertBefore(page, (heading) => heading.level === 2, preview)
   // JSON strings are valid YAML scalars, so any title survives the frontmatter.
   return {
@@ -431,7 +449,7 @@ function demoPage(item: DocsItem) {
     '---',
     '',
     '<script setup>',
-    `import Demo from '@registry/ui/${item.name}/${item.demo}'`,
+    `import Demo from '@registry/${item.kind}/${item.name}/${item.demo}'`,
     '</script>',
     '',
     '<div class="heart-demo"><Demo /></div>',

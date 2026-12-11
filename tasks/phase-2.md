@@ -250,7 +250,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-54 Docs for beta
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P2-49
 - Deliver: pages for every Tier 2 component, layout, and block; guides for

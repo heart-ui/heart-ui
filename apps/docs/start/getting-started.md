@@ -47,7 +47,8 @@ bunx heart-ui init
 - `theme.css` and `tokens.css` in `assets/css/` under your source folder: the
   theme's colours, radii, spacing and fonts, mapped to Tailwind utilities.
 - The `utils` and `icon` helpers in `lib/` under your source folder.
-- `AGENTS.md`, the rules a coding agent follows when it builds UI here.
+- `AGENTS.md` and the Heart UI skill, the rules a coding agent follows when it
+  builds UI here ([Using Heart UI with coding agents](./coding-agents)).
 
 It then points your CSS's `@import "tailwindcss";` at `theme.css` (which
 imports Tailwind itself) and installs the helpers' packages. Pass `--yes` to
@@ -100,6 +101,9 @@ primary colour.
 
 ## Next
 
-- Browse the [components](/components/) and add the ones you need.
+- Browse the [components](/components/), [blocks](/blocks/) and
+  [layouts](/layouts/), and add the ones you need.
+- [Building a screen](./building-a-screen) puts a layout, blocks and
+  components together.
 - `npx heart-ui list` prints every item in the registry.
 - [Theming](./theming) and [dark mode](./dark-mode) change how it all looks.
