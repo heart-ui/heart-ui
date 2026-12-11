@@ -42,7 +42,12 @@ since screens start from one. A hyphenated reference to another item
 ## Project rule files
 
 `heart-ui init` writes `AGENTS.md` (and appends a pointer to an existing
-`CLAUDE.md`) and installs the Heart UI skill. `AGENTS.md` is always in the
+`CLAUDE.md`) and installs the Heart UI skill at
+`.agents/skills/heart-ui/SKILL.md` (where `npx skills add` keeps it, read by
+Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode) and
+`.claude/skills/heart-ui/SKILL.md` (Claude Code). It fetches both from the
+registry, adds to `AGENTS.md` and `CLAUDE.md` only once, and leaves a skill
+already at either path as it is. `AGENTS.md` is always in the
 agent's context, so it carries the API itself, not only pointers to it: an
 index in `AGENTS.md` beat on-demand skills in
 [Vercel's agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals).

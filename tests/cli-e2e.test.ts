@@ -14,7 +14,7 @@ import {
 } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
-import { extname, join, normalize, sep } from 'node:path'
+import { dirname, extname, join, normalize, sep } from 'node:path'
 import { chromium, type Browser } from 'playwright'
 import { afterAll, beforeAll, describe, it, type ExpectStatic } from 'vitest'
 import { freePort, startNodeServer } from '../apps/test-utils'
@@ -156,6 +156,7 @@ function writePage(root: string, uiFolder: string, pagePath: string, items: stri
 }
 
 let registry: { server: Server; base: string }
+let registryOut: string
 let tier1: string[]
 let browser: Browser
 
@@ -163,7 +164,7 @@ beforeAll(async () => {
   mkdirSync(cliCache, { recursive: true })
   // Fresh builds of the CLI and the registry, so the test never meets a stale dist.
   await run('pnpm', ['--filter', 'heart-ui', 'build'], repo)
-  const registryOut = join(work, 'registry')
+  registryOut = join(work, 'registry')
   await run(process.execPath, [join(repo, 'scripts/registry-build.ts'), '--out', registryOut], repo)
   const index = JSON.parse(readFileSync(join(registryOut, 'registry.json'), 'utf8')) as {
     items: { name: string; type: string; meta?: { tier?: number } }[]
@@ -207,10 +208,11 @@ async function renders(expect: ExpectStatic, url: string, items: string[]) {
   }
 }
 
-async function setUp(expect: ExpectStatic, template: string) {
+async function setUp(expect: ExpectStatic, template: string, before?: (root: string) => void) {
   expect(tier1.length, 'Tier 1 items in the index').toBeGreaterThan(0)
   const root = join(work, template)
   cpSync(join(templates, template), root, { recursive: true })
+  before?.(root)
   // Packages come from pnpm's store when it has them; only missing metadata is fetched.
   writeFileSync(join(root, '.npmrc'), 'prefer-offline=true\n')
   await run('pnpm', ['install', '--frozen-lockfile'], root)
@@ -242,6 +244,16 @@ describe.concurrent('the templates', () => {
     'the Vite template sets up, adds every Tier 1 item, builds and renders each one',
     async ({ expect }) => {
       const root = await setUp(expect, 'vite')
+      // AC-004, no rule files: init creates AGENTS.md with the rules and the index, and the skills.
+      const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8')
+      expect(agents.startsWith('<!-- heart-ui:start -->')).toBe(true)
+      expect(agents).toContain('## Rules')
+      expect(agents).toContain('\n## API\n')
+      expect(agents).toContain('- button: Button')
+      const skill = readFileSync(join(registryOut, 'skills/heart-ui/SKILL.md'), 'utf8')
+      for (const folder of ['.agents', '.claude']) {
+        expect(readFileSync(join(root, folder, 'skills/heart-ui/SKILL.md'), 'utf8')).toBe(skill)
+      }
       writePage(root, 'src/components/ui', 'src/App.vue', tier1)
       await run('pnpm', ['exec', 'vite', 'build'], root)
       const preview = await startPreview(root)
@@ -301,7 +313,31 @@ describe.concurrent('the templates', () => {
   it(
     'the Nuxt template sets up, adds every Tier 1 item, builds and renders each one',
     async ({ expect }) => {
-      const root = await setUp(expect, 'nuxt')
+      // AC-004, existing rule files: init appends once and overwrites nothing.
+      const own = {
+        'AGENTS.md': '# Our agents\n\nKeep this.\n',
+        'CLAUDE.md': '# Our Claude notes\n',
+        '.claude/skills/heart-ui/SKILL.md': '---\nname: heart-ui\ndescription: Ours.\n---\n',
+      }
+      const root = await setUp(expect, 'nuxt', (r) => {
+        for (const [path, text] of Object.entries(own)) {
+          mkdirSync(dirname(join(r, path)), { recursive: true })
+          writeFileSync(join(r, path), text)
+        }
+      })
+      const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8')
+      expect(agents.startsWith(own['AGENTS.md'])).toBe(true)
+      expect(agents.match(/<!-- heart-ui:start -->/g)).toHaveLength(1)
+      expect(agents).toContain('- button: Button')
+      const claude = readFileSync(join(root, 'CLAUDE.md'), 'utf8')
+      expect(claude.startsWith(own['CLAUDE.md'])).toBe(true)
+      expect(claude.match(/AGENTS\.md/g)).toHaveLength(1)
+      expect(readFileSync(join(root, '.claude/skills/heart-ui/SKILL.md'), 'utf8')).toBe(
+        own['.claude/skills/heart-ui/SKILL.md'],
+      )
+      expect(readFileSync(join(root, '.agents/skills/heart-ui/SKILL.md'), 'utf8')).toBe(
+        readFileSync(join(registryOut, 'skills/heart-ui/SKILL.md'), 'utf8'),
+      )
       writePage(root, 'app/components/ui', 'app/app.vue', tier1)
       await run('pnpm', ['exec', 'nuxt', 'build'], root)
       const server = await startNodeServer(join(root, '.output/server/index.mjs'), 60_000)

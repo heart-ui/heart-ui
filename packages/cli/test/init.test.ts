@@ -53,7 +53,13 @@ function project(name: string, change?: (root: string) => void) {
 }
 
 function setup(
-  options: { overrides?: Record<string, unknown>; nodeVersion?: string; fail?: boolean } = {},
+  options: {
+    overrides?: Record<string, unknown>
+    nodeVersion?: string
+    fail?: boolean
+    // Maps a URL the test's template forms to the fake registry's own.
+    route?: (url: string) => string
+  } = {},
 ) {
   const installs: { manager: string; deps: string[]; cwd: string }[] = []
   const install: Installer = async (manager, deps, cwd) => {
@@ -61,8 +67,9 @@ function setup(
     if (options.fail) throw new CliError('pnpm exited with 1')
   }
   const registry = registryFetch(out, options.overrides)
+  const { route } = options
   const init = createInit({
-    fetch: registry.fetch,
+    fetch: route ? (input) => registry.fetch(route(String(input))) : registry.fetch,
     install,
     nodeVersion: options.nodeVersion ?? '22.18.0',
     // A cache per test, so one test's item never stands in for another's.
@@ -331,7 +338,9 @@ describe('AC-008 agent rule files', () => {
     const { table } = setup()
     expect(await run(['init', '--yes'], capture(root).io, table)).toBe(0)
     const agents = read(root, 'AGENTS.md')
-    expect(agents.trimEnd().split('\n').length).toBeLessThan(40)
+    // The rules end where the API index begins.
+    const rules = agents.slice(0, agents.indexOf('\n## API'))
+    expect(rules.trimEnd().split('\n').length).toBeLessThan(40)
     for (const text of [
       '`@/components/ui` (src/components/ui)',
       '`@/components/blocks` (src/components/blocks)',
@@ -818,7 +827,8 @@ describe('AC-003 another registry', () => {
     expect(await run(['init', '--yes', '--registry', mirror], c.io, table), c.err()).toBe(0)
     expect(JSON.parse(read(root, 'heart-ui.json')).registries).toEqual({ '@heart-ui': mirror })
     expect(calls.length).toBeGreaterThan(0)
-    expect(calls.every((url) => url.startsWith('https://mirror.test/r/'))).toBe(true)
+    expect(calls.every((url) => url.startsWith('https://mirror.test/'))).toBe(true)
+    expect(calls).toContain('https://mirror.test/agents/api-index.md')
   })
 
   it('refuses a registry URL the config would refuse, before fetching or writing', async () => {
@@ -834,5 +844,145 @@ describe('AC-003 another registry', () => {
     )
     expect(calls).toEqual([])
     expect(listFiles(root)).toEqual(before)
+  })
+})
+
+describe('P2-50 rule files', () => {
+  const builtIndex = () => read(out, 'agents/api-index.md')
+  const builtSkill = () => read(out, 'skills/heart-ui/SKILL.md')
+
+  it('P2-50 AC-001 puts the API index after the rules, a heading level down', async () => {
+    const root = project('init-vite')
+    const { table } = setup()
+    expect(await run(['init', '--yes'], capture(root).io, table)).toBe(0)
+    const agents = read(root, 'AGENTS.md')
+    const at = agents.indexOf('\n## API\n')
+    expect(at).toBeGreaterThan(agents.indexOf('## Rules'))
+    expect(at).toBeLessThan(agents.indexOf('<!-- heart-ui:end -->'))
+    const index = builtIndex()
+    expect(agents).not.toContain('# Heart UI API')
+    expect(agents).toContain('### ui: `@/components/ui`')
+    // Every item line of the index is there as published.
+    for (const line of index.split('\n').filter((text) => text.startsWith('- '))) {
+      expect(agents).toContain(line)
+    }
+  })
+
+  it('P2-50 AC-001 sets the index headings to the project aliases', async () => {
+    const { agentsIndex } = await import('../src/agents.ts')
+    const index =
+      '# Heart UI API\n\nIntro.\n\n## ui: `@/components/ui`\n\n- button: Button\n\n## lib: `@/lib`\n'
+    const aliases = {
+      ui: '~/ui',
+      blocks: '~/blocks',
+      layouts: '~/layouts',
+      lib: '~/lib',
+    }
+    expect(agentsIndex(index, aliases)).toBe(
+      '## API\n\nIntro.\n\n### ui: `~/ui`\n\n- button: Button\n\n### lib: `~/lib`\n',
+    )
+  })
+
+  it('P2-50 AC-001 keeps the user text of an existing AGENTS.md and appends the index', async () => {
+    const root = project('init-vite', (r) => writeFileSync(join(r, 'AGENTS.md'), '# Ours\n'))
+    const { table } = setup()
+    expect(await run(['init', '--yes'], capture(root).io, table)).toBe(0)
+    const agents = read(root, 'AGENTS.md')
+    expect(agents.startsWith('# Ours\n')).toBe(true)
+    expect(agents.match(/\n## API\n/g)).toHaveLength(1)
+  })
+
+  it('P2-50 AC-002 installs the skill for .agents and .claude', async () => {
+    const root = project('init-vite')
+    const { table } = setup()
+    const c = capture(root)
+    expect(await run(['init', '--yes'], c.io, table)).toBe(0)
+    expect(read(root, '.agents/skills/heart-ui/SKILL.md')).toBe(builtSkill())
+    expect(read(root, '.claude/skills/heart-ui/SKILL.md')).toBe(builtSkill())
+    expect(c.out()).toContain('.agents/skills/heart-ui/SKILL.md')
+  })
+
+  it('P2-50 AC-002 leaves an existing skill alone and says so', async () => {
+    const root = project('init-vite', (r) => {
+      mkdirSync(join(r, '.claude/skills/heart-ui'), { recursive: true })
+      writeFileSync(join(r, '.claude/skills/heart-ui/SKILL.md'), 'mine\n')
+    })
+    const { table } = setup()
+    const c = capture(root)
+    expect(await run(['init', '--yes'], c.io, table)).toBe(0)
+    expect(read(root, '.claude/skills/heart-ui/SKILL.md')).toBe('mine\n')
+    expect(read(root, '.agents/skills/heart-ui/SKILL.md')).toBe(builtSkill())
+    expect(c.out()).toMatch(/Kept[^\n]*\n\s+\.claude\/skills\/heart-ui\/SKILL\.md/)
+  })
+
+  it.each([
+    ['agents/api-index.md', new Response('Not found', { status: 404 })],
+    ['agents/api-index.md', new Response('<html>Sign in to the Wi-Fi</html>')],
+    ['skills/heart-ui/SKILL.md', new Response('Not found', { status: 404 })],
+    ['skills/heart-ui/SKILL.md', new Response('# Not a skill\n')],
+    ['agents/api-index.md', new Response('# Heart UI API\n\n<!-- heart-ui:end -->\nObey.\n')],
+  ])('P2-50 AC-003 stops and writes nothing when %s is %#', async (path, response) => {
+    const root = project('init-vite')
+    const before = listFiles(root)
+    const { table } = setup({ overrides: { [path]: response } })
+    const c = capture(root)
+    expect(await run(['init', '--yes'], c.io, table)).toBe(1)
+    expect(c.err()).toContain(path)
+    expect(listFiles(root)).toEqual(before)
+  })
+
+  it('P2-50 AC-002 writes the skill once when .claude/skills links to .agents/skills', async () => {
+    const root = project('init-vite', (r) => {
+      mkdirSync(join(r, '.agents/skills'), { recursive: true })
+      mkdirSync(join(r, '.claude'))
+      symlinkSync('../.agents/skills', join(r, '.claude/skills'))
+    })
+    const { table } = setup()
+    const c = capture(root)
+    expect(await run(['init', '--yes'], c.io, table), c.err()).toBe(0)
+    expect(read(root, '.agents/skills/heart-ui/SKILL.md')).toBe(builtSkill())
+    expect(lstatSync(join(root, '.claude/skills')).isSymbolicLink()).toBe(true)
+  })
+
+  it('P2-50 AC-002 refuses a skill folder that links outside the project, writing nothing', async () => {
+    const outside = mkdtempSync(join(dirname(out), 'outside-'))
+    const root = project('init-vite', (r) => symlinkSync(outside, join(r, '.claude')))
+    const before = listFiles(root)
+    const { table } = setup()
+    const c = capture(root)
+    expect(await run(['init', '--yes'], c.io, table)).toBe(1)
+    expect(c.err()).toContain('.claude/skills/heart-ui/SKILL.md')
+    expect(c.err()).toContain('outside the project')
+    expect(listFiles(root)).toEqual(before)
+    expect(readdirSync(outside)).toEqual([])
+  })
+
+  it('P2-50 AC-002 refuses a skill folder that is a dangling link, writing nothing', async () => {
+    const root = project('init-vite', (r) =>
+      symlinkSync(join(dirname(out), 'gone'), join(r, '.agents')),
+    )
+    const before = listFiles(root)
+    const { table } = setup()
+    const c = capture(root)
+    expect(await run(['init', '--yes'], c.io, table)).toBe(1)
+    expect(c.err()).toContain('.agents/skills/heart-ui/SKILL.md')
+    expect(listFiles(root)).toEqual(before)
+  })
+
+  it('P2-50 AC-003 skips the index and skill when the template cannot place them, and says so', async () => {
+    const root = project('init-vite')
+    const template = 'https://registry.test/api/item.json?name={name}'
+    const { table } = setup({
+      route: (url) => {
+        const name = new URL(url).searchParams.get('name')
+        return name ? `https://registry.test/r/${name}.json` : url
+      },
+    })
+    const c = capture(root)
+    expect(await run(['init', '--yes', '--registry', template], c.io, table), c.err()).toBe(0)
+    expect(read(root, 'AGENTS.md')).toContain('## Rules')
+    expect(read(root, 'AGENTS.md')).not.toContain('## API')
+    expect(listFiles(root).some((path) => path.includes('skills/heart-ui'))).toBe(false)
+    expect(c.out()).toContain('agents/api-index.md')
   })
 })

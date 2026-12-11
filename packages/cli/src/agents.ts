@@ -3,8 +3,32 @@ import type { Config } from './config.ts'
 /** Starts the Heart UI block in AGENTS.md, so `init` adds it once. */
 export const AGENTS_MARKER = '<!-- heart-ui:start -->'
 
+const aliasOf: Record<string, keyof Config['aliases']> = {
+  ui: 'ui',
+  block: 'blocks',
+  layout: 'layouts',
+  lib: 'lib',
+}
+
+/**
+ * The registry's API index as a part of AGENTS.md: its headings a level down, under the rules, and
+ * each kind's import alias the project's own, as `add` rewrites item imports.
+ */
+export function agentsIndex(index: string, aliases: Config['aliases']): string {
+  return index
+    .replace(/^# Heart UI API$/m, '# API')
+    .replace(/^(#+ )/gm, '#$1')
+    .replace(/^(### ([a-z]+): )`[^`]*`$/gm, (line, head: string, kind: string) =>
+      Object.hasOwn(aliasOf, kind) ? `${head}\`${aliases[aliasOf[kind]!]}\`` : line,
+    )
+}
+
 /** The Heart UI section of AGENTS.md (docs/agent-support.md, Project rule files). */
-export function agentsBlock(config: Config, folder: (alias: string) => string): string {
+export function agentsBlock(
+  config: Config,
+  folder: (alias: string) => string,
+  index: string,
+): string {
   const { ui, blocks, layouts, lib } = config.aliases
   return `${AGENTS_MARKER}
 # Heart UI
@@ -37,6 +61,6 @@ Use \`heart-ui list\` or the MCP \`search_items\` tool before writing new UI.
 ## Verify
 
 Run \`heart-ui audit <files>\` on every screen you change.
-<!-- heart-ui:end -->
+${index ? `\n${agentsIndex(index, config.aliases).trimEnd()}\n` : ''}<!-- heart-ui:end -->
 `
 }

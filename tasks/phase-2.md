@@ -202,7 +202,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-50 Project rule files
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P2-04, P2-59
 - Read: [agent-support.md](../docs/agent-support.md#project-rule-files)
