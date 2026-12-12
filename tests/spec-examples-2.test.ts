@@ -23,6 +23,13 @@ describe('spec examples', () => {
       })
       const allowed = run(['--md', form])
       expect(allowed.status, allowed.output).toBe(0)
+      // A Reka input part that takes the component's attributes is a native field too.
+      const parts = spec({
+        Usage:
+          '<TagsInput placeholder="Add" name="topics" @change="go" />\n<NumberInput placeholder="Any" name="qty" required />',
+      })
+      const partsAllowed = run(['--md', parts])
+      expect(partsAllowed.status, partsAllowed.output).toBe(0)
     },
     timeout,
   )

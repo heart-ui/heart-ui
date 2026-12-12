@@ -1,0 +1,59 @@
+{
+  "name": "tags-input",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "TagsInput",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md' | 'sm' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "No more tags than this; a further one is refused."
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Remove'",
+          "description": "Accessible name of each tag's remove button, followed by the tag's text."
+        },
+        {
+          "name": "modelValue",
+          "type": "string[]",
+          "required": false,
+          "default": "[]"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "invalid",
+          "payload": "string"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "string[]"
+        }
+      ]
+    }
+  ]
+}

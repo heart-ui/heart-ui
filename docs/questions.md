@@ -1257,3 +1257,23 @@ Gaps and conflicts found while building. Format in
   Why: Reka names the buttons in English, the visible field holds
   formatted text, and a page scrolled over a focused field would change
   its value. Decided by the agent (delegated).
+
+- 2026-12-12 P3-04: the catalog row for `tags-input` names Reka
+  TagsInput, no parts, and `size`, `invalid`, but not the value's shape,
+  when a tag is added, how the remove buttons are named, or how it
+  submits. Chose: `v-model` is `string[]`; `disabled`, `max` and
+  `removeLabel` (`Remove`, read before the tag's text) and `class`
+  besides the row's two; Enter, a comma, a paste and leaving the field
+  add trimmed text, blank text adds nothing, a duplicate or a tag past
+  `max` is refused and emits `invalid`; `name` renders a hidden input per tag; a person's add
+  or remove fires `input` and `change` on the text field; it joins
+  `form`'s `FormField` as `input` does. Why: Reka names a remove button
+  by the tag's text alone, and its hidden input fires form events for
+  the page's changes too. Decided by the agent (delegated).
+
+- 2026-12-12 P3-04 review: Reka marks the tag chosen by the arrow keys
+  with `data-state="active"`, and `theme.css` has `state-*` variants for
+  open, closed, checked, unchecked and indeterminate only. Chose: style
+  it with `data-[state=active]:`, the one arbitrary variant in
+  `registry/ui`, and leave `theme.css` alone. Why: projects that
+  installed an older `theme.css` keep the ring. Decided by the user.
