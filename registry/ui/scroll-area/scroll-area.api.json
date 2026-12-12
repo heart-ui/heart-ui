@@ -1,0 +1,24 @@
+{
+  "name": "scroll-area",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ScrollArea",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal' | 'both'",
+          "required": false,
+          "default": "'vertical'",
+          "description": "The direction the content scrolls; content past the other edge is clipped."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

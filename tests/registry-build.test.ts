@@ -73,6 +73,7 @@ describe('registry:build', () => {
         'profile-summary',
         'progress',
         'radio-group',
+        'scroll-area',
         'select',
         'separator',
         'settings',
