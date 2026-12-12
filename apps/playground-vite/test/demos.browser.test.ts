@@ -1,4 +1,4 @@
-import { afterEach, describe, inject, it } from 'vitest'
+import { afterEach, describe, expect, inject, it } from 'vitest'
 import { demoStatesOf, demos } from '../../gallery-rules'
 import { expectNoAxeViolations, mountDemo, unmountAll } from './harness'
 
@@ -27,4 +27,15 @@ describe.each(['light', 'dark'] as const)('every demo in %s mode', (mode) => {
     // The whole body, so content a demo teleports out of its root (portals) is checked too.
     await expectNoAxeViolations(document.body)
   })
+})
+
+describe('page landmark', () => {
+  // A layout renders the page's main, so the wrapper must not add one around a demo that uses it.
+  it.each([...demos.keys()].filter((name) => !only || name === only))(
+    '%s renders exactly one main',
+    async (name) => {
+      await mountDemo(name, {})
+      expect(document.querySelectorAll('main')).toHaveLength(1)
+    },
+  )
 })

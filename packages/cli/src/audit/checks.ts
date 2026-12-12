@@ -736,6 +736,8 @@ export function hasHtmlTemplate(source: string): boolean {
 export type AuditOptions = {
   /** Audit as a single-file component; otherwise as a script, with only A2 and A6. */
   vue: boolean
+  /** A part of a screen another audited file imports: A1 and A5 are the screen's, so they pass. */
+  part?: boolean
   /** The project folder: Nuxt routes are looked up only inside it. */
   root: string
   readFile: ReadFile
@@ -746,7 +748,7 @@ export type AuditOptions = {
  * when the file nests past MAX_DEPTH.
  */
 export function auditSource(file: string, source: string, options: AuditOptions): CheckResult[] {
-  const { vue, root, readFile } = options
+  const { vue, root, readFile, part = false } = options
   const sfc: Sfc = vue ? parseSfc(source) : { template: null, scripts: [], styles: [] }
   const scripts = vue ? sfc.scripts : [{ code: source, offset: 0 }]
   const ctx: Context = {
@@ -764,9 +766,34 @@ export function auditSource(file: string, source: string, options: AuditOptions)
     readFile,
   }
   const scriptChecks: CheckId[] = ['A2', 'A6']
+  const screenChecks: CheckId[] = ['A1', 'A5']
   return checkIds.map((id) => {
-    const findings = vue || scriptChecks.includes(id) ? runners[id](ctx) : []
+    const runs = (vue || scriptChecks.includes(id)) && !(part && screenChecks.includes(id))
+    const findings = runs ? runners[id](ctx) : []
     findings.sort((a, b) => a.line - b.line)
     return { id, pass: findings.length === 0, findings }
   })
+}
+
+/**
+ * The `.vue` modules a single-file component's scripts import for their value, as written: static
+ * `import` declarations only, leaving out `import type` and imports of types alone. Throws
+ * TooDeepError like `auditSource`.
+ */
+export function vueImports(source: string): string[] {
+  const found: string[] = []
+  for (const block of parseSfc(source).scripts) {
+    const jsx = /^[jt]sx$/i.test((block as Script).lang ?? '')
+    const tree = parseScript(block.code, jsx)
+    const body = ((tree as AnyNode | null)?.program as AnyNode | undefined)?.body as
+      AnyNode[] | undefined
+    for (const node of body ?? []) {
+      if (node.type !== 'ImportDeclaration' || node.importKind === 'type') continue
+      const specifiers = (node.specifiers as AnyNode[]) ?? []
+      if (specifiers.length && specifiers.every((item) => item.importKind === 'type')) continue
+      const from = node.source as AnyNode
+      if (typeof from.value === 'string' && /\.vue$/i.test(from.value)) found.push(from.value)
+    }
+  }
+  return found
 }

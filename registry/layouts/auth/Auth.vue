@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ClassValue } from 'clsx'
+import { providePageLandmark } from '@/lib/landmark/landmark'
 import { cn } from '@/lib/utils/utils'
 
 interface AuthProps {
@@ -14,6 +15,8 @@ const slots = defineSlots<{
   default?(): unknown
   footer?(): unknown
 }>()
+// Auth renders the page's main, so a content layout in its default region renders none.
+providePageLandmark()
 </script>
 
 <template>

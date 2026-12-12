@@ -84,8 +84,12 @@ layout, as when a URL or a loaded draft sets the step, is left where it is.
 ## Built from
 
 Layout containers only: the regions take blocks or components. It renders
-no landmark and no `form`; put it in `app-shell`'s `default` slot, inside a
-`Form`.
+no `form`; put it inside a `Form`. Inside `app-shell`'s `default` slot it
+renders no landmark, since the shell's `main` is the page's. On its own, as
+a screen without the shell, its root is the page's `main`: leave the `Form`
+around it unnamed there (no `aria-label`), since a named form is a landmark
+and a `main` can't sit inside one. Update `app-shell` to 0.2.0 or later
+with it, or an older shell and the layout each render a `main`.
 
 ## Usage
 

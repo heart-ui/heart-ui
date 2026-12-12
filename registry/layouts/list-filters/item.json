@@ -4,10 +4,10 @@
   "title": "List with filters",
   "description": "A screen of many records of one type: a header, filters directly above the data, and pagination below it on the trailing side.",
   "categories": ["layout"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["utils", "landmark"],
   "files": ["ListFilters.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Users scan, search, and filter many records of one type, such as customers, orders or an audit log.",
     "avoidWhen": "Users read one record at a time beside the list: use list-detail. Users watch several measures at a glance: use dashboard.",
     "regions": {

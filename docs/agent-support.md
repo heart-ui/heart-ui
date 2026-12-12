@@ -83,7 +83,10 @@ The rules, under 40 lines:
 ## Audit checklist
 
 `heart-ui audit` checks screen files statically. Each check has an id used
-in output and in benchmark scoring.
+in output and in benchmark scoring. A1 and A5 are screen checks: a `.vue`
+file the named screen imports, such as a chart split out of it, passes
+them, and the screen answers for them. A script that imports a screen
+(an entry, a router) doesn't make it a part.
 
 | Id | Check |
 | --- | --- |
@@ -121,7 +124,10 @@ starts with it followed by a space or punctuation ("Unread 35" matches
 "Unread"; "Unread" doesn't match "Read").
 
 Run it with `pnpm benchmark` (all 20), `pnpm benchmark --spec <n>` (one),
-or `pnpm benchmark --self-test` (hand-built screens, no agent). Each agent
+or `pnpm benchmark --self-test` (hand-built screens, no agent). A session that
+ends on Claude Code's usage limit stops the run after that spec: the
+results file keeps what was scored and records `stopped`, and the command
+exits 1, since it is not a full run. Each agent
 session runs `claude-sonnet-5-5` with a $2 cap, under `dontAsk`:
 
 - It may read the project, write only under `src/`, and use the MCP server.

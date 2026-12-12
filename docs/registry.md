@@ -204,8 +204,16 @@ language than HTML is a usage mistake. A2 reads scripts and template
 expressions with `@babel/parser`, as `no-raw-values` reads them; code that
 doesn't parse is an A2 failure. A1 passes a Nuxt page (a file under `pages/`) whose parent route
 file or Nuxt layout (`default`, or the one `definePageMeta` names) has a
-layout at its root. Text output is one line per finding,
-`<file>:<line>  <id>  <message>`, then a summary. `--json` prints one line:
+layout at its root. A named `.vue` file is a part of a screen when the
+value imports of named `.vue` files reach it from a named `.vue` file that
+no named `.vue` file imports (the screen): A1 and A5 pass for a part,
+since its screen holds the layout and the data states. Scripts (an entry,
+a router) and `import type` make no part, and files that only import each
+other have no screen, so they keep both checks. A relative import
+resolves from the importer; `@/` and `~/` resolve under `src/`, `app/` or
+the project root. A part named alone is audited as a screen. Text output
+is one line per finding, `<file>:<line>  <id>  <message>`, then a summary.
+`--json` prints one line:
 
 ```json
 { "ok": false, "files": [{ "file": "src/pages/customers.vue", "checks": [

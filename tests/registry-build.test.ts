@@ -62,6 +62,7 @@ describe('registry:build', () => {
         'inline-edit-row',
         'input',
         'label',
+        'landmark',
         'list-detail',
         'list-filters',
         'no-results-state',

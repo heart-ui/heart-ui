@@ -1,0 +1,8 @@
+{
+  "name": "landmark",
+  "type": "registry:lib",
+  "title": "Page landmark",
+  "description": "usePageLandmark() gives a content layout the page's main landmark unless app-shell, which calls providePageLandmark(), already renders it.",
+  "files": ["landmark.ts"],
+  "meta": { "version": "0.1.0" }
+}

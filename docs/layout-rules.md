@@ -19,6 +19,9 @@ them.
 
 - Every signed-in screen sits inside `app-shell`. Never rebuild navigation
   per page.
+- A page has one `main` landmark. `app-shell` and `auth` render it; a
+  content layout renders it only when no `app-shell` is around it. Never
+  add a `main` of your own around or inside a layout.
 - Content width is capped at `content-max`. Forms and reading text use
   `content-narrow`.
 - One `page-header` per screen: title, optional description, actions on

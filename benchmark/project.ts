@@ -1,4 +1,12 @@
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { extname, join, normalize, relative, sep } from 'node:path'
@@ -10,12 +18,33 @@ const template = join(repo, 'tests/cli-e2e/templates/vite')
 /** The built pieces a run uses: the CLI, the MCP server and the registry build. */
 export type Tools = { cli: string; mcp: string; registry: string; work: string }
 
+/**
+ * A new folder for a run's projects, named by its real path: macOS's temp folder is behind a
+ * symlink, and the agent's file tools resolve it, so the allowlist's `//<root>/src/**` must too.
+ */
+export function workFolder(): string {
+  return workFolderIn(realpathSync(tmpdir()))
+}
+
+/**
+ * A new folder for a run's projects under `base`. The agent's file rules hold the path as a
+ * pattern, so a path with glob characters would widen or break them: refused, not escaped.
+ */
+export function workFolderIn(base: string): string {
+  if (/[*?[\]{}!\\]/.test(base)) {
+    throw new Error(
+      `The temp folder ${base} holds glob characters, which the agent's file rules would read as a pattern. Set TMPDIR to a plain path.`,
+    )
+  }
+  return mkdtempSync(join(base, 'heart-ui-benchmark-'))
+}
+
 /** Builds the registry, the CLI and the MCP server from this checkout. */
 export async function buildTools(): Promise<Tools> {
   await run('pnpm', ['registry:build'], repo)
   await run('pnpm', ['--dir', 'packages/cli', 'run', 'build'], repo)
   await run('pnpm', ['--dir', 'packages/mcp', 'run', 'build'], repo)
-  const work = mkdtempSync(join(tmpdir(), 'heart-ui-benchmark-'))
+  const work = workFolder()
   return {
     cli: join(repo, 'packages/cli/dist/index.mjs'),
     mcp: join(repo, 'packages/mcp/dist/index.mjs'),

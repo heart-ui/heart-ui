@@ -106,10 +106,12 @@ checkbox's text. Each control's `aria-describedby` lists the description
 and the shown error, and it gets `aria-invalid` and its invalid look while
 the field has an error (`checkbox` gets the attributes, not the look). A
 `switch`, `radio-group` or native element binds the slot's `field`
-instead. Messages are not live regions: they appear on blur, when focus
-has moved on, and the control reads its message when focus returns. Submit
-moves focus to the first invalid control. Native checks (`required`,
-`type="email"`) run before the schema.
+instead. Outside a `FormField`, `FormLabel` is a plain `label` and
+`FormDescription` plain text: neither names nor describes a control.
+Messages are not live regions: they appear on blur, when focus has moved
+on, and the control reads its message when focus returns. Submit moves focus
+to the first invalid control. Native checks (`required`, `type="email"`) run
+before the schema.
 
 ## Do
 

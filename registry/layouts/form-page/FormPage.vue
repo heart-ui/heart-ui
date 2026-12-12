@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ClassValue } from 'clsx'
 import { computed, nextTick, ref, watch } from 'vue'
+import { usePageLandmark } from '@/lib/landmark/landmark'
 import { cn } from '@/lib/utils/utils'
 
 interface FormPageProps {
@@ -52,11 +53,14 @@ watch(current, async () => {
   if (!lost && !footer.value?.contains(before) && !list.value?.contains(before)) return
   list.value?.querySelector<HTMLElement>('[aria-current="step"]')?.focus()
 })
+
+// The page's main, unless app-shell (or a layout around this one) already renders it.
+const landmark = usePageLandmark()
 </script>
 
 <template>
-  <!-- The page's landmark is app-shell's main; this only arranges its regions. -->
-  <div
+  <component
+    :is="landmark"
     :class="cn('flex w-full max-w-content-narrow min-w-0 flex-col gap-section-gap', props.class)"
   >
     <div v-if="slots.header" data-slot="form-page-header">
@@ -105,5 +109,5 @@ watch(current, async () => {
     <div v-if="slots.footer" ref="footer" data-slot="form-page-footer">
       <slot name="footer" />
     </div>
-  </div>
+  </component>
 </template>

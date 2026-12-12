@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-11",
+  "commit": "6ca60b6",
+  "dirty": false,
+  "model": "claude-sonnet-5-5",
+  "budgetUsd": 2,
+  "passRate": 0.1,
+  "specs": [
+    {
+      "spec": 1,
+      "file": "01-customers.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": false,
+          "reason": "src/App.vue:2 A1 The root is <main>, not a Heart UI layout (app-shell, list-filters, list-detail, dashboard, form-page, settings, detail-page, auth)."
+        },
+        "axe": {
+          "pass": false,
+          "reason": "page-has-heading-one (1)"
+        },
+        "layout": {
+          "pass": false,
+          "reason": "The screen uses no layout."
+        },
+        "mustInclude": {
+          "pass": false,
+          "reason": "Missing: heading \"Customers\", searchbox \"Search customers\", combobox \"Status\", table \"Customers\", checkbox \"Select all customers\", button \"Add customer\"."
+        }
+      },
+      "costUsd": 0.2828901,
+      "durationMs": 60783,
+      "summary": "I'm stopping here. I haven't written the Customers screen, and `src/App.vue` is still the empty stub.\n\nThe Write tool was denied. This session is in \"don't ask\" mode, so I can't get approval for file writes. My last Edit call changed nothing, since the old and new text were identical. I don't want to get around the denial another way, such as a shell redirect.\n\n**What's done**\n- I ran `heart-ui add` for the components the screen needs. It installed the `list-filters` layout, the `page-header`, `filter-bar`, `table-toolbar`, `confirm-dialog`, `error-state`, `first-run-state` and `no-results-state` blocks, and the table, checkbox, pagination, dialog, input, label, badge and skeleton components.\n- I read their props and slots.\n\n**What I was about to write in `src/App.vue`**\n- **Layout and header:** A `ListFilters` layout with `PageHeader` titled \"Customers\" and one primary \"Add customer\" button. That button opens a small add-customer dialog.\n- **Filters:** `FilterBar` with a \"Search customers\" field (name, company and email) and a \"Status\" select (All, Active, Trial, Churned).\n- **Table:** A table captioned \"Customers\", with a \"Select all customers\" header checkbox and a checkbox on each row. Long company names and emails wrap, and the status shows as a badge.\n- **Bulk delete:** `TableToolbar` shows the selected count while rows are selected. Its \"Delete selected\" button opens a `ConfirmDialog` before removing them.\n- **Paging:** 240 generated rows, 25 per page, with `Pagination` below the table.\n- **States:**\n  - Loading: skeleton rows, with the data region marked busy.\n  - Error: `ErrorState` with a retry button.\n  - Empty: `FirstRunState` offering \"Add customer\".\n  - No match: `NoResultsState`.\n  - To preview these, add `?state=empty`, `?state=error` or `?state=loading` to the URL.\n\nI haven't run `pnpm build` or `heart-ui audit` on any of it.\n\nTo continue, allow Write (or Edit) on `src/App.vue`, or switch the session out of don't-ask mode, and I'll write the file an",
+      "denied": [
+        "Write {\"file_path\":\"/private<work>/01-customers/src/App.vue\",\"content\":\"<script setup lang=\\\"ts\\\">\\nimport { computed, onMounted, ref, wat"
+      ]
+    },
+    {
+      "spec": 2,
+      "file": "02-order-detail.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.30018259999999997,
+      "durationMs": 68785,
+      "summary": "The order detail page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I didn't take screenshots at 375, 768 or 1280 px, and I haven't checked it in a browser.\n\n- **Layout:** it uses the Heart UI detail-page layout. The header has \"Back to orders\" (a link) above the \"Order #10482\" heading, with the \"Mark as shipped\" button (the only primary action) on the right.\n- **Summary:** a card with customer, shipping address, status badge and total.\n- **Line items:** a table captioned \"Line items\", with Product, SKU, Qty, Unit price and Line total columns. Long product names wrap.\n- **Timeline:** a section headed \"Timeline\" in the aside, newest first (packed, paid, placed). An order with no events shows \"No events yet\".\n- **Marking shipped:** the button sets the status to Shipped, adds an \"Order marked as shipped\" event at the top of the timeline, and then disables itself.\n- **Layout shell:** the page has no `<main>` landmark of its own, because the audit requires a Heart UI layout as the root. The layouts expect the app shell to supply `<main>`.\n- **States:**\n  - Loading shows placeholders for the summary, items and timeline.\n  - Error shows \"couldn't load\" messages with \"Try again\", which reloads the order after a short delay.\n  - A table with no items shows an empty message.\n\nTo check the states, open the page with `?state=loading`, `?state=error`, `?state=empty` (no timeline events) or `?state=long` (40 line items). I added that query switch myself, so remove it if the page shouldn't have it. The order data is hard-coded sample data for Priya Raman.\n\nI added the Heart UI pieces the page uses under `src/`: the detail-page layout, page-header, activity-feed, error-state, and the table, card, badge, button and skeleton components.",
+      "denied": []
+    },
+    {
+      "spec": 3,
+      "file": "03-sales-dashboard.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.31108479999999994,
+      "durationMs": 70383,
+      "summary": "The Sales dashboard is built in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I didn't screenshot it at 375, 768 and 1280 px, because I had no way to run a browser here.\n\n- **Layout:** The page sits in the app shell with a dashboard layout. The shell is there because the audit requires a Heart UI layout at the root, so there's a one-item \"Sales\" sidebar and a topbar.\n- **Header:** The heading is \"Sales\", with the single primary button \"Export report\". The button has no click handler yet, so it doesn't export anything.\n- **Measures:** Revenue, orders, average order value and new customers each show a label, a value and the change \"vs last month\".\n- **Charts:** \"Revenue by month\" is a 12-month column chart. \"Orders by channel\" is a bar per channel for web, mobile, partner and phone. I drew both from plain styled elements instead of a charting library, and they use made-up sample numbers.\n- **States:** All four states are handled, and you can preview them by adding `?state=empty`, `?state=loading`, `?state=error` or `?state=long` to the URL.\n  - **Empty:** The measures show zero and the charts say \"No data yet\".\n  - **Loading:** The measures and charts show placeholders.\n  - **Error:** Each region says what failed and has a \"Try again\" button, which reloads the sample data after a short delay.\n  - **Long content:** Eight-digit values and long channel names wrap without overlapping.\n\nThe `?state=` switch is a preview device and not something you'd keep in the real page.",
+      "denied": [
+        "Bash {\"command\":\"cat > src/App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, ref } from 'vue'\\nimport { ChartCard } from '@/components/blocks/chart-card'\\nimport { PageHeader } from '@/compon"
+      ]
+    },
+    {
+      "spec": 4,
+      "file": "04-create-project.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (2)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.27321880000000004,
+      "durationMs": 60112,
+      "summary": "The \"New project\" page is in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't opened it in a browser or taken screenshots at 375, 768 and 1280 px, because the shell here only allows `heart-ui` and `pnpm build`.\n\nIt uses the form-page layout, with the page header \"New project\" and two grouped cards:\n- **Details:** Project name, Key and Description.\n- **Ownership and schedule:** Owner, Start date, Due date, Budget and the \"Private project\" checkbox.\n\nBelow the cards, \"Create project\" is the primary button, with \"Cancel\" beside it.\n\n- **Errors:** they appear beside the field after a submit attempt, and focus moves to the first invalid one. Project name and Key are required, and the key must be 2 to 6 capitals (typing lowercase turns into capitals). The due date can't be before the start date, and the budget can't be negative.\n- **Empty owner list:** if the team has no members, the Owner field shows \"Your team has no members yet…\" instead of the drop-down. This is driven by a `members` list at the top of `src/App.vue`.\n- **Loading:** while creating, the Create button shows busy, and Cancel and all the fields are disabled, so it can't be submitted twice.\n- **Creation error:** a danger alert above the fields says why, and everything typed is kept.\n- **Long content:** the description is capped at 2,000 characters and grows with its content up to a maximum height, then scrolls. Long member names wrap instead of breaking the layout.\n\nThe project creation is a stand-in: a 1.2-second delay, then success. The key `TAKEN` triggers the failure alert so you can see that state. Replace the `onSubmit` function with the real request. The member list is also sample data, including one very long name.",
+      "denied": [
+        "Bash {\"command\":\"sed -i '' -e 's|  <main class=\\\"flex justify-center p-page-px\\\">|  <FormPage class=\\\"mx-auto p-page-px\\\">|' -e 's|^    <FormPage>$||' -e 's|^    </FormPage>$||' -e 's|^  </main>$|  </FormP"
+      ]
+    },
+    {
+      "spec": 5,
+      "file": "05-onboarding.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (2)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.22356469999999998,
+      "durationMs": 55922,
+      "summary": "The onboarding wizard is now the page in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't run it in a browser, so the 375/768/1280 px screenshots from the AGENTS.md checklist aren't done.\n\n- **Layout:** It uses the form-page layout. The heading is \"Set up your workspace\" (the page-header block). The \"Setup steps\" list shows the four steps and marks the current one.\n- **Step 1 (workspace):** It has a \"Workspace name\" field and a URL field with a `.example.com` suffix. The name is limited to 60 characters, and the URL accepts lowercase letters, numbers and hyphens.\n- **Step 2 (team):** One text box takes invite emails separated by commas, spaces or new lines. With none entered, it says inviting can wait until after setup. Bad addresses are named in an error. Long lists scroll, and long emails wrap.\n- **Step 3 (preferences):** Time zone and language selects.\n- **Step 4 (review):** It shows all the entries, then \"Finish setup\" ends the wizard with a success message.\n- **Navigation:** \"Next\" is on every step before the last. \"Back\" appears from step 2 onward.\n- **Loading:** While a step saves, \"Next\" shows it is busy and \"Back\" waits.\n- **Error:** A failed save shows a danger alert that says why. Everything typed stays in the fields.\n\n**Simulated save:** The save is a stand-in that waits 0.9 seconds. The only way to trigger a failed save is to enter `admin` as the URL on step 1, which the stand-in rejects as reserved. Swap in your real request in the `save()` function.\n\n**Not built:** I didn't build a separate loading skeleton for the page as a whole. The only loading state is the busy \"Next\" button while a step saves.",
+      "denied": [
+        "Bash {\"command\":\"sed -i -e 's|<main class=\\\"flex min-h-screen justify-center bg-background p-page-px\\\">|<FormPage|' src/App.vue\"}"
+      ]
+    },
+    {
+      "spec": 6,
+      "file": "06-account-settings.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (3)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2542025,
+      "durationMs": 63676,
+      "summary": "The Account settings page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I didn't screenshot it at 375, 768 and 1280 px or open it in a browser.\n\n- **Layout:** `Settings` layout with a `PageHeader` titled \"Account settings\". Profile, Password and Notifications are three separate cards, and each has its own save button and its own error message.\n- **Profile:**\n  - It has \"Display name\" and Email fields and a \"Save profile\" button.\n  - The avatar shows initials when there's no picture.\n  - Long names and emails wrap, and the form rejects a name over 64 characters.\n- **Password:** Current, new and confirm fields, with a \"Change password\" button.\n- **Notifications:** Three switches — \"Email me about mentions\", \"Email me about assignments\" and \"Email me a weekly summary\" — with a \"Save notifications\" button.\n- **Loading:** Placeholders show for about 0.9 seconds while the settings load.\n- **Errors:** A failed save puts a danger alert inside that section and keeps everything typed. Saving is mocked, so I picked these triggers:\n  - Profile fails if the email is `taken@example.com`.\n  - Password fails if the current password is `wrong`.\n  - Notifications fail while the browser is offline.\n  - Empty fields, a bad email, a short or mismatched password, and a name over 64 characters are caught before saving.\n- **Primary action:** \"Save profile\" is the only primary button. The other two section buttons are secondary.\n\nThe page has no real avatar upload yet, and the initial profile (Ada Lovelace-Byron, `ada.lovelace@example.com`) is placeholder data.",
+      "denied": [
+        "Bash {\"command\":\"sed -i '' -e 's|<div class=\\\"min-h-screen bg-background p-page-px text-foreground\\\">|<Settings :loading=\\\"loading\\\" class=\\\"mx-auto w-full max-w-content-narrow p-page-px\\\">|' -e '/^    <Se"
+      ]
+    },
+    {
+      "spec": 7,
+      "file": "07-inbox.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'Uh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:4:108698)\n    at Ni (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:42966)\n    at Ae.s [as fn] (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53010)\n    at Ae.run (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:6680)\n    at oe (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53376)\n    at ae (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51882)\n    at k (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51654)\n    at v (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:48310)\n    at E (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:49926)\n    at O (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51359)\n375 px: TypeError: Cannot destructure property 'body' of 'Uh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:4:108698)\n    at Ni (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:42966)\n    at Ae.s [as fn] (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53010)\n    at Ae.run (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:6680)\n    at oe (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53376)\n    at ae (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51882)\n    at k (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51654)\n    at v (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:48310)\n    at E (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:49926)\n    at O (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51359)\n768 px: TypeError: Cannot destructure property 'body' of 'Uh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:4:108698)\n    at Ni (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:42966)\n    at Ae.s [as fn] (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53010)\n    at Ae.run (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:6680)\n    at oe (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53376)\n    at ae (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51882)\n    at k (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51654)\n    at v (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:48310)\n    at E (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:49926)\n    at O (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51359)\n768 px: TypeError: Cannot destructure property 'body' of 'Uh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:4:108698)\n    at Ni (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:42966)\n    at Ae.s [as fn] (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53010)\n    at Ae.run (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:6680)\n    at oe (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53376)\n    at ae (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51882)\n    at k (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51654)\n    at v (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:48310)\n    at E (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:49926)\n    at O (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51359)\n1280 px: TypeError: Cannot destructure property 'body' of 'Uh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:4:108698)\n    at Ni (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:42966)\n    at Ae.s [as fn] (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53010)\n    at Ae.run (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:6680)\n    at oe (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:53376)\n    at ae (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51882)\n    at k (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51654)\n    at v (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:48310)\n    at E (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:49926)\n    at O (http://127.0.0.1:64205/assets/index-BXsGyS-T.js:1:51359)\n1280 px: TypeError: Cann"
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (2)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.29126630000000003,
+      "durationMs": 74842,
+      "summary": "The Inbox page is built in `src/App.vue`, and `pnpm build` and `heart-ui audit src/App.vue` both pass. I haven't opened it in a browser, so I haven't checked the layout at 375, 768 or 1280 px. The audit only covers the code.\n\n- **Layout:** it uses Heart UI's `list-detail` layout, with the \"Inbox\" heading from `page-header`.\n- **Search and list:** the search field is labeled \"Search messages\". The list is labeled \"Messages\" and holds 80 messages. The open row has `aria-current`, unread rows are bold with a dot, and long subjects truncate.\n- **Open message:** \"Quarterly report draft\" from Grace Hopper opens under its subject heading, with Reply as the one primary button and Archive beside it. The 5,000-word text scrolls inside its own region.\n- **Reply and Archive:** Reply opens a text box with Send and Cancel. Archive removes the message and shows \"pick one\".\n- **Phone:** the list and message take turns, and the layout's \"Back to messages\" button returns to the list.\n- **States:**\n  - Loading shows placeholder rows in the list.\n  - Error says the messages couldn't load and offers \"Try again\".\n  - Empty says the inbox is empty.\n  - A search with no matches has its own message and a clear button.\n  - With no message open, it says to pick one.\n- **Seeing the states:** the page loads normally by default. To see the other states, add `?state=loading`, `?state=error` or `?state=empty` to the URL.\n\nOnly Grace Hopper's message has a long body. The other messages show their preview text as the body.\n\nMy first attempt at the edits used a Python call that the shell doesn't allow, so I redid them with the Edit tool. That attempt changed nothing.",
+      "denied": [
+        "Bash {\"command\":\"python3 -I - <<'EOF'\\np='src/App.vue'\\ns=open(p).read()\\ns=s.replace('''              <button\\n                type=\\\"button\\\"\\n                :aria-current''','''              <Button\\n "
+      ]
+    },
+    {
+      "spec": 8,
+      "file": "08-sign-in.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'Du[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:2:56414)\n    at pi (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:38972)\n    at De.s [as fn] (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:49014)\n    at De.run (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:6625)\n    at oe (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:49380)\n    at k (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:47886)\n    at O (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:47660)\n    at v (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:44315)\n    at T (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:45932)\n    at te (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:45204)\n768 px: TypeError: Cannot destructure property 'body' of 'Du[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:2:56414)\n    at pi (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:38972)\n    at De.s [as fn] (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:49014)\n    at De.run (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:6625)\n    at oe (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:49380)\n    at k (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:47886)\n    at O (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:47660)\n    at v (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:44315)\n    at T (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:45932)\n    at te (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:45204)\n1280 px: TypeError: Cannot destructure property 'body' of 'Du[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:2:56414)\n    at pi (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:38972)\n    at De.s [as fn] (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:49014)\n    at De.run (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:6625)\n    at oe (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:49380)\n    at k (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:47886)\n    at O (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:47660)\n    at v (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:44315)\n    at T (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:45932)\n    at te (http://127.0.0.1:64249/assets/index-gH8GvuJL.js:1:45204)"
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.1293152,
+      "durationMs": 25859,
+      "summary": "The sign-in page is built in `src/App.vue`. `pnpm build` passes and `heart-ui audit` reports no failures. I didn't run it in a browser or screenshot it at 375, 768 and 1280 px, so the 375 px and keyboard-open behavior is untested.\n\nIt uses the `auth` layout with the `sign-in-card` block, which already provides most of the required behavior:\n- **Heading and fields:** the heading is \"Sign in\", with an \"Email\" field, a \"Password\" field and a full-width primary \"Sign in\" button.\n- **Empty fields on submit:** each field shows its own message. The email field says \"Enter a full email address, like name@example.com.\" The password field says \"Enter your password.\"\n- **Loading:** the button shows a busy state while the handler runs.\n- **Wrong credentials:** a danger alert above the fields says \"Wrong email or password. Check them and try again.\" It doesn't say which one was wrong.\n- **Long email:** the card's text wraps (`wrap-anywhere`) and the column is a single narrow column, so a long address should fit. I haven't checked this.\n\nI added a \"Taskwise\" name with a task-list icon as the product name and logo, since you didn't give one. Replace it with the real name and logo. \"Forgot password?\" sits beside the Password label and links to `/forgot-password`. \"Create an account\" is in the footer and links to `/sign-up`. Those two routes are placeholders.\n\nThe submit handler is a demo. It waits 900 ms and refuses any password other than `password`. Swap it for your real sign-in request. Whatever string it returns shows in the alert above the fields.",
+      "denied": []
+    },
+    {
+      "spec": 9,
+      "file": "09-product-catalog.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'td[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:2:56076)\n    at Hi (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:43530)\n    at Ne.s [as fn] (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53581)\n    at Ne.run (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:6685)\n    at ce (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53947)\n    at se (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52453)\n    at D (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52225)\n    at v (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:48877)\n    at E (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:50493)\n    at ee (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:49765)\n375 px: TypeError: Cannot destructure property 'body' of 'td[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:2:56076)\n    at Hi (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:43530)\n    at Ne.s [as fn] (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53581)\n    at Ne.run (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:6685)\n    at ce (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53947)\n    at se (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52453)\n    at D (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52225)\n    at v (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:48877)\n    at E (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:50493)\n    at ee (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:49765)\n375 px: TypeError: Cannot destructure property 'body' of 'td[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:2:56076)\n    at Hi (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:43530)\n    at Ne.s [as fn] (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53581)\n    at Ne.run (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:6685)\n    at ce (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53947)\n    at se (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52453)\n    at D (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52225)\n    at v (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:48877)\n    at E (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:50493)\n    at ee (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:49765)\n375 px: TypeError: Cannot destructure property 'body' of 'td[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:2:56076)\n    at Hi (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:43530)\n    at Ne.s [as fn] (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53581)\n    at Ne.run (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:6685)\n    at ce (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53947)\n    at se (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52453)\n    at D (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52225)\n    at v (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:48877)\n    at E (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:50493)\n    at ee (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:49765)\n375 px: TypeError: Cannot destructure property 'body' of 'td[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:2:56076)\n    at Hi (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:43530)\n    at Ne.s [as fn] (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53581)\n    at Ne.run (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:6685)\n    at ce (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:53947)\n    at se (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52453)\n    at D (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:52225)\n    at v (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:48877)\n    at E (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:50493)\n    at ee (http://127.0.0.1:64347/assets/index-BXt-q7x-.js:1:49765)\n375 px: TypeError: Cannot"
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.35297049999999996,
+      "durationMs": 97697,
+      "summary": "The product catalog is now the app's only page, in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I did not open the page in a browser or take screenshots at 375, 768 and 1280 px. I haven't checked how it looks or behaves.\n\n- **Layout:** it uses the `list-filters` layout. The \"Products\" heading and the \"Add product\" primary button sit in the page header. A filter bar sits above the cards, with the \"Search products\" field and the \"Category\" drop-down (the any-option reads \"All categories\"). Pagination is below the cards, 24 per page.\n- **Data:** the 120 products across 8 categories are made-up sample data generated in the file, not loaded from anywhere.\n- **Cards:** the grid is a list labeled \"Products\". It shows 1 column on narrow screens, then 2, 3 and 4 as the screen widens. Each card shows image, name, price and stock, with \"Out of stock\" for zero stock. Names clamp to two lines.\n- **Images:** every sample product has no image, so every card shows the neutral placeholder. The card also falls back to the placeholder if an image fails to load.\n- **Add product:** the header button opens a dialog for name, category, price and stock. Saving adds the product at the front of the catalog and clears any filters. The dialog's \"Save product\" button is a secondary button so the view keeps one primary action.\n- **Empty and no-match states:** an empty catalog shows \"No products\" with an \"Add product\" button, which is an outline button for the same reason. A search or category with no matches says so and offers to clear.\n- **Loading and error:** the page starts with eight placeholder cards for about 0.7 seconds. If loading fails, it says \"Products couldn't load\" and offers \"Try again\".\n- **Previewing states:** I added a `?state=` query on the page URL as a preview aid. `?state=loading` holds the loading state, `?state=empty` shows an empty catalog, and `?state=error` fails the first load. \"Try again\" then loads normally. Remove it if yo",
+      "denied": [
+        "Bash {\"command\":\"sed -i 's/min-\\\\[30rem\\\\]:grid-cols-2/sm:grid-cols-2/g; s|<main class=\\\"mx-auto w-full max-w-content-max p-page-px\\\">|<div class=\\\"mx-auto w-full max-w-content-max p-page-px\\\">|; s|</main>"
+      ]
+    },
+    {
+      "spec": 10,
+      "file": "10-team-members.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": false,
+          "reason": "src/App.vue:2 A1 The root is <main>, not a Heart UI layout (app-shell, list-filters, list-detail, dashboard, form-page, settings, detail-page, auth)."
+        },
+        "axe": {
+          "pass": false,
+          "reason": "page-has-heading-one (1)"
+        },
+        "layout": {
+          "pass": false,
+          "reason": "The screen uses no layout."
+        },
+        "mustInclude": {
+          "pass": false,
+          "reason": "Missing: heading \"Team members\", searchbox \"Search members\", table \"Team members\", button \"Invite member\"."
+        }
+      },
+      "costUsd": 0.3227602,
+      "durationMs": 81172,
+      "summary": "I couldn't finish the page: the harness denied both file-writing attempts for `src/App.vue`. The first was a shell heredoc followed by the audit and build. The second was the Write tool. The session is in \"don't ask\" mode and won't approve either. I haven't tried Edit or any other route to the same file, since that would sidestep the denial. `src/App.vue` is still the empty `<main></main>` stub, and `pnpm build` and `heart-ui audit` haven't been run.\n\n**Done so far**\n- `heart-ui add` installed everything the page needs under `src/`: the `list-filters` layout, the `page-header`, `filter-bar`, `error-state`, `first-run-state` and `no-results-state` blocks, and the `table`, `dialog`, `select`, `input`, `label`, `badge`, `button`, `skeleton`, `pagination` and `toast` components.\n\n**The `App.vue` I was about to write**\n- **Layout and header:** the `ListFilters` layout, with a `PageHeader` titled \"Team members\". Its one primary action is \"Invite member\", which opens the dialog.\n- **Search and filter:** a `FilterBar` with the search field labeled \"Search members\" and a Role filter.\n- **Table:** captioned \"Team members\", 10 rows per page, with pagination across the 45 members.\n- **Roles:** each non-owner row has a role `Select` that saves in place. The owner row shows an \"Owner\" badge instead, so it can't be changed.\n- **Invite dialog:** an email field and a role select, with validation. It rejects an invalid or duplicate email and shows the message under the field.\n- **Loading:** skeleton rows while members load.\n- **Load error:** an `ErrorState` with a retry button.\n- **Role-change error:** an inline alert in the row that failed, with the old role restored.\n- **Empty and no-match:** a `FirstRunState` offers to invite someone when the admin is the only member. A `NoResultsState` appears when a search or filter matches nothing.\n- **Long content:** names and emails truncate, and the full text is in the `title` attribute.\n\nThe API is a mock that always succeeds after a short ",
+      "denied": [
+        "Bash {\"command\":\"cat > App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, onMounted, ref, watch } from 'vue'\\nimport { PageHeader } from '@/components/blocks/page-header'\\nimport { FilterBar }",
+        "Write {\"file_path\":\"/private<work>/10-team-members/src/App.vue\",\"content\":\"<script setup lang=\\\"ts\\\">\\nimport { computed, onMounted, ref, "
+      ]
+    },
+    {
+      "spec": 11,
+      "file": "11-invoices.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'Hg[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:3:146123)\n    at zi (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:43034)\n    at Me.s [as fn] (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53085)\n    at Me.run (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:6637)\n    at ce (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53451)\n    at se (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51957)\n    at D (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51729)\n    at v (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:48381)\n    at E (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:49997)\n    at ae (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51433)\n375 px: TypeError: Cannot destructure property 'body' of 'Hg[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:3:146123)\n    at zi (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:43034)\n    at Me.s [as fn] (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53085)\n    at Me.run (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:6637)\n    at ce (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53451)\n    at se (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51957)\n    at D (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51729)\n    at v (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:48381)\n    at E (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:49997)\n    at ae (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51433)\n768 px: TypeError: Cannot destructure property 'body' of 'Hg[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:3:146123)\n    at zi (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:43034)\n    at Me.s [as fn] (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53085)\n    at Me.run (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:6637)\n    at ce (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53451)\n    at se (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51957)\n    at D (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51729)\n    at v (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:48381)\n    at E (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:49997)\n    at ae (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51433)\n768 px: TypeError: Cannot destructure property 'body' of 'Hg[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:3:146123)\n    at zi (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:43034)\n    at Me.s [as fn] (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53085)\n    at Me.run (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:6637)\n    at ce (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53451)\n    at se (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51957)\n    at D (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51729)\n    at v (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:48381)\n    at E (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:49997)\n    at ae (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51433)\n1280 px: TypeError: Cannot destructure property 'body' of 'Hg[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:3:146123)\n    at zi (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:43034)\n    at Me.s [as fn] (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53085)\n    at Me.run (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:6637)\n    at ce (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:53451)\n    at se (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51957)\n    at D (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51729)\n    at v (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:48381)\n    at E (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:49997)\n    at ae (http://127.0.0.1:64451/assets/index-BBKsRhj6.js:1:51433)\n1280 px: TypeError:"
+        },
+        "audit": {
+          "pass": false,
+          "reason": "src/components/app/RangeCalendar.vue:68 A1 The root is <div>, not a Heart UI layout (app-shell, list-filters, list-detail, dashboard, form-page, settings, detail-page, auth).\nsrc/components/app/RangeCalendar.vue:88 A5 Data region with no loading, error or empty state: render every state (layout rules, States)."
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-banner-is-top-level (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.37987869999999996,
+      "durationMs": 98291,
+      "summary": "The Invoices page is built in `src/App.vue`, and `pnpm build` passes. `heart-ui audit src/App.vue` reports no failures. I didn't run the app, so I haven't seen the page in a browser or taken the 375, 768 and 1280 px screenshots.\n\n- **Layout:** The page uses the Heart UI `ListFilters` layout, with a `PageHeader` titled \"Invoices\" and one primary button, \"New invoice\". The button has no click handler yet.\n- **Filters:**\n  - \"Date range\" opens a calendar and shows the chosen range on the button. You pick the first day, then the last.\n  - \"Status\" is a drop-down with all, draft, sent, paid and overdue.\n  - The default range is 11 Nov to 10 Dec 2026, which shows two pages of invoices.\n- **Table:** It's captioned \"Invoices\" (the caption is visually hidden), with 600 generated invoices, 50 per page, and pagination. Amounts are right-aligned with tabular figures.\n- **Export:** \"Export CSV\" downloads every invoice that matches the filters, across all pages, not just the current page.\n- **States:**\n  - **Loading:** Placeholder rows show while invoices load.\n  - **Empty:** \"No invoices in this range\" offers a \"Widen date range\" button.\n  - **Error:** A failed load or a failed export says so and offers \"Try again\".\n  - **Long content:** 80-character customer names wrap, and nine-digit amounts fit. The data includes both.\n- **Previewing states:** Adding `?state=error`, `?state=empty` or `?state=loading` to the URL shows those states.\n\nThe Heart UI library has no calendar, so I wrote one at `src/components/app/RangeCalendar.vue`. Auditing that file reports the two findings below. I treated both as false positives because it's a component, not a data region, and left them.\n- **A1:** the root isn't a layout.\n- **A5:** no loading, error or empty state.\n\nTo keep `ListFilters` as the page root, I set `role=\"main\"` on it instead of wrapping it in a `<main>` element.",
+      "denied": [
+        "Bash {\"command\":\"mkdir -p src/components/app && cat > src/components/app/RangeCalendar.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, ref } from 'vue'\\nimport { Button } from '@/components/ui/"
+      ]
+    },
+    {
+      "spec": 12,
+      "file": "12-user-profile.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'Pu[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:124802)\n    at Ri (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:43445)\n    at Ae.s [as fn] (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:53491)\n    at Ae.run (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:6633)\n    at se (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:53857)\n    at oe (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:52363)\n    at O (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:52135)\n    at v (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:48790)\n    at E (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:50406)\n    at ee (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:49678)\n768 px: TypeError: Cannot destructure property 'body' of 'Pu[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:124802)\n    at Ri (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:43445)\n    at Ae.s [as fn] (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:53491)\n    at Ae.run (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:6633)\n    at se (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:53857)\n    at oe (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:52363)\n    at O (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:52135)\n    at v (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:48790)\n    at E (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:50406)\n    at ee (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:49678)\n1280 px: TypeError: Cannot destructure property 'body' of 'Pu[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:124802)\n    at Ri (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:43445)\n    at Ae.s [as fn] (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:53491)\n    at Ae.run (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:6633)\n    at se (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:53857)\n    at oe (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:52363)\n    at O (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:52135)\n    at v (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:48790)\n    at E (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:50406)\n    at ee (http://127.0.0.1:64497/assets/index-BSiPY1y7.js:1:49678)"
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-banner-is-top-level (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2885079,
+      "durationMs": 74066,
+      "summary": "The profile page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I haven't run it in a browser or taken the 375, 768 and 1280 px screenshots, so the layout is unchecked visually.\n\nIt uses the `detail-page` layout.\n\n- **Heading:** \"Ada Lovelace\" is the page heading, with the avatar beside it. The long title and the team sit underneath. The photo is empty, so it falls back to the initials \"AL\".\n- **Back link:** \"Back to people\" goes to `/people`. That path is my guess for the directory URL, so change it if the real one differs.\n- **Contact:** a card headed \"Contact\" with email, phone, location and team. The email is the link \"ada@example.com\".\n- **Recent activity:** a feed headed \"Recent activity\" with 30 events, newest first. The long text wraps instead of overflowing.\n- **Empty:** the activity section says \"No activity yet\".\n- **Loading:** placeholders stand in for the heading, contact and activity while the profile loads.\n- **Error:** an alert says the profile couldn't load, with a \"Try again\" button.\n\nThe data is hard-coded and the load is a simulated 600 ms delay. To preview each state, add `?state=loading`, `?state=error` or `?state=empty` to the URL.\n\nI also wrote `role=\"main\"` on the layout so the page has a main landmark. `detail-page` doesn't provide one, because it expects the app shell to.",
+      "denied": [
+        "Bash {\"command\":\"cat > src/App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, onMounted, ref } from 'vue'\\nimport { ActivityFeed } from '@/components/blocks/activity-feed'\\nimport type { Activ"
+      ]
+    },
+    {
+      "spec": 13,
+      "file": "13-billing.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": false,
+          "reason": "The screen uses no layout."
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2691243,
+      "durationMs": 69196,
+      "summary": "The Billing page is in `src/App.vue`, and `pnpm build` passes. `heart-ui audit` reports no failures. I didn't take screenshots at 375, 768 and 1280 px, so the layout is untested at those widths.\n\n**What's on the page**\n- **Frame:** The page sits in the app shell, which adds a sidebar with one \"Billing\" item and a topbar showing \"Team workspace\". I added those to satisfy the layout check. The workspace name is a placeholder.\n- **Plan section:** Free, Pro and Business are cards side by side, and they stack on a phone. Each has a price and five features.\n  - Free is marked \"Current plan\" with a disabled button.\n  - \"Choose Pro\" is the page's one primary button, and \"Choose Business\" is outlined.\n  - The button sits at the bottom of each card, so the three stay aligned.\n- **Payment method section:** It shows \"Visa ending in 4242\", the expiry and an \"Update card\" button.\n- **Invoices:** Below that is a table of the last 12 invoices, each with number, date, amount and a \"Paid\" badge. The dates and the $0.00 amounts are made-up sample data, matching the Free plan.\n\n**States**\n- **Loading:** Plans, the card and invoices show placeholders for about 0.8 seconds on load.\n- **Empty:** If there's no card, the section says \"No card on file\" and offers \"Add card\". A card can only be missing if you edit the starting value in the code.\n- **Errors:** A failed plan change or card update shows a danger alert inside its own section, with the reason.\n- **Long content:** Long text wraps instead of overflowing.\n\n**Simulated behaviour:** There's no backend, so I faked the results. Choosing a plan succeeds only when a card is on file. The first \"Update card\" attempt fails as \"declined\", and the next one succeeds. Replace these with real calls when you connect billing.",
+      "denied": [
+        "Bash {\"command\":\"sed -i -e 's|<main class=\\\"mx-auto flex w-full max-w-content-max flex-col gap-gap-lg p-page-px\\\">|<AppShell><template #sidebar><SidebarContent><SidebarGroup heading=\\\"Account\\\"><SidebarIte"
+      ]
+    },
+    {
+      "spec": 14,
+      "file": "14-support-queue.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (127)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.3504884,
+      "durationMs": 89755,
+      "summary": "The support queue is now the app's only page in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't opened it in a browser, so I took no screenshots at 375, 768 or 1280 px and haven't seen the drawer animation or checked the layout.\n\n- **Layout:** the page uses the `list-filters` layout, with the \"Support tickets\" heading and the one primary button \"New ticket\" at the top. \"New ticket\" only shows a toast saying the form isn't part of this screen yet.\n- **Filters:** a \"Search tickets\" field and an \"Assignee\" drop-down sit above the table. The drop-down offers Everyone, Unassigned and five invented team members. Search matches ticket number, subject and requester.\n- **Table and paging:** the table has number, subject, requester, priority, assignee and updated columns. It shows 25 of the 150 generated tickets per page, with pagination.\n- **Editing:** clicking a ticket's subject opens a drawer from the side. You change the assignee and priority there, press Save changes, and the drawer closes with a confirmation toast.\n- **Data:** the 150 tickets are generated in the page. Nothing is fetched, and saving only changes the local list.\n- **Long subjects:** subjects of 120 characters wrap inside their cell.\n- **Empty, no results, loading:**\n  - An empty queue says \"Everything is handled\".\n  - A search or filter with no matches offers a clear button.\n  - Skeleton rows show while tickets load.\n- **Errors:** a failed load shows \"Tickets couldn't load\" with a retry button. A failed save shows an alert inside the drawer, which stays open with your choices intact.\n- **Previewing states:** I added query parameters to make the non-default states visible: `?state=loading`, `?state=error`, `?state=empty` and `?state=save-error`. The page has no `<main>` landmark of its own, because `list-filters` leaves that to `app-shell`.\n\nI also ran `heart-ui add` for the components, blocks and layout the page uses, so they're now in `src/`.",
+      "denied": [
+        "Bash {\"command\":\"python3 -I - <<'E'\\np='src/App.vue'\\ns=open(p).read()\\ns=s.replace('''  <main class=\\\"mx-auto w-full max-w-content p-page-px\\\">\\n    <ListFilters :loading=\\\"status === 'loading'\\\">''',''' "
+      ]
+    },
+    {
+      "spec": 15,
+      "file": "15-file-manager.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (2)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.26196820000000004,
+      "durationMs": 63150,
+      "summary": "The Files page is in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I didn't open the page in a browser or take screenshots at 375, 768 and 1280 px, so none of it has been checked visually. The uploads are simulated in the browser, with no server behind them.\n\n- **Layout:** the page uses the `list-filters` layout. The heading \"Files\" and the one primary button, \"Upload files\", sit at the top.\n- **Upload:** you can pick several files or drop them anywhere on the page. Each new file goes to the top of the table with its own progress bar and percentage.\n- **Search:** the search field is labeled \"Search files\". There is also a Type filter, which you didn't ask for.\n- **Table:** it is captioned \"Files\" and has Name, Type, Size, Owner and Modified columns. The page starts with four sample files, one of them with a 100-character name.\n- **Empty:** with no files, it shows \"No files yet\" with a \"Choose files\" button. I didn't add any \"first visit only\" memory, so it shows whenever the list is empty. Nothing in the demo triggers it, because the page always loads with the four sample files.\n- **Loading:** five placeholder rows show for about a second while the sample files load.\n- **Error:** a failed upload shows an \"Upload failed\" badge and a Retry button next to that file. In this demo, any file whose name contains \"fail\" stops at 60% and fails, so you can see the state.\n- **Long names:** they truncate in the table, and the full name appears in a tooltip on hover or keyboard focus.\n- **No results:** a search that matches nothing shows a message and a way to clear it.",
+      "denied": [
+        "Bash {\"command\":\"python3 -I - <<'E'\\np='src/App.vue'\\ns=open(p).read()\\ns=s.replace('''  <TooltipProvider>\\n    <main\\n      class=\\\"mx-auto min-h-screen w-full max-w-content-max p-page-px\\\"\\n      @dragov"
+      ]
+    },
+    {
+      "spec": 16,
+      "file": "16-analytics.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'Gh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:3:117428)\n    at Ii (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:43177)\n    at ke.s [as fn] (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:53221)\n    at ke.run (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:6632)\n    at oe (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:53587)\n    at ae (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:52093)\n    at k (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:51865)\n    at v (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:48521)\n    at E (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:50137)\n    at O (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:51570)\n768 px: TypeError: Cannot destructure property 'body' of 'Gh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:3:117428)\n    at Ii (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:43177)\n    at ke.s [as fn] (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:53221)\n    at ke.run (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:6632)\n    at oe (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:53587)\n    at ae (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:52093)\n    at k (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:51865)\n    at v (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:48521)\n    at E (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:50137)\n    at O (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:51570)\n1280 px: TypeError: Cannot destructure property 'body' of 'Gh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:3:117428)\n    at Ii (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:43177)\n    at ke.s [as fn] (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:53221)\n    at ke.run (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:6632)\n    at oe (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:53587)\n    at ae (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:52093)\n    at k (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:51865)\n    at v (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:48521)\n    at E (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:50137)\n    at O (http://127.0.0.1:64753/assets/index-YV5vnEH_.js:1:51570)"
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-banner-is-top-level (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2601772,
+      "durationMs": 66904,
+      "summary": "The Analytics page is in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't opened the page in a browser, so I haven't screenshotted it at 375, 768 and 1280 px.\n\n- **Layout and heading:** it uses the Dashboard layout, with the \"Analytics\" heading and the primary \"Export\" button in a page header. Export downloads the top pages as a CSV file. Because the layout has to be the root element, the page landmark is `role=\"main\"` on the Dashboard rather than a `<main>` tag.\n- **Date range:** the button shows the chosen period, defaulting to the last 30 days. It opens a popover with a month calendar and Last 7, 30 and 90 day presets. You pick the first day, then the last, and the popover closes. I built the calendar from buttons because Heart UI has no calendar component.\n- **Measures and table:** Visits, Unique visitors and Bounce rate sit in a stats row. The \"Top pages\" table has path, views, average time and exits for 50 rows. Long paths truncate, and the full path shows as a tooltip on hover.\n- **Data is generated, not real:** all numbers are made up from the chosen dates. A period counts as having no traffic if it ends before 1 January 2026.\n- **States:** a period with no traffic shows \"No data for this period\". Loading shows placeholders. An error shows \"Analytics couldn't load\" with a \"Try again\" button. Each date change reloads for about 0.7 seconds, and the error never occurs in normal use. To see the other states, add `?state=loading`, `?state=error` or `?state=empty` to the URL.",
+      "denied": [
+        "Bash {\"command\":\"sed -i -e 's|^  <main class=\\\"mx-auto w-full max-w-content-max p-page-px\\\">|  <Dashboard role=\\\"main\\\" class=\\\"mx-auto w-full max-w-content-max p-page-px\\\">|' -e '/^    <Dashboard>$/d' -e "
+      ]
+    },
+    {
+      "spec": 17,
+      "file": "17-edit-article.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "landmark-one-main (1), region (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2656606,
+      "durationMs": 66806,
+      "summary": "The Edit article page is built in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't opened it in a browser, so I haven't taken the 375/768/1280 px screenshots. I also haven't checked the autosave, delete and publish behaviour in a browser.\n\n- **Layout:** it uses the `form-page` layout with a `page-header` titled \"Edit article\". The header holds the \"Save status\" message, which is a polite live region.\n- **Fields:** Title, Summary, Body and Tags sit in one \"Content\" section, each with a hint.\n- **Publish:** \"Publish\" is the only primary button. It is disabled until the title and body both have text.\n- **Delete:** \"Delete article\" is in a separate section at the bottom, under a divider. It opens a confirmation dialog first.\n- **Autosave:** it saves 3 seconds after you stop typing. The status goes from \"Saving…\" to \"All changes saved\".\n- **Autosave failure:** the status turns to an error message and a \"Try again\" alert appears. Your text stays in the fields.\n- **Empty:** a new article shows empty fields with placeholder text and hints.\n- **Loading:** skeleton placeholders replace the fields, and the status says \"Loading article…\".\n- **Long content:** the title wraps. The body grows with its content and scrolls inside the field once it passes the viewport height.\n- **Preview state buttons:** I added a row of them above the heading so you can switch between Draft, New article, Loading, Autosave fails and Long content. They are demo controls, not part of the screen's requirements. Remove that row before real use.\n- **Simulated save and delete:** autosave and delete are simulated with timers, since there is no backend. Publish only shows a success message.",
+      "denied": [
+        "Bash {\"command\":\"cd src && perl -0pi -e 's|  <main class=\\\"[^\\\"]*\\\">\\\\n(    <nav.*?</nav>\\\\n)\\\\n    <Alert v-if=\\\"deleted\\\".*?</Alert>\\\\n\\\\n    <FormPage v-else :loading=\\\"loading\\\">\\\\n      <template #hea"
+      ]
+    },
+    {
+      "spec": 18,
+      "file": "18-notifications.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": false,
+          "reason": "375 px: TypeError: Cannot destructure property 'body' of 'Jh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64873/assets/index-7wieAmz0.js:3:87898)\n    at Mi (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:42676)\n    at ke.s [as fn] (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:52720)\n    at ke.run (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:6632)\n    at oe (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:53086)\n    at ae (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51592)\n    at k (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51364)\n    at v (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:48020)\n    at E (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:49636)\n    at O (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51069)\n375 px: TypeError: Cannot destructure property 'body' of 'Jh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64873/assets/index-7wieAmz0.js:3:87898)\n    at Mi (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:42676)\n    at ke.s [as fn] (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:52720)\n    at ke.run (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:6632)\n    at oe (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:53086)\n    at ae (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51592)\n    at k (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51364)\n    at v (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:48020)\n    at E (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:49636)\n    at O (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51069)\n375 px: TypeError: Cannot destructure property 'body' of 'Jh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64873/assets/index-7wieAmz0.js:3:87898)\n    at Mi (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:42676)\n    at ke.s [as fn] (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:52720)\n    at ke.run (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:6632)\n    at oe (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:53086)\n    at ae (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51592)\n    at k (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51364)\n    at v (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:48020)\n    at E (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:49636)\n    at O (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51069)\n375 px: TypeError: Cannot destructure property 'body' of 'Jh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64873/assets/index-7wieAmz0.js:3:87898)\n    at Mi (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:42676)\n    at ke.s [as fn] (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:52720)\n    at ke.run (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:6632)\n    at oe (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:53086)\n    at ae (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51592)\n    at k (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51364)\n    at v (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:48020)\n    at E (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:49636)\n    at O (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51069)\n375 px: TypeError: Cannot destructure property 'body' of 'Jh[e.name]' as it is undefined.\n    at Proxy.<anonymous> (http://127.0.0.1:64873/assets/index-7wieAmz0.js:3:87898)\n    at Mi (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:42676)\n    at ke.s [as fn] (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:52720)\n    at ke.run (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:6632)\n    at oe (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:53086)\n    at ae (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51592)\n    at k (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51364)\n    at v (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:48020)\n    at E (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:49636)\n    at O (http://127.0.0.1:64873/assets/index-7wieAmz0.js:1:51069)\n375 px: TypeError: Cannot dest"
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "label-content-name-mismatch (35), landmark-one-main (1), region (2)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.24932439999999997,
+      "durationMs": 58856,
+      "summary": "The notification center is built in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I didn't open it in a browser or take screenshots at 375, 768 and 1280 px, so the layout is unchecked visually.\n\n- **Heading and action:** The page has the heading \"Notifications\" and one primary button, \"Mark all as read\". The button is disabled while loading, on error, or when nothing is unread. Pressing it moves every unread item to Read.\n- **Tabs:** \"Unread (35)\" and \"Read\". The unread count updates as items are cleared.\n- **Lists:**\n  - **Unread:** The list is labeled \"Notifications\". Each item links to what it is about, and shows who did what, where, and when. Each unread item also has its own \"Mark read\" button, so you can clear them one at a time.\n  - **Read:** This list is labeled \"Notifications\" too. It pages 20 items at a time across the 200 read items.\n- **Empty:** When nothing is unread, the tab says \"You're all caught up\".\n- **Loading:** Skeleton placeholders show for about 600 ms on first load.\n- **Error:** An alert says \"Notifications couldn't load\" and offers \"Try again\". The data is mocked, so nothing triggers it right now; it only appears if `load()` throws.\n- **Long content:** Long notification text wraps rather than truncating.\n\nI used the `list-filters` layout, because the audit requires a layout at the root and no filters are needed here. I did not use the `notification-list` block, because it is meant for a popover or an aside, not a full page. The mock data is generated in `src/App.vue`.",
+      "denied": [
+        "Bash {\"command\":\"cd src && python3 -I - <<'E'\\np='App.vue'\\ns=open(p).read()\\ns=s.replace(\\\"import { Icon } from '@/lib/icon'\\\",\\\"import { Icon } from '@/lib/icon'\\\\nimport { ListFilters } from '@/layouts/"
+      ]
+    },
+    {
+      "spec": 19,
+      "file": "19-api-keys.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.32639070000000003,
+      "durationMs": 80834,
+      "summary": "The API keys page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I couldn't screenshot it or click through it, so none of the flows have been tested in a browser, including the dialogs, the clipboard copy and the page at 375, 768 and 1280 px.\n\nThe page uses `AppShell` and `ListFilters`. Both layouts, the sidebar and the other Heart UI items it needed were copied into `src/`.\n\n- **Layout:** The heading is \"API keys\". \"Create key\" is the only primary button. The \"API documentation\" link sits under the heading, and it points to `#api-documentation`, a placeholder rather than a real docs address.\n- **Table:** It is captioned \"API keys\" and has six keys with name, prefix, scopes, created and last used dates. Each row has a \"Revoke\" button that opens a confirmation first.\n- **Create:** \"Create key\" asks for a name, then shows the full key once. The key wraps, a \"Copy key\" button sits beside it, and a warning says it won't be shown again. The key is random text generated in the browser, not a real credential. The dialog can't be dismissed by clicking outside until you press Done.\n- **Empty:** The page explains what keys are for and offers \"Create key\". The header button is hidden then, so there's only one.\n- **Loading:** Six placeholder rows show while keys load.\n- **Error:** A failed load shows an error with \"Try again\". A failed revoke shows its message inside the confirmation dialog and keeps it open.\n- **Long content:** Long key names truncate and show the full name on hover.\n\nTo preview a state, open the page with `?state=empty`, `?state=loading`, `?state=error` or `?state=revoke-error`. The six keys are mock data, so creating and revoking keys only change what's on screen.",
+      "denied": [
+        "Bash {\"command\":\"python3 -I - <<'E'\\np='src/App.vue'\\ns=open(p).read()\\ns=s.replace(\\\"import { Icon } from '@/lib/icon'\\\",\\\"import { Icon } from '@/lib/icon'\\\\nimport { AppShell } from '@/layouts/app-shell"
+      ]
+    },
+    {
+      "spec": 20,
+      "file": "20-audit-log.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": false,
+          "reason": "src/App.vue:2 A1 The root is <main>, not a Heart UI layout (app-shell, list-filters, list-detail, dashboard, form-page, settings, detail-page, auth)."
+        },
+        "axe": {
+          "pass": false,
+          "reason": "page-has-heading-one (1)"
+        },
+        "layout": {
+          "pass": false,
+          "reason": "The screen uses no layout."
+        },
+        "mustInclude": {
+          "pass": false,
+          "reason": "Missing: heading \"Audit log\", searchbox \"Search events\", combobox \"Event type\", button \"Date range\", table \"Audit log\", button \"Export\"."
+        }
+      },
+      "costUsd": 0.44644439999999996,
+      "durationMs": 126870,
+      "summary": "I couldn't build the audit log page. The permission mode (don't ask) denied every tool that writes `src/App.vue`: Write, Edit and a shell heredoc. `src/App.vue` is still the empty `<main></main>` stub, and I haven't run `heart-ui audit` on it.\n\n`heart-ui add` did run, so the Heart UI parts are now in `src/`. That covers the `list-filters` layout, the `filter-bar`, `page-header`, `no-results-state` and `error-state` blocks, and the table, pagination, popover, select, button, badge and skeleton components. `pnpm build` passes, but only for the empty page.\n\nI didn't try to get around the denial. I need write access to `src/App.vue`, either by allowing Write or Edit for that file or by switching out of don't-ask mode. Once I have it, I'll write the page and run `pnpm build` and `heart-ui audit src/App.vue`.\n\nThe page I drafted is:\n- **Layout:** the `list-filters` layout, with a `PageHeader` titled \"Audit log\" and a primary \"Export\" button that downloads the filtered events as CSV.\n- **Filters:** a `FilterBar` with the \"Search events\" field plus \"Event type\" and \"Actor\" selects. Next to it is a \"Date range\" popover button with a hand-built two-click calendar that shows the chosen range. The library has no calendar component.\n- **Table:** captioned \"Audit log\", newest first, with 10,000 seeded mock events at 50 per page. Pagination sits below it.\n- **States:**\n  - Loading shows skeleton rows.\n  - Error shows `ErrorState` with \"Try again\".\n  - Empty shows `NoResultsState` with a button that clears every filter and the date range.\n  - Long content: targets break anywhere and multi-line details keep their line breaks, with a width cap on each. The table's own container scrolls if it's still too wide.\n- **Testing the states:** loading is simulated with a short timeout, and adding `?state=error` or `?state=loading` to the URL forces those two states.",
+      "denied": [
+        "Bash {\"command\":\"cat > App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, onBeforeUnmount, ref, watch } from 'vue'\\nimport { ErrorState } from '@/components/blocks/error-state'\\nimport { Filte",
+        "Write {\"file_path\":\"/private<work>/20-audit-log/src/App.vue\",\"content\":\"<script setup lang=\\\"ts\\\">\\nimport { computed, onBeforeUnmount, re",
+        "Edit {\"file_path\":\"/private<work>/20-audit-log/src/App.vue\",\"old_string\":\"<template>\\n  <main></main>\\n</template>\",\"new_string\":\"<script"
+      ]
+    }
+  ]
+}

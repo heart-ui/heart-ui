@@ -42,8 +42,16 @@ export function demoKind(name: string) {
   return demoPaths.get(name)?.split('/').at(-3)
 }
 
-// A block demo hosted in app-shell (user-menu's) or auth (sign-in-card's) gets the page's main from
-// that layout.
+// Every layout renders the page's main: app-shell and auth always, a content layout when nothing
+// around it does. A block demo that uses any layout gets its main from that layout.
+const layoutTags = [...demoPaths.values()]
+  .filter((path) => path.split('/').at(-3) === 'layouts')
+  .map((path) =>
+    path
+      .split('/')
+      .at(-2)!
+      .replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase()),
+  )
 const blockSources = import.meta.glob<string>('@registry/blocks/*/*.demo.vue', {
   query: '?raw',
   import: 'default',
@@ -51,7 +59,7 @@ const blockSources = import.meta.glob<string>('@registry/blocks/*/*.demo.vue', {
 })
 const shellHosted = new Set(
   Object.entries(blockSources)
-    .filter(([, source]) => /<(?:AppShell|Auth)[\s>]/.test(source))
+    .filter(([, source]) => new RegExp(`<(?:${layoutTags.join('|')})[\\s>]`).test(source))
     .map(([path]) => path.split('/').at(-2)!),
 )
 

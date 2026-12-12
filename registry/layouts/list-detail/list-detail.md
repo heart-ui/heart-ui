@@ -63,8 +63,9 @@ picked, so a narrow window shows it.
 ## Built from
 
 `button` for the Back button; the regions take blocks or
-components. It renders no landmark; put it in `app-shell`'s `default`
-slot, which is the page's `main`.
+components. Inside `app-shell`'s `default` slot it renders no
+landmark, since the shell's `main` is the page's. On its own, as a screen
+without the shell, its root is the page's `main`. Update `app-shell` to 0.2.0 or later with it, or an older shell and the layout each render a `main`.
 
 ## Usage
 

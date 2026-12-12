@@ -237,7 +237,7 @@ All depend on P2-03, P2-04, and the Tier 2 components they use.
 
 ### P2-53 Benchmark fix loop
 
-- Status: todo
+- Status: review
 - Owner: agent, human reviews each fix
 - Depends on: P2-52
 - Deliver: a full run; for every failure, a cause (docs gap, missing

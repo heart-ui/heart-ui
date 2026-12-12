@@ -1,10 +1,14 @@
 import { Icon as IconifyIcon } from '@iconify/vue'
 import type { ClassValue } from 'clsx'
-import { defineComponent, h, type PropType } from 'vue'
+import { defineComponent, h, warn, type PropType } from 'vue'
 import { cn } from '@/lib/utils/utils'
 import { fluent, type IconName } from './sets/fluent'
 
-/** Renders an internal icon name. Decorative: the control holding it supplies the accessible name. */
+/**
+ * Renders an internal icon name: add, check, check-sm, chevron-down, chevron-left, chevron-right,
+ * chevron-up, close, error, info, minus-sm, more, search, spinner or warning. Decorative: the
+ * control holding it supplies the accessible name. A name outside the set renders nothing.
+ */
 export const Icon = defineComponent({
   name: 'HIcon',
   props: {
@@ -14,7 +18,14 @@ export const Icon = defineComponent({
   },
   setup(props) {
     return () => {
-      const { body, width, height } = fluent[props.name]
+      // Templates aren't type-checked by every build, so an unknown name must not break the page.
+      const icon = Object.hasOwn(fluent, props.name) ? fluent[props.name] : undefined
+      if (!icon) {
+        // Vue's warn() is dropped from production builds.
+        warn(`Icon: "${props.name}" is not in the icon set.`)
+        return null
+      }
+      const { body, width, height } = icon
       return h(IconifyIcon, {
         icon: { body, width, height },
         // The data is bundled, so render on the server too instead of waiting for mount.

@@ -7,6 +7,7 @@ import {
   unmountAll,
 } from '../../../apps/playground-vite/test/harness'
 import { Auth } from '.'
+import { FormPage } from '../form-page'
 
 // Auth renders the page's own main, so it mounts in a plain div.
 const apps: App[] = []
@@ -84,6 +85,14 @@ describe('Auth', () => {
       expect(region('default')!.tagName).toBe('MAIN')
       expect(region('brand')!.tagName).toBe('HEADER')
       expect(region('footer')!.tagName).toBe('FOOTER')
+      expect(document.querySelectorAll('main')).toHaveLength(1)
+    })
+
+    it('leaves the only main to auth when a content layout sits in its default region', async () => {
+      mount(() =>
+        h(Auth, null, { default: () => h(FormPage, null, { header: () => h('h1', 'Sign up') }) }),
+      )
+      await settle()
       expect(document.querySelectorAll('main')).toHaveLength(1)
     })
 

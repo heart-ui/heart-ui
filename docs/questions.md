@@ -1173,3 +1173,41 @@ Gaps and conflicts found while building. Format in
   Blocks and layouts specs follow block-spec.md (Regions, Data), not the
   component Props, Slots and Events tables, so on their pages a table the
   spec has is merged and checked, and one it leaves out is not an error.
+
+2026-12-11 P2-53: the content layouts render no landmark and leave the
+  page's `main` to `app-shell`, but audit A1 accepts a content layout at a
+  screen's root, so a screen without the shell (most benchmark agents
+  built one) has no `main` and fails axe. Chose: a content layout renders
+  the page's `main` when no `app-shell` (or layout rendering one) is
+  around it, through an injection key in the `landmark` lib item, and a `div` inside it as
+  before. Why: A1 can't tell a Vite `App.vue` from a Nuxt page under the
+  shell in one file, and the layout can, on the server too; an `as` prop
+  would ask every caller to know the rule. Decided by the agent
+  (delegated).
+
+2026-12-11 P2-53: `Icon` threw on a name outside its 15-name set, and
+  `vite build` doesn't type-check templates, so one guessed name (seven
+  benchmark screens) blanked the page. Chose: render nothing, warn in
+  development, and list the names in the doc comment; no icons added.
+  Why: the icon is decorative, and adding the names agents guessed only
+  moves the next guess. Decided by the agent (delegated).
+
+2026-12-11 P2-53: the split-file gap logged under P2-52 failed all three
+  specs of benchmark run 3 (a chart or a calendar in its own component
+  got A1 and A5). Chose: a `.vue` file that another file named in the
+  same audit imports is a part, and A1 and A5 pass for it. Review then
+  showed `main.ts` or a router naming a screen made it a part, and a
+  cycle made every file one. Chose: a part is reachable, through static
+  value imports of named `.vue` files, from a named `.vue` file no named
+  `.vue` file imports; `@/` and `~/` resolve under `src/`, `app/` or the
+  root. Why: only the named set shows what renders what; scripts render
+  nothing; a file nobody imports may be a screen, so it keeps both
+  checks. Decided by the agent (delegated).
+
+2026-12-11 P2-53: outside `app-shell`, `FormPage` now renders the page's
+  `main`, and form-page.md puts it inside a `Form`. A `Form` with a name
+  (`aria-label`) is a `form` landmark, and a `main` may not sit in one.
+  Chose: form-page.md says to leave that `Form` unnamed outside the
+  shell. Why: an unnamed `form` is a valid parent of `main`, and moving
+  the landmark out of the layout would undo the fix. Decided by the
+  agent (delegated).

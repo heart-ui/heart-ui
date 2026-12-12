@@ -819,4 +819,51 @@ const items: {
     expect(documented).toMatchObject({ code: 0, err: '' })
     expect(performance.now() - start).toBeLessThan(3000)
   }, 60_000)
+
+  it('AC-008 skips A1 and A5 for a part another named file imports, and only then', async () => {
+    const part = (data: string) =>
+      `<script setup lang="ts">
+defineProps<{ rows: { id: string; label: string }[] }>()
+</script>
+<template>
+  <ul>
+    <li v-for="row in rows" :key="row.id">{{ row.label }}</li>
+  </ul>
+</template>
+`.replace('rows', data)
+    const app = `<script setup lang="ts">
+import Chart from '@/components/sales/Chart.vue'
+import Legend from './parts/Legend.vue'
+</script>
+${screen()}`
+    const files = {
+      'src/App.vue': app,
+      'src/components/sales/Chart.vue': part('rows'),
+      'src/parts/Legend.vue': part('rows'),
+      'src/Loose.vue': part('rows'),
+    }
+    const named = [
+      'src/App.vue',
+      'src/components/sales/Chart.vue',
+      'src/parts/Legend.vue',
+      'src/Loose.vue',
+    ]
+    const { out } = await audit(files, ['--json', ...named])
+    const report = JSON.parse(out) as Report
+    const byFile = Object.fromEntries(
+      report.files.map((file) => [
+        file.file,
+        Object.fromEntries(file.checks.map((check) => [check.id, check.pass])),
+      ]),
+    )
+    for (const imported of ['src/components/sales/Chart.vue', 'src/parts/Legend.vue']) {
+      expect(byFile[imported], imported).toMatchObject({ A1: true, A5: true })
+    }
+    // Nothing named imports it, so it is a screen of its own.
+    expect(byFile['src/Loose.vue']).toMatchObject({ A1: false, A5: false })
+
+    // Named alone, the part is audited as a screen.
+    const alone = await checks(files, 'src/components/sales/Chart.vue')
+    expect(alone.A1?.pass).toBe(false)
+  })
 })
