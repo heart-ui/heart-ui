@@ -86,3 +86,4 @@
 - 2026-12-12 update knowledge/gotchas/registry-items.md and test-harness.md — Reka Slider traps; scripted drags and defineModel without a listener (P3-02)
 - 2026-12-12 update knowledge/gotchas/registry-items.md and test-harness.md — Reka NumberField traps; microtasks between real listeners, Enter submitting a test form (P3-03)
 - 2026-12-12 update knowledge/gotchas/registry-items.md — Reka TagsInput traps (P3-04)
+- 2026-12-12 update knowledge/gotchas/registry-items.md and docs-site.md — Reka Stepper traps; the overlay check reads comments (P3-05)

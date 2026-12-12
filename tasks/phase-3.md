@@ -13,7 +13,7 @@ Recipe C. Specs: [components/index.md](../docs/components/index.md#tier-3-phase-
 | P3-02 | `slider` | P2-56 | review |
 | P3-03 | `number-input` | P2-56 | review |
 | P3-04 | `tags-input` | P2-56 | review |
-| P3-05 | `stepper` | P2-56 | todo |
+| P3-05 | `stepper` | P2-56 | review |
 | P3-06 | `context-menu` | P2-56 | todo |
 | P3-07 | `tree` | P2-56 | todo |
 | P3-08 | `navigation-menu` | P2-56 | todo |

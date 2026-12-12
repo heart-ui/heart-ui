@@ -1,0 +1,121 @@
+{
+  "name": "stepper",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Stepper",
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "The step active at first, without `v-model`."
+        },
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "required": false,
+          "default": "'horizontal'"
+        },
+        {
+          "name": "linear",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Steps are reached in order: steps up to the one after the active step, a completed step and the one after it."
+        },
+        {
+          "name": "stepLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Step {step} of {total}'",
+          "description": "Said when the active step changes; `{step}` and `{total}` are replaced."
+        },
+        {
+          "name": "completedLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Completed'",
+          "description": "Read after a completed step's title."
+        },
+        {
+          "name": "modelValue",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "StepperDescription",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "StepperItem",
+      "props": [
+        {
+          "name": "step",
+          "type": "number",
+          "required": true,
+          "description": "The step's number, from 1 in order."
+        },
+        {
+          "name": "completed",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Marks the step done; in a linear stepper, steps before the active one are done already."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "StepperTitle",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "StepperTrigger",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
