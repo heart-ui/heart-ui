@@ -88,6 +88,7 @@ describe('registry:build', () => {
         'table',
         'table-toolbar',
         'tabs',
+        'tags-input',
         'textarea',
         'toast',
         'tooltip',

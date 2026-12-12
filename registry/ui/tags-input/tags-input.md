@@ -25,7 +25,9 @@ the values must come from a short known list.
 
 Native attributes (`placeholder`, `id`, `aria-*`) fall through to the
 text `input`, not the wrapper. `name` submits each tag as its own value
-under that name.
+under that name. `required` asks for at least one tag, not for typed
+text; `readonly` locks the tags too, shown as on `input` with a muted
+box and no remove buttons.
 
 ## Slots
 
@@ -48,7 +50,8 @@ a native field's edit does; a change from the page doesn't.
 | `--h-input-radius` | `--h-radius-md` | Corner radius |
 
 The box matches `input`: `border-control` border, `background` fill,
-`danger` border when invalid, focus ring `ring` on the box. Tags are
+`danger` border when invalid, and after a refused tag until the text
+changes or a tag is added or removed, focus ring `ring` on the box. Tags are
 `muted` with `foreground` text; the tag chosen with the arrow keys has
 a `ring` outline. The box grows in height as tags wrap.
 
@@ -67,8 +70,9 @@ duplicate, at `max`, disabled, invalid; three sizes.
 | `Delete` | Removes the chosen tag |
 | `ArrowLeft`, `ArrowRight` | In an empty field, move between tags (reversed in right-to-left text) |
 
-Pasted text splits on commas into several tags. Leaving the field adds
-what was typed.
+Pasted text splits on commas and line breaks into several tags. Leaving the field adds
+what was typed; blank text adds nothing. A press on a tag's remove
+button or the box keeps focus, and the typed text, in the field.
 
 ## Accessibility
 

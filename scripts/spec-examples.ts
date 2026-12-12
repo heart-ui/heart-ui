@@ -118,7 +118,11 @@ function registryComponents(): Map<string, RegistryComponent> {
         )
         components.set(component, {
           from: `${alias}/${name}`,
-          formControl: /<(?:input|textarea|select)\b[^>]*v-bind="\$attrs"/.test(source),
+          // A native field, or a Reka input part (`TagsInputInput`), bound to the attributes.
+          formControl:
+            /<(?:input|textarea|select|[A-Z]\w*Input)\b[^>]*v-bind="(?:\$attrs|fieldAttrs\(\))"/.test(
+              source,
+            ),
           reads: new Set(reads),
           declared: declaredApi(itemDir, name, component),
         })
