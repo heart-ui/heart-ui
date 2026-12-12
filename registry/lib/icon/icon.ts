@@ -6,7 +6,7 @@ import { fluent, type IconName } from './sets/fluent'
 
 /**
  * Renders an internal icon name: add, check, check-sm, chevron-down, chevron-left, chevron-right,
- * chevron-up, close, error, info, minus-sm, more, search, spinner or warning. Decorative: the
+ * chevron-up, close, error, info, minus, minus-sm, more, search, spinner or warning. Decorative: the
  * control holding it supplies the accessible name. A name outside the set renders nothing.
  */
 export const Icon = defineComponent({

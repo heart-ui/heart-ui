@@ -1243,3 +1243,17 @@ Gaps and conflicts found while building. Format in
   shell. Why: an unnamed `form` is a valid parent of `main`, and moving
   the landmark out of the layout would undo the fix. Decided by the
   agent (delegated).
+
+- 2026-12-12 P3-03: the catalog row for `number-input` names Reka
+  NumberField, no parts, and `size`, `invalid`, `min`, `max`, `step`,
+  `formatOptions`, but not the buttons' names, how it submits, or its
+  wheel and form-field behaviour. Chose: `disabled`, `decreaseLabel` and
+  `increaseLabel` (`Decrease`, `Increase`) and `class` besides the row's
+  six, two past the soft limit of eight; `name` and `readonly` as native
+  attributes, `name` submitting the raw number through a hidden input;
+  Reka's English `aria-roledescription` removed unless the caller sets
+  one; wheel changes off; a step by a button or key fires `input` and
+  `change` on the field; it joins `form`'s `FormField` as `input` does.
+  Why: Reka names the buttons in English, the visible field holds
+  formatted text, and a page scrolled over a focused field would change
+  its value. Decided by the agent (delegated).

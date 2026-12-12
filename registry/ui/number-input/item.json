@@ -1,0 +1,10 @@
+{
+  "name": "number-input",
+  "type": "registry:ui",
+  "title": "Number Input",
+  "description": "Field for a number with minus and plus buttons, arrow-key steps, min and max, and locale formatting (currency, percent); submits the raw number in forms.",
+  "dependencies": ["reka-ui@2.11.0", "class-variance-authority@0.7.1"],
+  "registryDependencies": ["utils", "icon", "form-control"],
+  "files": ["NumberInput.vue", "number-input.variants.ts", "index.ts"],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

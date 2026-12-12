@@ -1,0 +1,76 @@
+{
+  "name": "number-input",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "NumberInput",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md' | 'sm' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "The buttons and arrow keys move by it; a value snaps to `min` (or 0) plus a multiple of it."
+        },
+        {
+          "name": "formatOptions",
+          "type": "Intl.NumberFormatOptions",
+          "required": false,
+          "description": "How the value is shown and read back, in the locale of Reka's `ConfigProvider`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "decreaseLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Decrease'"
+        },
+        {
+          "name": "increaseLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Increase'"
+        },
+        {
+          "name": "modelValue",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "number | undefined"
+        }
+      ]
+    }
+  ]
+}
