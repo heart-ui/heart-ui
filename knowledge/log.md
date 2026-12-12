@@ -84,3 +84,4 @@
 - 2026-12-03 update knowledge/gotchas/test-harness.md — A5 gotcha now points to meta.demoStates
 - 2026-12-12 update knowledge/gotchas/registry-items.md — Reka ScrollArea writes dir and a fixed tab stop (P3-01)
 - 2026-12-12 update knowledge/gotchas/registry-items.md and test-harness.md — Reka Slider traps; scripted drags and defineModel without a listener (P3-02)
+- 2026-12-12 update knowledge/gotchas/registry-items.md and test-harness.md — Reka NumberField traps; microtasks between real listeners, Enter submitting a test form (P3-03)

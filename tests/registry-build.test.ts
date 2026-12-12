@@ -67,6 +67,7 @@ describe('registry:build', () => {
         'list-filters',
         'no-results-state',
         'notification-list',
+        'number-input',
         'page-header',
         'pagination',
         'popover',

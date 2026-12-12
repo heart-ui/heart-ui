@@ -26,6 +26,12 @@ export const fluent = {
     height: 12,
     body: '<path fill="currentColor" d="M2 6a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 2 6"/>',
   },
+  minus: {
+    id: 'fluent:subtract-20-regular',
+    width: 20,
+    height: 20,
+    body: '<path fill="currentColor" d="M3 10a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13A.5.5 0 0 1 3 10"/>',
+  },
   'chevron-down': {
     id: 'fluent:chevron-down-20-regular',
     width: 20,
