@@ -9,7 +9,7 @@ Recipe C. Specs: [components/index.md](../docs/components/index.md#tier-3-phase-
 
 | ID | Item | Depends on | Status |
 | --- | --- | --- | --- |
-| P3-01 | `scroll-area` | P2-56 | todo |
+| P3-01 | `scroll-area` | P2-56 | review |
 | P3-02 | `slider` | P2-56 | todo |
 | P3-03 | `number-input` | P2-56 | todo |
 | P3-04 | `tags-input` | P2-56 | todo |

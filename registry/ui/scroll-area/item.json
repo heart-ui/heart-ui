@@ -1,0 +1,10 @@
+{
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "A box of set or capped size whose content scrolls inside it, vertically, horizontally or both, with themed scrollbars and a tab stop only while there is more to see.",
+  "dependencies": ["reka-ui@2.11.0"],
+  "registryDependencies": ["utils"],
+  "files": ["ScrollArea.vue", "index.ts"],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

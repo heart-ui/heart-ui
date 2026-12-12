@@ -3,6 +3,20 @@
 Gaps and conflicts found while building. Format in
 [tasks/README.md](../tasks/README.md#questions). Newest first.
 
+- 2026-12-12 P3-01: the catalog row for `scroll-area` names Reka
+  ScrollArea, no parts, and `orientation`, but not its values, when the
+  bars show, where attributes go or whether the viewport is a tab stop.
+  Chose: `orientation` `vertical` (default), `horizontal` or `both`; bars
+  shown whenever the content overflows (Reka `type="auto"`, not exposed);
+  `class` on the outer box, other attributes on the viewport, which a
+  caller's `aria-label` or `aria-labelledby` makes a `region`; the
+  viewport is a tab stop only while it overflows in a direction it
+  scrolls, overriding Reka's fixed `tabindex="0"`. Why: no parts rules out
+  shadcn-vue's `ScrollBar` part, a wide and tall panel needs both, a bar
+  hidden until hover hides that there is more, and `table`'s container
+  already follows the same tab-stop and naming rules. Decided by the agent
+  (delegated).
+
 - 2026-11-27 P2-13: the catalog row for `pagination` names Reka
   Pagination, no parts, and `total`, `pageSize`, `v-model:page`, but not the
   range shown, the accessible names or what happens at either end. Chose:

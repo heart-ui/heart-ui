@@ -1,4 +1,4 @@
-# Scroll area
+# Scroll Area
 
 A box of fixed or capped size whose content scrolls inside it, with thin
 scrollbars drawn in the theme's colours instead of the browser's. Use it
@@ -9,7 +9,9 @@ already scrolls inside its own container; don't wrap one in a scroll area.
 
 ```vue
 <ScrollArea class="h-72" aria-label="Release notes">
-  <p v-for="note in notes" :key="note">{{ note }}</p>
+  <div class="p-4 pe-gap-md">
+    <p v-for="note in notes" :key="note">{{ note }}</p>
+  </div>
 </ScrollArea>
 ```
 
@@ -38,6 +40,11 @@ None.
 None of its own. The scrollbar thumb is `border-control`, a fully rounded
 bar along the edge; the focus ring is `ring`.
 
+The bars are drawn over the content's end edge (vertical) and bottom edge
+(horizontal), on a transparent track, as is the corner where they meet.
+Leave room for them with end or bottom padding (`pe-gap-md`, `pb-gap-md`)
+so they never cover text.
+
 ## States
 
 vertical, horizontal and both; content that fits and content that
@@ -61,14 +68,15 @@ overflows; a height and a cap; left to right and right to left.
   so readers hear what they have focused.
 - The scrollbars are pointer aids with no role; keyboard and screen
   reader users scroll the viewport itself.
-- The scrollbars follow the reading direction from Reka's
-  `ConfigProvider`: the vertical bar sits at the end edge.
+- Content and scrollbars follow the page's reading direction (the `dir`
+  of an ancestor); the area writes no `dir` of its own. In right-to-left
+  text the vertical bar and the corner sit at the left, the end edge.
 
 ## Do
 
 ```vue
 <ScrollArea orientation="horizontal" aria-label="Team members">
-  <ul class="flex w-max gap-gap-sm">
+  <ul class="flex w-max gap-gap-sm pb-gap-md">
     <li v-for="member in members" :key="member">{{ member }}</li>
   </ul>
 </ScrollArea>
