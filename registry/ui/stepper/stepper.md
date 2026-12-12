@@ -34,11 +34,11 @@ views with no order, and `progress` for a single measure of completion.
 | `Stepper` | `modelValue` | `number` | none | `v-model`; the active step's `step` |
 | `Stepper` | `defaultValue` | `number` | `1` | The step active at first, without `v-model` |
 | `Stepper` | `orientation` | `horizontal \| vertical` | `horizontal` | Layout and arrow keys |
-| `Stepper` | `linear` | `boolean` | `true` | Steps are reached in order: only steps up to the one after the active step can be chosen |
+| `Stepper` | `linear` | `boolean` | `true` | Steps are reached in order: a person can choose steps up to the one after the active step, a step marked `completed` and the one after it |
 | `Stepper` | `stepLabel` | `string` | `Step {step} of {total}` | Said when the active step changes; `{step}` and `{total}` are replaced |
 | `Stepper` | `completedLabel` | `string` | `Completed` | Read after a completed step's title |
 | `StepperItem` | `step` | `number` | none | Required; the step's number, from 1 in order |
-| `StepperItem` | `completed` | `boolean` | `false` | Marks the step done; steps before the active one are done already |
+| `StepperItem` | `completed` | `boolean` | `false` | Marks the step done; in a linear stepper, steps before the active one are done already. The active step shows as active either way |
 | `StepperItem` | `disabled` | `boolean` | `false` | The step can't be chosen |
 
 Every part takes `class`, merged last. Name the stepper with `aria-label`
@@ -87,16 +87,17 @@ without descriptions; four steps at 375 px.
 | `Tab` | Moves through the steps that can be chosen, each its own stop |
 | `ArrowRight`, `ArrowLeft` | Next, previous step (horizontal), in reading order; moves focus only |
 | `ArrowDown`, `ArrowUp` | Next, previous step (vertical); moves focus only |
-| `Enter`, `Space` | Chooses the focused step |
+| `Enter`, `Space` | Chooses the focused step (a click alone does too, as a screen reader's browse mode sends) |
 
 ## Accessibility
 
 - `Stepper` is a `group`, named by the caller's `aria-label`; the steps
   are an ordered list, so a screen reader says how many there are.
-- Each trigger is a `button` named by its title and described by its
-  description. The active step's trigger has `aria-current="step"`. A
-  done step's name ends with `completedLabel`, so being done isn't shown
-  by colour and the check icon alone.
+- Each trigger is a `button` named by its content: its title, then its
+  description, so the name holds all the text it shows. The active
+  step's trigger has `aria-current="step"`. A done step's title ends
+  with `completedLabel`, so being done isn't shown by colour and the
+  check icon alone.
 - A step that can't be chosen is a disabled button, left out of the tab
   order.
 - When the active step changes, a polite live region says `stepLabel`.

@@ -1,0 +1,18 @@
+{
+  "name": "stepper",
+  "type": "registry:ui",
+  "title": "Stepper",
+  "description": "Ordered steps of a task, horizontal or vertical, showing which are done and letting a person go back, in order or freely.",
+  "dependencies": ["reka-ui@2.11.0", "class-variance-authority@0.7.1"],
+  "registryDependencies": ["utils", "icon"],
+  "files": [
+    "Stepper.vue",
+    "StepperItem.vue",
+    "StepperTrigger.vue",
+    "StepperTitle.vue",
+    "StepperDescription.vue",
+    "stepper.variants.ts",
+    "index.ts"
+  ],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}
