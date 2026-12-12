@@ -1,0 +1,10 @@
+{
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Choose a number, or a range between two, by dragging a thumb along a track or with the arrow keys; horizontal or vertical, and submits in forms by name.",
+  "dependencies": ["reka-ui@2.11.0", "class-variance-authority@0.7.1"],
+  "registryDependencies": ["utils"],
+  "files": ["Slider.vue", "slider.variants.ts", "index.ts"],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

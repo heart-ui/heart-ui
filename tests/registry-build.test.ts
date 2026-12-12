@@ -81,6 +81,7 @@ describe('registry:build', () => {
         'sign-in-card',
         'skeleton',
         'skeleton-page',
+        'slider',
         'stats-row',
         'switch',
         'table',

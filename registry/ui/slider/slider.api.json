@@ -1,0 +1,78 @@
+{
+  "name": "slider",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Slider",
+      "props": [
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "100"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Every value snaps to `min` plus a multiple of `step`; keep `max - min` a multiple of it."
+        },
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "required": false,
+          "default": "'horizontal'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Submits each value under this name in its form: one field, or two for a range."
+        },
+        {
+          "name": "startLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Minimum'",
+          "description": "Names a range's first thumb."
+        },
+        {
+          "name": "endLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Maximum'",
+          "description": "Names a range's second thumb."
+        },
+        {
+          "name": "modelValue",
+          "type": "SliderValue",
+          "required": false
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "commit",
+          "payload": "SliderValue"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "SliderValue | undefined"
+        }
+      ]
+    }
+  ]
+}
