@@ -161,5 +161,9 @@ when any check fails, and `--json` prints the results for a script.
 | `A7` | Interactive elements have accessible names |
 | `A8` | No modal opened from inside a modal |
 
+Name the screen and the components you split out of it in one call:
+A1 and A5 are screen checks, so a component the screen imports passes them
+and the screen answers for them.
+
 Fix every finding and run it again. A coding agent follows the same steps:
 see [Using Heart UI with coding agents](./coding-agents).

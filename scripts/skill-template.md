@@ -15,7 +15,8 @@ them; don't rebuild what an item already does.
    or the table has no layouts yet, compose the page from components.
 3. Fill each region with blocks; use bare components only where no block fits.
 4. Build the empty, loading, error and long-content states of every data region.
-5. Run `npx heart-ui audit <files>` and fix every finding.
+5. Run `npx heart-ui audit <files>` on the screen and every component split out of it, in one
+   call, and fix every finding.
 
 Add a missing item with `npx heart-ui add <name>`; list them with `npx heart-ui list`.
 

@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Browser } from 'playwright'
@@ -27,6 +27,17 @@ vi.mock('../benchmark/process.ts', async (importOriginal) => ({
 const repo = join(import.meta.dirname, '..')
 
 describe('benchmark runner', () => {
+  it('P2-53 AC-001 makes its work folder at a real path, so file tools and the allowlist agree', async () => {
+    const project = (await import('../benchmark/project.ts')) as Record<string, unknown>
+    expect(typeof project.workFolder).toBe('function')
+    const work = (project.workFolder as () => string)()
+    try {
+      expect(realpathSync(work)).toBe(work)
+    } finally {
+      rmSync(work, { recursive: true, force: true })
+    }
+  })
+
   it('AC-001 reads a spec file: accepted layouts, required elements and the body', () => {
     const spec = readSpec(join(repo, 'benchmark/specs/18-notifications.md'))
     expect(spec.file).toBe('18-notifications.md')
@@ -122,22 +133,26 @@ import { Button } from '@/components/ui/button'
     expect(() => parseArgs(['--self-test', '--spec', '2'])).toThrow(/Usage/)
   })
 
-  it('AC-007 keeps the agent to the project: scoped file tools, a guarded shim, a scrubbed env', () => {
+  it('P2-53 AC-006 keeps the agent to the project: scoped file tools, a guarded shim, a scrubbed env', () => {
+    const tools = allowedTools('/tmp/work/01-customers')
     for (const tool of ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash']) {
-      expect(allowedTools, tool).not.toContain(tool)
+      expect(tools, tool).not.toContain(tool)
     }
-    expect(allowedTools).toEqual(
+    expect(tools).toEqual(
       expect.arrayContaining([
-        'Read(./**)',
-        'Edit(./src/**)',
-        'Write(./src/**)',
+        'Read(//tmp/work/01-customers/**)',
+        'Edit(//tmp/work/01-customers/src/**)',
+        'Write(//tmp/work/01-customers/src/**)',
         'Bash(pnpm build)',
       ]),
     )
-    expect(allowedTools.filter((tool) => /^(Edit|Write)\(/.test(tool))).toEqual([
-      'Edit(./src/**)',
-      'Write(./src/**)',
+    expect(tools.filter((tool) => /^(Edit|Write)\(/.test(tool))).toEqual([
+      'Edit(//tmp/work/01-customers/src/**)',
+      'Write(//tmp/work/01-customers/src/**)',
     ])
+    // A rule relative to the session's folder moves when the agent runs `cd src`.
+    const files = tools.filter((tool) => /^(Read|Edit|Write)\(/.test(tool))
+    expect(files.filter((tool) => !/^\w+\(\/\/[^/]/.test(tool))).toEqual([])
 
     expect(shimRefusal(['add', 'button'])).toBeUndefined()
     expect(shimRefusal(['audit', '--json', 'src/App.vue'])).toBeUndefined()

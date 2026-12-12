@@ -11,12 +11,13 @@ export const budgetUsd = 2
 /**
  * What the agent may do; under `dontAsk` everything else is refused. It reads the project, writes
  * only under src/ (package.json, vite.config.ts and the pnpm files stay as set up), and runs the
- * guarded `heart-ui` shim and `pnpm build`.
+ * guarded `heart-ui` shim and `pnpm build`. File rules name `root` absolutely (`//`): a relative
+ * rule follows the session's folder, so after `cd src` it would no longer match `src/App.vue`.
  */
-export const allowedTools = [
-  'Read(./**)',
-  'Edit(./src/**)',
-  'Write(./src/**)',
+export const allowedTools = (root: string) => [
+  `Read(/${root}/**)`,
+  `Edit(/${root}/src/**)`,
+  `Write(/${root}/src/**)`,
   // MCP tools load on demand through ToolSearch; it only loads their definitions.
   'ToolSearch',
   'mcp__heart-ui',
@@ -50,6 +51,22 @@ export type AgentRun = {
   denied: string[]
   error?: string
 }
+
+/**
+ * Whether the session ended on Claude Code's usage limit: the maintainer's quota ran out, so it
+ * says nothing about the screen, and the specs after it would fail the same way.
+ */
+export function limitReached(run: { error?: string }): boolean {
+  return run.error !== undefined && limitWordings.some((wording) => wording.test(run.error!))
+}
+
+// The wordings Claude Code has printed for a usage limit, across versions and plans. `stopReason`
+// in run.ts also stops on two sessions in a row that errored at no cost, for one not listed here.
+const limitWordings = [
+  /hit your [\w -]*limit/i,
+  /usage limit reached/i,
+  /\blimit reached\s*[∙·•|]/i,
+]
 
 /** The prompt: where the page goes, then the spec's body. The frontmatter is never sent. */
 export const prompt = (spec: Spec) =>
@@ -94,7 +111,7 @@ export async function runAgent(
       '--output-format',
       'json',
       '--allowedTools',
-      ...allowedTools,
+      ...allowedTools(root),
     ],
     root,
     {

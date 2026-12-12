@@ -4,10 +4,10 @@
   "title": "Dashboard",
   "description": "A screen to watch several measures at a glance: a header, a row of stats, then the main content beside a narrower aside.",
   "categories": ["layout"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["utils", "landmark"],
   "files": ["Dashboard.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Users monitor several measures at a glance, such as revenue, orders and recent activity.",
     "avoidWhen": "Users scan, search and filter many records of one type: use list-filters. Users study one record: use detail-page.",
     "regions": {

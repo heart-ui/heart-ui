@@ -61,7 +61,8 @@ button is `control-md` tall, the touch target size below 768 px.
 
 `sidebar` (with `drawer` below 768 px) and `button`. The shell renders the
 `Sidebar` itself: put its parts, not a `Sidebar`, in the `sidebar` slot.
-It renders the page's only `main`, so pages inside it don't add one.
+It renders the page's only `main`, so pages inside it don't add one, and
+the content layouts in its `default` slot render no `main` of their own.
 
 ## Usage
 

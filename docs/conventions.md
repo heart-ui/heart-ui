@@ -132,6 +132,7 @@ pull request.
 | Text only screen readers hear, from a `*Label` prop (`sr-only`) | `label` |
 | Reka control inside a `label` that wraps it and its text slot; `state-*` variants for `data-state` | `checkbox` |
 | Hidden native input for forms under a Reka control (`registry/lib/form-control`: focus hand-off, form events on user changes, `id` on the control) | `checkbox`, `radio-group`, `switch`, `select` |
+| The page's one `main` landmark: a content layout renders it unless a layout around it already does (`registry/lib/landmark`: `providePageLandmark()` in `app-shell`, `usePageLandmark()` in the layout's root `component :is`) | `list-filters` |
 | Parts sharing state through a provided context, including a fix to a Reka root context the primitive leaves stale (the image's name relayed to the fallback; the loading status reset when the last image goes) | `avatar` |
 | One slot rendered in two places (a desktop `nav`, and a `drawer` below 768 px) under a context provided again for the second copy; a breakpoint read in code by a `ResizeObserver` on the element CSS hides, never `matchMedia` or a length literal | `sidebar` |
 | Layout state that switches panes below 768 px (`v-model:open`), with focus handed to the pane that appears on a change or a resize | `list-detail` |

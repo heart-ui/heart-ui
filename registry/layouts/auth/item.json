@@ -4,10 +4,10 @@
   "title": "Auth",
   "description": "A signed-out screen to sign in, sign up or reset a password: the brand, one narrow centered column for the form, then its links.",
   "categories": ["layout"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["utils", "landmark"],
   "files": ["Auth.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Signed-out screens with one short form: sign in, sign up, reset a password, accept an invitation.",
     "avoidWhen": "Any signed-in screen: use app-shell. Creating or editing a record: use form-page. Account settings: use settings.",
     "regions": {

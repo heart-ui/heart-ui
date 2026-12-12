@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ClassValue } from 'clsx'
+import { usePageLandmark } from '@/lib/landmark/landmark'
 import { cn } from '@/lib/utils/utils'
 
 interface ListFiltersProps {
@@ -17,11 +18,13 @@ const slots = defineSlots<{
   data?(): unknown
   pagination?(): unknown
 }>()
+
+// The page's main, unless app-shell (or a layout around this one) already renders it.
+const landmark = usePageLandmark()
 </script>
 
 <template>
-  <!-- The page's landmark is app-shell's main; this only arranges its regions. -->
-  <div :class="cn('flex min-w-0 flex-col gap-section-gap', props.class)">
+  <component :is="landmark" :class="cn('flex min-w-0 flex-col gap-section-gap', props.class)">
     <div v-if="slots.header" data-slot="list-filters-header">
       <slot name="header" />
     </div>
@@ -49,5 +52,5 @@ const slots = defineSlots<{
         <slot name="pagination" />
       </div>
     </div>
-  </div>
+  </component>
 </template>

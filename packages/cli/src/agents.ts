@@ -60,7 +60,7 @@ Use \`heart-ui list\` or the MCP \`search_items\` tool before writing new UI.
 
 ## Verify
 
-Run \`heart-ui audit <files>\` on every screen you change.
+Run \`heart-ui audit <files>\` on every screen you change, naming the components split out of it in the same call.
 ${index ? `\n${agentsIndex(index, config.aliases).trimEnd()}\n` : ''}<!-- heart-ui:end -->
 `
 }

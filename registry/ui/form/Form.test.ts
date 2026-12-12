@@ -749,6 +749,30 @@ describe('Form', () => {
     })
   })
 
+  describe('outside a field', () => {
+    it('renders FormLabel and FormDescription as plain text instead of throwing', async () => {
+      const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
+      const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      try {
+        const root = render(() =>
+          h(Form, { state: {} }, () => [
+            h(FormLabel, null, () => 'Access'),
+            h(FormDescription, null, () => 'Only people you invite can see it.'),
+          ]),
+        )
+        await nextTick()
+        expect(root.querySelector('label')?.textContent).toContain('Access')
+        expect(root.querySelector('[data-slot="form-description"]')?.textContent).toBe(
+          'Only people you invite can see it.',
+        )
+        expect(errors).not.toHaveBeenCalled()
+      } finally {
+        errors.mockRestore()
+        warnings.mockRestore()
+      }
+    })
+  })
+
   describe('field state', () => {
     it('tracks touched, blurred and dirty per field', async () => {
       const { form, control } = mountSignUp()

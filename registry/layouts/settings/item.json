@@ -4,10 +4,10 @@
   "title": "Settings",
   "description": "A screen to change independent options grouped by topic: a header, then the topics' navigation beside the current topic's options in a narrow column.",
   "categories": ["layout"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["utils", "landmark"],
   "files": ["Settings.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Users change independent options grouped by topic, such as a workspace's details, notifications and billing.",
     "avoidWhen": "Users create or edit one record: use form-page. A single option or two: put them where they apply, or in a dialog.",
     "regions": {

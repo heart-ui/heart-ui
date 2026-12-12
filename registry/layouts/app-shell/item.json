@@ -4,10 +4,10 @@
   "title": "App shell",
   "description": "The frame of every signed-in screen: a collapsible sidebar that becomes a drawer below 768 px, a sticky topbar and the page's main region, capped at content-max.",
   "categories": ["layout"],
-  "registryDependencies": ["utils", "button", "sidebar"],
+  "registryDependencies": ["utils", "landmark", "button", "sidebar"],
   "files": ["AppShell.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Any signed-in screen that shares navigation. Every other layout except auth sits inside it.",
     "avoidWhen": "Signed-out screens such as sign in or reset password: use auth.",
     "regions": {

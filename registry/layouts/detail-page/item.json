@@ -4,10 +4,10 @@
   "title": "Detail page",
   "description": "A screen to study one record: a header, a summary of its key fields, then its related data beside a narrower aside.",
   "categories": ["layout"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["utils", "landmark"],
   "files": ["DetailPage.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Users study one record with its related data and act on it, such as a customer with their orders and activity.",
     "avoidWhen": "Users move between records and read each in place: use list-detail. Users create or edit the record: use form-page. Users monitor several measures: use dashboard.",
     "regions": {

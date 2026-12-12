@@ -4,10 +4,10 @@
   "title": "Form page",
   "description": "A screen to create or edit one record: a header, the form in one narrow column, then its actions; steps turn it into a wizard.",
   "categories": ["layout"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["utils", "landmark"],
   "files": ["FormPage.vue", "index.ts"],
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "useWhen": "Users create or edit one record with more than about eight fields, or one that needs its own URL; pass steps to make it a wizard.",
     "avoidWhen": "A quick edit that keeps the list in view: use a drawer. Independent options grouped by topic: use settings. Signing in: use auth.",
     "regions": {

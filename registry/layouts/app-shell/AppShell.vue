@@ -3,6 +3,7 @@ import type { ClassValue } from 'clsx'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import { Sidebar } from '@/components/ui/sidebar'
+import { providePageLandmark } from '@/lib/landmark/landmark'
 import { cn } from '@/lib/utils/utils'
 
 interface AppShellProps {
@@ -25,6 +26,8 @@ const props = withDefaults(defineProps<AppShellProps>(), {
 })
 const collapsed = defineModel<boolean>('collapsed', { default: false })
 defineSlots<{ sidebar(): unknown; topbar(): unknown; default(): unknown }>()
+// The shell renders the page's main, so the layouts in its default slot render none.
+providePageLandmark()
 
 // The drawer below 768 px; the sidebar closes it on an item click and on a wide window.
 const open = ref(false)

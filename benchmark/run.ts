@@ -13,13 +13,38 @@ import { homedir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { budgetUsd, model, runAgent, type AgentRun } from './agent.ts'
+import { budgetUsd, limitReached, model, runAgent, type AgentRun } from './agent.ts'
 import { run, stopAll } from './process.ts'
 import { buildTools, createProject, serve, shimFolder } from './project.ts'
 import { redact, redactAll, resultsFile } from './results.ts'
 import { conditions, passed, scoreProject, type Score } from './score.ts'
 import { selfTest } from './self-test.ts'
 import { readSpec } from './spec.ts'
+
+type Outcome = { file: string; pass: boolean; costUsd: number; error?: string }
+
+/**
+ * Why a run must stop after its last result, if it must: the agent hit the usage limit, or two
+ * sessions in a row ended in an error at no cost, which a limit worded in a way `limitReached`
+ * doesn't know looks like. Either way the specs left would fail for the maintainer's quota.
+ */
+export function stopReason(results: Outcome[]): string | undefined {
+  const [before, last] = results.slice(-2)
+  if (!last) return undefined
+  if (limitReached(last))
+    return `${last.file}: the agent hit the usage limit, so this is not a full run`
+  const silent = (result?: Outcome) => !!result?.error && result.costUsd === 0
+  if (results.length >= 2 && silent(before) && silent(last)) {
+    return `${last.file}: two sessions in a row ended in an error at no cost, likely the usage limit, so this is not a full run`
+  }
+  return undefined
+}
+
+/** The share of specs that passed, leaving out any the usage limit cut off before it scored them. */
+export function scoredRate(results: Outcome[]): number {
+  const scored = results.filter((result) => !limitReached(result))
+  return scored.length ? scored.filter((result) => result.pass).length / scored.length : 0
+}
 
 const usage = 'Usage: pnpm benchmark [--spec <1-20> | --self-test]'
 
@@ -47,13 +72,15 @@ const failedAll = (reason: string): Score =>
 
 /**
  * Runs `step` for each file in turn. A step that throws becomes `failed(file, reason)`, and the
- * run goes on; `save` gets the results so far after every file.
+ * run goes on; `save` gets the results so far after every file. The run ends early after a
+ * result `stop` holds true for.
  */
 export async function runSpecs<R>(
   files: string[],
   step: (file: string) => Promise<R>,
   failed: (file: string, reason: string) => R,
   save: (results: R[]) => void,
+  stop: (result: R) => boolean = () => false,
 ): Promise<R[]> {
   const results: R[] = []
   for (const file of files) {
@@ -65,6 +92,7 @@ export async function runSpecs<R>(
     }
     results.push(result)
     save(results)
+    if (stop(result)) break
   }
   return results
 }
@@ -91,18 +119,21 @@ async function benchmark(only?: number) {
   mkdirSync(resultsFolder, { recursive: true })
   const out = resultsFile(resultsFolder, date, only)
   const paths = [tools.work, homedir()]
-  const rate = (results: SpecResult[]) =>
-    results.length ? results.filter((r) => r.pass).length / results.length : 0
   // Written after every spec, to a temp file renamed over the last, so an interrupted run keeps
   // what it scored.
+  // What save last wrote, which the stop check reads: save runs before it after each spec.
+  let done: SpecResult[] = []
   const save = (results: SpecResult[]) => {
+    done = results
+    const reason = stopReason(results)
     const record = {
       date,
       commit,
       dirty,
       model,
       budgetUsd,
-      passRate: rate(results),
+      passRate: scoredRate(results),
+      ...(reason ? { stopped: reason } : {}),
       specs: results,
     }
     const temp = join(dirname(out), `.${basename(out)}.tmp`)
@@ -148,16 +179,25 @@ async function benchmark(only?: number) {
         }
       },
       save,
+      () => stopReason(done) !== undefined,
     )
   } finally {
     await browser.close()
     registry.server.close()
   }
-  const passRate = rate(results)
+  const reason = stopReason(results)
+  if (reason) {
+    process.stdout.write(
+      `Stopped at ${reason}. Run it again once the limit resets. Results so far: ${out}\n`,
+    )
+    return 1
+  }
+  const passRate = scoredRate(results)
   const count = results.filter((result) => result.pass).length
   process.stdout.write(
     `Pass rate ${(passRate * 100).toFixed(0)}% (${count}/${results.length}). Results: ${out}\nThe projects are in ${tools.work}.\n`,
   )
+  return 0
 }
 
 async function main() {
@@ -169,8 +209,7 @@ async function main() {
     return 2
   }
   if (args.mode === 'self-test') return (await selfTest()) ? 0 : 1
-  await benchmark(args.mode === 'spec' ? args.spec : undefined)
-  return 0
+  return benchmark(args.mode === 'spec' ? args.spec : undefined)
 }
 
 // Compared by real path: run through a symlink, argv[1] and the module's URL differ.

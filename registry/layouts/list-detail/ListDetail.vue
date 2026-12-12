@@ -2,6 +2,7 @@
 import type { ClassValue } from 'clsx'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
+import { usePageLandmark } from '@/lib/landmark/landmark'
 import { cn } from '@/lib/utils/utils'
 
 interface ListDetailProps {
@@ -66,11 +67,14 @@ onMounted(() => {
   if (root.value) observer.observe(root.value)
 })
 onBeforeUnmount(() => observer?.disconnect())
+
+// The page's main, unless app-shell (or a layout around this one) already renders it.
+const landmark = usePageLandmark()
 </script>
 
 <template>
-  <!-- The page's landmark is app-shell's main; this only arranges its regions. -->
-  <div
+  <component
+    :is="landmark"
     ref="root"
     :class="cn('flex min-w-0 flex-col gap-section-gap', props.class)"
     @focusin="remember"
@@ -116,5 +120,5 @@ onBeforeUnmount(() => observer?.disconnect())
         <slot name="detail" />
       </div>
     </div>
-  </div>
+  </component>
 </template>

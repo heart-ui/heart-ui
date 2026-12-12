@@ -1,6 +1,6 @@
 import { readFileSync, realpathSync, statSync } from 'node:fs'
-import { extname, relative, resolve, sep } from 'node:path'
-import { auditSource, type CheckResult, hasHtmlTemplate } from '../audit/checks.ts'
+import { dirname, extname, relative, resolve, sep } from 'node:path'
+import { auditSource, type CheckResult, hasHtmlTemplate, vueImports } from '../audit/checks.ts'
 import { MAX_DEPTH, MAX_EXPRESSIONS, TooDeepError } from '../audit/scan.ts'
 import type { Command, Io } from '../cli.ts'
 import { CliError, escapeControls, printable } from '../errors.ts'
@@ -57,6 +57,53 @@ function readInside(root: string): (path: string) => string | undefined {
   }
 }
 
+type Input = { path: string; source: string; vue: boolean }
+
+/**
+ * The named `.vue` files that are parts of a named screen: reachable, through the value imports of
+ * named `.vue` files, from a named `.vue` file no named `.vue` file imports. Scripts (an entry, a
+ * router) never make a part, and files that only import each other have no screen to answer for
+ * them. A relative path resolves from the importer; `@/` and `~/` resolve under `src/`, `app/` or
+ * the project root, the folders those aliases name in Vite and Nuxt.
+ */
+function partsOf(inputs: Input[], root: string): Set<string> {
+  const vues = new Set(inputs.filter((input) => input.vue).map((input) => input.path))
+  const edges = new Map<string, string[]>()
+  for (const input of inputs) {
+    if (!input.vue) continue
+    let specifiers: string[]
+    try {
+      specifiers = vueImports(input.source)
+    } catch (error) {
+      // The file's own audit reports it as too deep to read.
+      if (error instanceof TooDeepError) continue
+      throw error
+    }
+    const targets = specifiers.flatMap((specifier) => {
+      const candidates = /^\.\.?\//.test(specifier)
+        ? [resolve(dirname(input.path), specifier)]
+        : /^[@~]\//.test(specifier)
+          ? ['src', 'app', ''].map((folder) => resolve(root, folder, specifier.slice(2)))
+          : []
+      const target = candidates.find((path) => vues.has(path))
+      return target && target !== input.path ? [target] : []
+    })
+    edges.set(input.path, targets)
+  }
+  const imported = new Set([...edges.values()].flat())
+  const screens = [...vues].filter((path) => !imported.has(path))
+  const reached = new Set<string>()
+  const queue = [...screens]
+  while (queue.length) {
+    for (const next of edges.get(queue.shift()!) ?? []) {
+      if (reached.has(next) || screens.includes(next)) continue
+      reached.add(next)
+      queue.push(next)
+    }
+  }
+  return reached
+}
+
 /** What `heart-ui audit --json` prints: every check of every file. */
 export type AuditReport = { ok: boolean; files: { file: string; checks: CheckResult[] }[] }
 
@@ -76,12 +123,13 @@ export function auditFiles(cwd: string, args: string[]): AuditReport {
   })
 
   const readFile = readInside(cwd)
+  const parts = partsOf(inputs, cwd)
   const files: { file: string; checks: CheckResult[] }[] = inputs.map((input) => {
     try {
       if (input.vue && !hasHtmlTemplate(input.source)) {
         throw new CliError(`Can't audit ${input.shown}: its template is not HTML.`, 2)
       }
-      const options = { vue: input.vue, root: cwd, readFile }
+      const options = { vue: input.vue, root: cwd, readFile, part: parts.has(input.path) }
       return { file: input.shown, checks: auditSource(input.path, input.source, options) }
     } catch (error) {
       if (!(error instanceof TooDeepError)) throw error

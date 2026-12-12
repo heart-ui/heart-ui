@@ -15,6 +15,12 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { AppShell } from '.'
+import { Dashboard } from '../dashboard'
+import { DetailPage } from '../detail-page'
+import { FormPage } from '../form-page'
+import { ListDetail } from '../list-detail'
+import { ListFilters } from '../list-filters'
+import { Settings } from '../settings'
 
 // The shell renders the page's main, so it mounts into a div, not the harness's main.
 const apps: App[] = []
@@ -108,6 +114,34 @@ async function closed() {
 }
 
 describe('AppShell', () => {
+  describe('page landmark', () => {
+    const content = [ListFilters, ListDetail, Dashboard, FormPage, Settings, DetailPage]
+
+    it.each(content.map((layout) => [layout.name, layout] as const))(
+      '%s on its own renders the page main',
+      async (_name, layout) => {
+        mount(() => h(layout, null, { header: () => h('h1', 'Page') }))
+        await nextTick()
+        expect(document.querySelectorAll('main').length).toBe(1)
+        await expect
+          .element(page.getByRole('main').getByRole('heading', { name: 'Page' }))
+          .toBeVisible()
+      },
+    )
+
+    it.each(content.map((layout) => [layout.name, layout] as const))(
+      '%s inside app-shell leaves the only main to the shell',
+      async (_name, layout) => {
+        mount(() =>
+          h(AppShell, null, { default: () => h(layout, null, { header: () => h('h1', 'Page') }) }),
+        )
+        await nextTick()
+        expect(document.querySelectorAll('main').length).toBe(1)
+        expect(document.querySelector('main main')).toBeNull()
+      },
+    )
+  })
+
   describe('regions', () => {
     it('puts each slot in its landmark, with the page in the only main', async () => {
       renderShell()
