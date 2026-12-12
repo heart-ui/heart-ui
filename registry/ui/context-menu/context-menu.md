@@ -8,9 +8,21 @@ never the only way to reach an action: put the same actions in a visible
 ## Usage
 
 ```vue
+<!-- A shortcut to the row's own menu, which keyboard and touch users reach. -->
 <ContextMenu>
-  <ContextMenuTrigger class="rounded-md border border-border p-4">
-    <p>{{ file.name }}</p>
+  <ContextMenuTrigger class="flex items-center gap-gap-md rounded-md border border-border p-3">
+    <p class="flex-1">{{ file.name }}</p>
+    <DropdownMenu>
+      <DropdownMenuTrigger as-child>
+        <Button variant="ghost" :aria-label="`More actions for ${file.name}`">
+          <Icon name="more" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem @select="rename">Rename</DropdownMenuItem>
+        <DropdownMenuItem variant="danger" @select="remove">Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   </ContextMenuTrigger>
   <ContextMenuContent>
     <ContextMenuItem @select="rename">Rename</ContextMenuItem>
@@ -45,11 +57,14 @@ trigger has no styles of its own: it is the area, styled by the caller.
 
 The menu opens at the pointer, or at the focused element for
 `Shift+F10`. Name a `ContextMenuRadioGroup` with one `ContextMenuLabel`
-inside it, or with `aria-label`. The menu follows the reading direction
-of its trigger (the `dir` of an ancestor), also when the page flips it,
-which sets the side a submenu opens on and the arrow key that opens it.
-A long menu is capped at the room on screen and scrolls; to cap it lower,
-pass a `style` with `max-height`.
+inside it, or with `aria-label`. The menu reads right to left under a
+Reka `ConfigProvider` with `dir="rtl"` (a provider can't force left to
+right, since Reka gives every provider `ltr` by default), and otherwise
+follows the reading direction of its trigger (the `dir` of an ancestor),
+also when the page flips it while the menu is open. That sets the side a
+submenu opens on and the arrow key that opens it. A long menu is capped
+at the room on screen and scrolls; to cap it lower, pass a `style` with
+`max-height`.
 
 ## Slots
 
@@ -123,7 +138,7 @@ trigger.
 <ContextMenuItem @select="duplicate">
   <template #leading><Icon name="add" /></template>
   Duplicate
-  <template #trailing>⌘D</template>
+  <template #trailing>D</template>
 </ContextMenuItem>
 ```
 
