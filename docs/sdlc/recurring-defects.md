@@ -77,3 +77,4 @@ One line per defect: what it looks like, then the severity.
 
 - A landmark a component renders (`main`) checked only where the component sits alone, not in each host that already renders one (gallery and test wrappers, a layout inside another), so the page gets two: high.
 - A Reka root rendered as itself (not `as-child`), which writes `dir="ltr"` on a right-to-left page with no `ConfigProvider` direction, so the content reads left to right; test an RTL page with no provider and a provider without `dir`, not only both set: high.
+- A direction read once at mount (or on pointer and focus only) by a control that places its parts or steps its keys by direction, so a page that flips `dir` later leaves the fill on the old side and a focused control stepping backwards; observe the document's `dir` attributes and test a flip with no interaction and with focus: high.

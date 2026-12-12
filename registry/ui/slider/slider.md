@@ -18,7 +18,7 @@ approximate value is fine (volume, a price range). Use `input` with
 | `modelValue` | `number \| [number, number]` | none | A number for one thumb; a pair for a range with two thumbs. Without it, one thumb starts at `min` |
 | `min` | `number` | `0` | |
 | `max` | `number` | `100` | |
-| `step` | `number` | `1` | Every value snaps to `min` plus a multiple of `step` |
+| `step` | `number` | `1` | Every value snaps to `min` plus a multiple of `step`. Keep `max - min` a multiple of `step`: otherwise `End` and the track's end stop on the last step below `max`, and only a step key past it (arrow, `PageUp`, `Shift`+arrow) lands on `max` |
 | `orientation` | `'horizontal' \| 'vertical'` | `horizontal` | A vertical slider is `h-40` tall unless `class` sets a height |
 | `disabled` | `boolean` | `false` | |
 | `name` | `string` | none | Submits each value under this name in its form: one field, or two for a range |
@@ -40,12 +40,14 @@ None.
 | Event | Payload | Notes |
 | --- | --- | --- |
 | `update:modelValue` | `number \| [number, number]` | Every change, while dragging too |
-| `commit` | `number \| [number, number]` | When a change ends: the pointer is released, or a key changed the value. Use it for work too costly to run on every step |
+| `commit` | `number \| [number, number]` | When a change ends: the pointer is released, or a key changed the value. Only when the value moved (not when the parent kept its own); the payload is the new value. Use it for work too costly to run on every step |
 
 ## Tokens
 
 None of its own. The track is `muted-hover`, the filled part `primary`, the
-thumb `background` with a `primary` border, and the focus ring `ring`.
+thumb `background` with a `primary` border, and the focus ring `ring`. The track carries a transparent outline and the fill a transparent border, which show when colours are forced (Windows High Contrast), where backgrounds vanish.
+
+Below 768 px the slider is `control-md` tall (wide, when vertical), so a press anywhere along it is a full touch target. A height (or width) set with `class` applies from 768 px up.
 
 ## States
 
@@ -60,7 +62,7 @@ and between; left to right and right to left.
 | `ArrowRight`, `ArrowUp` | One `step` up (`ArrowRight` goes down in right-to-left text) |
 | `ArrowLeft`, `ArrowDown` | One `step` down (`ArrowLeft` goes up in right-to-left text) |
 | `PageUp`, `PageDown`, `Shift` + arrow | Ten steps |
-| `Home`, `End` | To `min` or `max` |
+| `Home`, `End` | To `min`, or to `max` (the last step at or below it) |
 
 ## Accessibility
 
@@ -70,9 +72,10 @@ and between; left to right and right to left.
   a visible label. A range's two thumbs take `startLabel` and `endLabel`,
   inside a `group` named by those attributes.
 - A disabled slider's thumbs leave the tab order.
-- The slider follows the page's reading direction (the `dir` of an
-  ancestor) and writes no `dir` of its own: in right-to-left text the
-  track fills from the right.
+- The slider follows the reading direction: a `dir` on the slider, else
+  the page's (the `dir` of an ancestor), also when the page flips it
+  later. In right-to-left text the track fills from the right and
+  `ArrowLeft` steps up.
 
 ## Do
 

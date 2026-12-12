@@ -3,6 +3,24 @@
 Gaps and conflicts found while building. Format in
 [tasks/README.md](../tasks/README.md#questions). Newest first.
 
+- 2026-12-12 P3-02: the catalog row for `slider` names Reka Slider, no
+  parts, and "Single value or range", but not the value's shape, how the
+  thumbs are named, form submission or what ends a change. Chose:
+  `v-model` is a number or a pair; `min`, `max`, `step`, `orientation`,
+  `disabled`, `name` and `class`, plus `startLabel` and `endLabel`
+  (`Minimum`, `Maximum`) for a range's thumbs, one past the soft limit
+  of eight; a `commit` event when a drag or key change ends; a single
+  slider's `aria-label`, `aria-labelledby` and `aria-describedby` on its
+  thumb, a range's on a `group` root; hidden inputs per value under
+  `name`; `max - min` documented as a multiple of `step`, since Reka
+  rounds `End` and the track's end to the last step below an off-step
+  `max`; below 768 px the slider's root is `control-md` tall (wide, when
+  vertical) so a press anywhere along it is a full touch target, while
+  the thumb stays `size-5`, a pattern `switch` and `checkbox` could follow.
+  Joining `form`'s `FormField` is left for later. Why: Reka names a
+  range's thumbs in English, a form needs `name`, and the thumb is the
+  control a screen reader focuses. Decided by the agent (delegated).
+
 - 2026-12-12 P3-01: the catalog row for `scroll-area` names Reka
   ScrollArea, no parts, and `orientation`, but not its values, when the
   bars show, where attributes go or whether the viewport is a tab stop.
