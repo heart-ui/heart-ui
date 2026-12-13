@@ -17,6 +17,6 @@ export interface FileUploadPanelFile {
 /** A chosen file the panel didn't take, and why. */
 export interface FileUploadPanelRejection {
   file: File
-  /** 'type': not in `accept`. 'size': larger than `maxSize`. */
-  reason: 'type' | 'size'
+  /** 'type': not in `accept`. 'size': larger than `maxSize`. 'count': past the first dropped file that fits, when `multiple` is off. */
+  reason: 'type' | 'size' | 'count'
 }

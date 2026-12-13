@@ -36,8 +36,9 @@ interface FileUploadPanelFile {
 
 interface FileUploadPanelRejection {
   file: File
-  /** 'type': not in `accept`. 'size': larger than `maxSize`. */
-  reason: 'type' | 'size'
+  /** 'type': not in `accept`. 'size': larger than `maxSize`.
+   *  'count': a dropped file past the first that fits, when `multiple` is off. */
+  reason: 'type' | 'size' | 'count'
 }
 
 interface FileUploadPanelProps {
@@ -57,6 +58,8 @@ interface FileUploadPanelProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6
   /** Default "Choose files". */
   chooseLabel?: string
+  /** The line before Choose files, where files can be dropped. Default "Drop files here, or". */
+  dropLabel?: string
   /** Default "No files yet". */
   emptyLabel?: string
   /** Read before a file's name on its remove button. Default "Remove". */
@@ -70,9 +73,10 @@ interface FileUploadPanelProps {
   /** Default "Upload failed". */
   failedLabel?: string
 }
-// Events: select(files: File[]), the files chosen that fit accept and maxSize, which the page
-// uploads and adds to files; reject(rejections: FileUploadPanelRejection[]), the ones that
-// don't; remove(id), cancel an upload or drop a file; retry(id), upload a failed file again.
+// Events: select(files: File[]), the files chosen or dropped that fit accept, maxSize and
+// multiple, which the page uploads and adds to files; reject(rejections:
+// FileUploadPanelRejection[]), the ones that don't; remove(id), cancel an upload or drop a
+// file; retry(id), upload a failed file again.
 ```
 
 The panel uploads nothing: the page sends each file and keeps `files`
@@ -117,8 +121,9 @@ alone.
 
 ## Keyboard
 
-"Choose files" opens the system's file picker. Each file's buttons are
-in reading order: "Try again", then remove.
+"Choose files" opens the system's file picker; files can also be dropped
+on the dashed zone around it. Each file's buttons are in reading order:
+"Try again", then remove.
 
 When a remove or retry button goes away while it has focus, focus moves
 to the same file's remove button if the file stays, else to the remove
@@ -142,10 +147,10 @@ would miss the hand-off above.
 
 ## Built from
 
-`card` for the frame, `progress` for uploads, `button` for the actions,
-`icon` (`add`, `check`, `error`, `close`). A native `<input type="file">`,
-hidden and opened by "Choose files", until the `file-upload` component
-replaces it with drag and drop. Attributes go to the root.
+`card` for the frame, `file-upload` for the drop zone, its "Choose
+files" button and the list of files, `progress` for uploads, `button`
+for the actions, `icon` (`check`, `error`, `close`). Attributes go to
+the root.
 
 ## Usage
 
