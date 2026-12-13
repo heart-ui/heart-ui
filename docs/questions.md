@@ -3,6 +3,22 @@
 Gaps and conflicts found while building. Format in
 [tasks/README.md](../tasks/README.md#questions). Newest first.
 
+- 2026-12-13 P3-10: the catalog row for `calendar` names Reka Calendar,
+  no parts, "Single date" and the locale from Reka's config provider, but
+  not the value's type, the props, or how the month buttons and the
+  calendar are named. Reka's `DateValue` comes from `@internationalized/date`,
+  which reka-ui installs but a project can't import unless it names it.
+  Chose: `v-model`, `min` and `max` are `DateValue`, and
+  `@internationalized/date@3.12.4` is a pinned root devDependency and a
+  calendar item dependency (the owner approved the dependency on
+  2026-12-13); props `isDateDisabled`, `disabled`, `calendarLabel`
+  (`Calendar`), `previousLabel` (`Previous month`) and `nextLabel` (`Next
+  month`); the grid always shows six weeks; our own month buttons with
+  `aria-disabled` replace Reka's, which say "Previous page" in English and
+  turn `disabled` at an end. Why: text enters by prop, focus must not fall
+  to the page, and the date pickers need `DateValue` for non-Gregorian
+  calendars. Decided by the agent (delegated), the dependency by the owner.
+
 - 2026-12-12 P3-05: the catalog row for `stepper` names Reka Stepper,
   parts Item, Trigger, Title, Description, and `orientation`, but not
   how the steps are announced or how a done step is told apart. Reka
