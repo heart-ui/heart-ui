@@ -1,0 +1,120 @@
+{
+  "name": "navigation-menu",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "NavigationMenu",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string",
+          "required": false,
+          "default": "''",
+          "description": "The `value` of the open item; `''` when none is open."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "string"
+        }
+      ]
+    },
+    {
+      "name": "NavigationMenuContent",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "NavigationMenuItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Names the item for the menu's `v-model`; a generated id by default."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "NavigationMenuLink",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "The page's address. Ignored with `asChild`: the child's link applies."
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The current page: sets `aria-current=\"page\"`."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Renders the child, such as a `RouterLink`, as the link."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "CustomEvent<any>"
+        }
+      ]
+    },
+    {
+      "name": "NavigationMenuList",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "NavigationMenuTrigger",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The trigger can't be pressed or opened, and arrow keys skip it."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
