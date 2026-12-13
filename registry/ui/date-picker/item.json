@@ -1,0 +1,14 @@
+{
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "Date Picker",
+  "description": "A date field to type into, with a button that opens a calendar in a popover: three sizes, an invalid state, min and max, disabled days, form submission, and parts named and ordered by the locale and its calendar system.",
+  "dependencies": [
+    "reka-ui@2.11.0",
+    "class-variance-authority@0.7.1",
+    "@internationalized/date@3.12.4"
+  ],
+  "registryDependencies": ["utils", "icon", "form-control", "popover", "calendar"],
+  "files": ["DatePicker.vue", "date-picker.variants.ts", "index.ts"],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

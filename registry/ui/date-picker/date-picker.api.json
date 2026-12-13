@@ -1,0 +1,123 @@
+{
+  "name": "date-picker",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "DatePicker",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md' | 'sm' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "min",
+          "type": "DateValue",
+          "required": false,
+          "description": "Earlier days are disabled in the calendar; a typed earlier date marks the field invalid."
+        },
+        {
+          "name": "max",
+          "type": "DateValue",
+          "required": false,
+          "description": "Later days are disabled in the calendar; a typed later date marks the field invalid."
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "((date: DateValue) => boolean)",
+          "required": false,
+          "description": "Disables more days (weekends, booked days); a typed one marks the field invalid."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Submits the date as `YYYY-MM-DD` (Gregorian, whatever the value's calendar) in a hidden input."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Open calendar'"
+        },
+        {
+          "name": "calendarLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Calendar'"
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Previous month'"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Next month'"
+        },
+        {
+          "name": "dayLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Day'"
+        },
+        {
+          "name": "monthLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Month'"
+        },
+        {
+          "name": "yearLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Year'"
+        },
+        {
+          "name": "modelValue",
+          "type": "DateValue",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "DateValue | undefined"
+        },
+        {
+          "name": "update:open",
+          "payload": "boolean"
+        }
+      ]
+    }
+  ]
+}
