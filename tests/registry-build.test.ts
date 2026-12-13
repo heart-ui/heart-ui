@@ -94,6 +94,7 @@ describe('registry:build', () => {
         'textarea',
         'toast',
         'tooltip',
+        'tree',
         'user-menu',
         'utils',
         'wizard-footer',
