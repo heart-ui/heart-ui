@@ -15,7 +15,7 @@ Recipe C. Specs: [components/index.md](../docs/components/index.md#tier-3-phase-
 | P3-04 | `tags-input` | P2-56 | review |
 | P3-05 | `stepper` | P2-56 | review |
 | P3-06 | `context-menu` | P2-56 | review |
-| P3-07 | `tree` | P2-56 | todo |
+| P3-07 | `tree` | P2-56 | review |
 | P3-08 | `navigation-menu` | P2-56 | todo |
 | P3-09 | `file-upload` | P2-56 | todo |
 | P3-10 | `calendar` | P2-56 | todo |

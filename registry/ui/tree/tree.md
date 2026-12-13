@@ -7,30 +7,15 @@ Use `sidebar` for page navigation and `accordion` for sections of content.
 ## Usage
 
 ```vue
-<script setup lang="ts">
-const items = [
-  {
-    id: 'src',
-    name: 'src',
-    children: [
-      { id: 'app', name: 'App.vue' },
-      { id: 'main', name: 'main.ts' },
-    ],
-  },
-  { id: 'readme', name: 'README.md' },
-]
-const selected = ref()
-</script>
-
-<template>
-  <Tree v-slot="{ flattenItems }" v-model="selected" :items="items" aria-label="Files">
-    <TreeItem v-for="item in flattenItems" :key="item._id" v-bind="item.bind">
-      {{ item.value.name }}
-    </TreeItem>
-  </Tree>
-</template>
+<Tree v-slot="{ flattenItems }" v-model="selected" :items="items" aria-label="Files">
+  <TreeItem v-for="item in flattenItems" :key="item._id" v-bind="item.bind">
+    {{ item.value.name }}
+  </TreeItem>
+</Tree>
 ```
 
+Here `items` is an array such as
+`[{ id: 'src', name: 'src', children: [{ id: 'main', name: 'main.ts' }] }, { id: 'readme', name: 'README.md' }]`.
 `Tree` flattens the open branches into one list in reading order; render
 a `TreeItem` for each entry with `v-bind="item.bind"`, which passes its
 `value` and `level`. Each item needs a unique `id`; children go in
@@ -41,7 +26,7 @@ a `TreeItem` for each entry with `v-bind="item.bind"`, which passes its
 | Part | Prop | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `Tree` | `items` | `T[]` | none | Required; the top-level items, each with `id` and, for a branch, `children` |
-| `Tree` | `modelValue` | `T \| T[]` | none | `v-model`; the chosen item, or the chosen items with `multiple` |
+| `Tree` | `modelValue` | `T \| T[]` | none | `v-model`; the chosen item, or the chosen items with `multiple`: the objects from `items` themselves |
 | `Tree` | `expanded` | `string[]` | `[]` | `v-model:expanded`; the `id`s of the open branches |
 | `Tree` | `multiple` | `boolean` | `false` | A person can choose several items, each on its own |
 | `Tree` | `disabled` | `boolean` | `false` | No item can be chosen or opened |
@@ -83,7 +68,9 @@ end when closed and down when open; a leaf keeps the same space empty so
 names line up. A chosen item also shows a mark that isn't colour: a check
 at the row's inline end in a single tree, and a checkbox mark at its
 inline start, filled `primary` with a check when chosen, in a multiple
-tree. A disabled row uses `disabled-foreground`.
+tree. A disabled row uses `disabled-foreground` and no fill, even when
+chosen; its check stays, and its checkbox mark shows at half opacity, as
+a disabled `checkbox` does.
 
 ## States
 

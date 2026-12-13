@@ -1,0 +1,98 @@
+{
+  "name": "tree",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Tree",
+      "props": [
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": true,
+          "description": "The top-level items."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "A person can choose several items, each on its own."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "modelValue",
+          "type": "T | T[]",
+          "required": false
+        },
+        {
+          "name": "expanded",
+          "type": "string[]",
+          "required": false,
+          "default": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:expanded",
+          "payload": "string[]"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "T | T[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "TreeItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "description": "The item, from the entry's `bind`."
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "required": true,
+          "description": "The item's depth, from the entry's `bind`: 1 at the top."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The item can't be chosen or opened, and arrow keys skip it."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "leading"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "SelectEvent<T>"
+        },
+        {
+          "name": "toggle",
+          "payload": "ToggleEvent<T>"
+        }
+      ]
+    }
+  ]
+}

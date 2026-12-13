@@ -1,0 +1,13 @@
+{
+  "name": "tree",
+  "type": "registry:ui",
+  "title": "Tree",
+  "description": "Nested items a person opens, closes and chooses from, one or several, with full keyboard use and reading-direction support: file browsers, folders, categories.",
+  "dependencies": ["reka-ui@2.11.0"],
+  "registryDependencies": ["utils", "icon"],
+  "files": ["Tree.vue", "TreeItem.vue", "index.ts"],
+  "meta": {
+    "version": "0.1.0",
+    "tier": 3
+  }
+}

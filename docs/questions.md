@@ -1292,3 +1292,22 @@ Gaps and conflicts found while building. Format in
   it with `data-[state=active]:`, the one arbitrary variant in
   `registry/ui`, and leave `theme.css` alone. Why: projects that
   installed an older `theme.css` keep the ring. Decided by the user.
+
+- 2026-12-13 P3-07: `tree` indents each item by its level, which is
+  open-ended, and no utility class holds a depth without an arbitrary
+  value (`ps-[…]`) or a CSS-variable class, both refused by lint. Chose:
+  an inline `padding-inline-start` of
+  `calc((level - 1) * var(--h-gap-lg) + var(--h-control-px-sm))`, token
+  variables only, as `dropdown-menu` binds Reka's height variable inline.
+  Why: the sdlc UI rule forbids inline `style=`, but the conventions
+  don't, and the reference parts already bind token variables inline.
+  Decided by the agent (delegated).
+
+- 2026-12-13 P3-07 review: the `tree` spec said a disabled row uses
+  `disabled-foreground` but not how a chosen row that is also disabled
+  looks (a disabled tree with a value, or a chosen item later
+  disabled). Chose: no chosen fill and `disabled-foreground` text, with
+  the check kept, and the multiple tree's checkbox mark at half opacity,
+  filled when chosen. Why: closest to `checkbox`, whose disabled box
+  keeps its checked fill at `opacity-50`. Decided by the agent
+  (delegated).

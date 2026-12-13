@@ -143,6 +143,7 @@ describe('docs pages', () => {
       'textarea',
       'toast',
       'tooltip',
+      'tree',
     ])
     expect(pages.map((entry) => entry.name)).not.toContain('placeholder')
     for (const [name, demo] of [
@@ -182,6 +183,7 @@ describe('docs pages', () => {
       ['textarea', 'Textarea.demo.vue'],
       ['toast', 'Toast.demo.vue'],
       ['tooltip', 'Tooltip.demo.vue'],
+      ['tree', 'Tree.demo.vue'],
     ] as const) {
       const { demoPage } = page(name)
       expect(demoPage).toMatch(/^---\n(.*\n)*layout: false\n(.*\n)*---\n/)
@@ -651,6 +653,7 @@ describe('docs page generator edge cases', () => {
       'Textarea',
       'Toast',
       'Tooltip',
+      'Tree',
     ])
   })
 })
