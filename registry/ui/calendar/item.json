@@ -1,0 +1,14 @@
+{
+  "name": "calendar",
+  "type": "registry:ui",
+  "title": "Calendar",
+  "description": "Month grid for picking one date, with previous and next month buttons, min and max, disabled days and arrow-key moves; names and weekdays follow the locale.",
+  "dependencies": [
+    "reka-ui@2.11.0",
+    "class-variance-authority@0.7.1",
+    "@internationalized/date@3.12.4"
+  ],
+  "registryDependencies": ["utils", "icon", "button"],
+  "files": ["Calendar.vue", "calendar.variants.ts", "index.ts"],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

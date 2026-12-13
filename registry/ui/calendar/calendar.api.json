@@ -1,0 +1,66 @@
+{
+  "name": "calendar",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Calendar",
+      "props": [
+        {
+          "name": "min",
+          "type": "DateValue",
+          "required": false,
+          "description": "Days before it are disabled, and the previous button stops at its month."
+        },
+        {
+          "name": "max",
+          "type": "DateValue",
+          "required": false,
+          "description": "Days after it are disabled, and the next button stops at its month."
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "((date: DateValue) => boolean)",
+          "required": false,
+          "description": "Disables more days (weekends, booked days)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "calendarLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Calendar'",
+          "description": "The calendar's accessible name, read before the month shown."
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Previous month'"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Next month'"
+        },
+        {
+          "name": "modelValue",
+          "type": "DateValue",
+          "required": false
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "DateValue | undefined"
+        }
+      ]
+    }
+  ]
+}

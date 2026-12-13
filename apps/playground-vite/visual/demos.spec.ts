@@ -28,6 +28,9 @@ for (const { kind, name } of demoFiles()) {
           const title = [`${kind}/${name}`, ...(kind === 'ui' ? [] : [state]), theme, mode, width]
           test(title.join(' '), async ({ page }) => {
             await page.setViewportSize({ width, height: 800 })
+            // A demo that shows today (a calendar's mark, the month it opens on) must not change
+            // its baseline from day to day; timers still run.
+            await page.clock.setFixedTime(new Date('2026-12-14T10:00:00'))
             const response = await page.goto(
               `/demo/${name}?theme=${theme}&mode=${mode}&state=${state}`,
             )

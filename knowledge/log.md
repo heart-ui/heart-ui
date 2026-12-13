@@ -91,3 +91,5 @@
 - 2026-12-13 update knowledge/gotchas/registry-items.md — Reka Tree traps (P3-07)
 - 2026-12-13 update knowledge/gotchas/registry-items.md — Reka NavigationMenu traps (P3-08)
 - 2026-12-13 update knowledge/gotchas/registry-items.md — drop zone traps (P3-09)
+- 2026-12-13 update knowledge/gotchas/registry-items.md — Reka Calendar traps (P3-10)
+- 2026-12-13 update knowledge/gotchas/test-harness.md — fixed visual clock, axe after a mode switch (P3-10)

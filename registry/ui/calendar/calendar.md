@@ -7,21 +7,21 @@ Use `date-picker` when a field should open the calendar in a popover.
 ## Usage
 
 ```vue
-<script setup lang="ts">
+<Calendar v-model="date" calendar-label="Delivery date" />
+```
+
+```ts
 import { getLocalTimeZone, today, type DateValue } from '@internationalized/date'
-import { ref } from 'vue'
+import { shallowRef } from 'vue'
 
-const date = ref<DateValue>(today(getLocalTimeZone()))
-</script>
-
-<template>
-  <Calendar v-model="date" calendar-label="Delivery date" />
-</template>
+const date = shallowRef<DateValue>(today(getLocalTimeZone()))
 ```
 
 Dates are `DateValue` objects from `@internationalized/date` (a
 `CalendarDate` for a plain day), which the item installs. Build them with
-`today()`, `parseDate('2026-12-13')` or `new CalendarDate(2026, 12, 13)`.
+`today()`, `parseDate('2026-12-13')` or `new CalendarDate(2026, 12, 13)`,
+and hold one in a `shallowRef`: `ref` unwraps the class's private fields,
+so its type no longer matches `v-model`.
 
 ## Props
 
@@ -62,7 +62,9 @@ is `control-md` square and `radius-md`. The chosen day is `primary` on
 bar under its number as well as a `font-semibold` weight, so it doesn't
 rest on colour. Days of the next and previous months are
 `muted-foreground`; disabled days are `muted-foreground` with a line
-through them. The focus ring is `ring`.
+through them. In a disabled calendar no day is struck through, and the
+chosen day keeps a `border-control` outline on `muted`, so it still
+shows. The focus ring is `ring`.
 
 ## States
 
@@ -86,8 +88,8 @@ Disabled days are skipped.
 
 ## Accessibility
 
-- The root is named by `calendarLabel` and the month shown; the month
-  heading is also visible above the grid.
+- Inside the root, a `group` is named by `calendarLabel` and the month
+  shown; the month heading is also visible above the grid.
 - Each day is a button named by its full date in the locale ("Sunday,
   December 13, 2026"). The chosen day has `aria-selected="true"` on its
   cell, today's date `aria-current="date"`, and a disabled day
