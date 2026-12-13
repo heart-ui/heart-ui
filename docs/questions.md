@@ -3,6 +3,22 @@
 Gaps and conflicts found while building. Format in
 [tasks/README.md](../tasks/README.md#questions). Newest first.
 
+- 2026-12-13 P3-11: the catalog row for `date-picker` names Reka
+  DatePicker, `popover` and `calendar`, no parts, `size` and `invalid`,
+  but not the props, the segment names, what choosing the chosen day does
+  or the trigger's icon. Chose: Reka's field, trigger and root for the
+  typed date, our `PopoverContent` holding our `Calendar` (not Reka's
+  calendar grid); props `min`, `max`, `isDateDisabled`, `disabled`,
+  `name`, `required`, `v-model:open` and `triggerLabel` (`Open
+  calendar`), `dayLabel`, `monthLabel`, `yearLabel`, plus the calendar's
+  three labels; the era shown as text (Reka can't edit it); dates only,
+  submitted as their Gregorian day; choosing the chosen day keeps it and closes;
+  a typed date outside the limits is emitted and marked invalid;
+  `chevron-down` for the button, since the icon set has no calendar
+  glyph. Proposal: a calendar icon in its own task. Why: text enters by
+  prop, the catalog names `popover` and `calendar`, and an item can't
+  rely on a newer `icon`. Decided by the agent (delegated).
+
 - 2026-12-13 P3-10: the catalog row for `calendar` names Reka Calendar,
   no parts, "Single date" and the locale from Reka's config provider, but
   not the value's type, the props, or how the month buttons and the
