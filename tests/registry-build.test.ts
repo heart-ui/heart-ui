@@ -85,6 +85,7 @@ describe('registry:build', () => {
         'skeleton-page',
         'slider',
         'stats-row',
+        'stepper',
         'switch',
         'table',
         'table-toolbar',

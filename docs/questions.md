@@ -3,6 +3,21 @@
 Gaps and conflicts found while building. Format in
 [tasks/README.md](../tasks/README.md#questions). Newest first.
 
+- 2026-12-12 P3-05: the catalog row for `stepper` names Reka Stepper,
+  parts Item, Trigger, Title, Description, and `orientation`, but not
+  how the steps are announced or how a done step is told apart. Reka
+  2.11 names its root "progress" and renders a live region that says
+  "Step N of M" in English, with no option to change either (2.12 adds
+  `announce`). Chose: the caller names the group with `aria-label`;
+  Reka's region is hidden on mount and ours says `stepLabel` (`Step
+  {step} of {total}`); a done step's title ends with an `sr-only`
+  `completedLabel`; the trigger has `aria-current="step"`; the steps are
+  an `ol`; the marker and the line between steps are drawn by the
+  trigger and the item, not exposed as parts. Proposal: bump `reka-ui`
+  to 2.12 in its own task and pass `announce` instead of hiding Reka's
+  region. Why: text enters by prop, and the catalog names four parts.
+  Decided by the agent (delegated).
+
 - 2026-12-12 P3-02: the catalog row for `slider` names Reka Slider, no
   parts, and "Single value or range", but not the value's shape, how the
   thumbs are named, form submission or what ends a change. Chose:
