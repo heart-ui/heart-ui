@@ -20,6 +20,8 @@ const primary500 = (theme: string) => {
   return /--h-raw-primary-500: ([^;]+);/.exec(generateTheme(knobs))![1]!
 }
 
+const datedDemos = new Set(['calendar'])
+
 for (const { kind, name } of demoFiles()) {
   for (const state of demoStates(kind, name)) {
     for (const theme of visualThemes(kind)) {
@@ -29,8 +31,9 @@ for (const { kind, name } of demoFiles()) {
           test(title.join(' '), async ({ page }) => {
             await page.setViewportSize({ width, height: 800 })
             // A demo that shows today (a calendar's mark, the month it opens on) must not change
-            // its baseline from day to day; timers still run.
-            await page.clock.setFixedTime(new Date('2026-12-14T10:00:00'))
+            // its baseline from day to day. Only those get the fixed clock: it shifts when a
+            // dialog's field takes focus, so other demos keep the real one.
+            if (datedDemos.has(name)) await page.clock.setFixedTime(new Date('2026-12-14T10:00:00'))
             const response = await page.goto(
               `/demo/${name}?theme=${theme}&mode=${mode}&state=${state}`,
             )
