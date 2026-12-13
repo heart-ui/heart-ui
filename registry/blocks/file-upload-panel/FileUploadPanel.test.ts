@@ -276,6 +276,46 @@ describe('FileUploadPanel', () => {
     })
   })
 
+  describe('dropping', () => {
+    function drop(...chosen: File[]) {
+      const data = new DataTransfer()
+      for (const one of chosen) data.items.add(one)
+      const zone = root().querySelector('[data-slot="file-upload"]')!
+      zone.dispatchEvent(
+        new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }),
+      )
+    }
+
+    it('takes files dropped on its zone by the same rules as chosen ones', async () => {
+      const onSelect = vi.fn()
+      const onReject = vi.fn()
+      renderPanel({ accept: '.pdf', onSelect, onReject })
+      await settle()
+      drop(file('a.pdf', 'application/pdf'), file('b.png', 'image/png'))
+      expect(onSelect.mock.calls[0]![0].map((chosen: File) => chosen.name)).toEqual(['a.pdf'])
+      expect(onReject.mock.calls[0]![0]).toEqual([
+        { file: expect.objectContaining({ name: 'b.png' }), reason: 'type' },
+      ])
+    })
+
+    it('rejects every dropped file past the first by count when multiple is off', async () => {
+      const onSelect = vi.fn()
+      const onReject = vi.fn()
+      renderPanel({ multiple: false, onSelect, onReject })
+      await settle()
+      drop(file('a.pdf', 'application/pdf'), file('b.pdf', 'application/pdf'))
+      expect(onSelect.mock.calls[0]![0].map((chosen: File) => chosen.name)).toEqual(['a.pdf'])
+      expect(onReject.mock.calls[0]![0][0].reason).toBe('count')
+    })
+
+    it('says where to drop by dropLabel, before Choose files', async () => {
+      renderPanel({ dropLabel: 'Drag receipts here, or' })
+      await settle()
+      const zone = root().querySelector('[data-slot="file-upload"]')!
+      expect(text(zone)).toBe('Drag receipts here, or Choose files')
+    })
+  })
+
   describe('files', () => {
     it('names an upload’s progress bar by Uploading and the file, at its progress', async () => {
       renderPanel()
@@ -622,7 +662,9 @@ describe('FileUploadPanel', () => {
       await settle()
       expect(root().querySelector('[role="list"], ul')).toBeNull()
       expect(text(empty())).toBe('No files yet')
-      expect(box(empty()).left).toBeCloseTo(box(choose()).left, 0)
+      // The panel's start: the drop zone's edge, with Choose files centred inside it.
+      const zone = root().querySelector('[data-slot="file-upload"]')!
+      expect(box(empty()).left).toBeCloseTo(box(zone).left, 0)
       unmountAll()
       render(() => h(FileUploadPanel, { title: 'Receipts', emptyLabel: 'Keine Dateien' }))
       await settle()
@@ -644,7 +686,7 @@ describe('FileUploadPanel', () => {
       await mountDemo('file-upload-panel', { state: 'error' })
       await settle()
       const name = rows().find((row) => text(row).includes('Upload failed'))!
-      const label = name.querySelector('[data-slot="file-upload-panel-name"]')!.textContent!.trim()
+      const label = name.querySelector('[data-slot="file-upload-item-name"]')!.textContent!.trim()
       await userEvent.click(button(`Try again ${label}`))
       const row = () => rows().find((one) => text(one).includes(label))!
       await expect.poll(() => text(row()), { timeout: 5000 }).toContain('Uploaded')

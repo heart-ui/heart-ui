@@ -1,6 +1,6 @@
 {
   "name": "file-upload-panel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "components": [
     {
       "name": "FileUploadPanel",
@@ -55,6 +55,13 @@
           "type": "string",
           "required": false,
           "default": "'Choose files'"
+        },
+        {
+          "name": "dropLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Drop files here, or'",
+          "description": "The line before Choose files, where files can be dropped."
         },
         {
           "name": "emptyLabel",

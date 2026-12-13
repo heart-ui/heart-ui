@@ -1,0 +1,115 @@
+{
+  "name": "file-upload",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "FileUpload",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Types the picker offers and the zone takes, as the input's accept: \".pdf,image/*\". Checked in the browser only."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "More than one file per choice or drop."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "The largest file taken, in bytes. Checked in the browser only."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The button can't be pressed and a drop is ignored."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The files chosen don't meet the form's rule: a danger edge, and `aria-invalid` on the button."
+        },
+        {
+          "name": "chooseLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Choose files'"
+        },
+        {
+          "name": "dropLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Drop files here, or'",
+          "description": "The line before the button."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "description": "Replaces the line and the button; `open()` shows the picker. Bind `disabled` and `invalid` on a button of your own."
+        }
+      ],
+      "events": [
+        {
+          "name": "reject",
+          "payload": "FileUploadRejection[]"
+        },
+        {
+          "name": "select",
+          "payload": "File[]"
+        }
+      ]
+    },
+    {
+      "name": "FileUploadItem",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The file's name."
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "required": false,
+          "description": "The size, as shown: \"2.4 MB\"."
+        }
+      ],
+      "slots": [
+        {
+          "name": "details",
+          "description": "After the size on the second line, such as a status."
+        },
+        {
+          "name": "actions",
+          "description": "Buttons at the row's end; `nameId` names one with the file."
+        },
+        {
+          "name": "default",
+          "description": "Under the row, its full width, such as a progress bar or an error."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "FileUploadList",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

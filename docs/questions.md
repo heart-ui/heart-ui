@@ -1311,3 +1311,14 @@ Gaps and conflicts found while building. Format in
   filled when chosen. Why: closest to `checkbox`, whose disabled box
   keeps its checked fill at `opacity-50`. Decided by the agent
   (delegated).
+
+2026-12-13 P3-09: The catalog row for `file-upload` names `accept`,
+  `multiple`, `maxSize` and a `reject` reason, but not what happens when
+  several files are dropped with `multiple` off (the picker can't choose
+  two then, but a drop can carry them). Chose: the first file that fits is
+  taken and the rest are rejected with a new reason, `'count'`;
+  `file-upload-panel`'s `FileUploadPanelRejection` widens to match, and
+  the panel moves to 0.2.0 with a `dropLabel` prop. The panel's own empty
+  line test now measures against the drop zone's edge, since "Choose
+  files" sits centred in the zone. Why: every rejection carries a reason,
+  as the catalog asks, and nothing dropped is lost silently.

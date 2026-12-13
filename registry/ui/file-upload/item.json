@@ -1,0 +1,19 @@
+{
+  "name": "file-upload",
+  "type": "registry:ui",
+  "title": "File Upload",
+  "description": "A drop zone with a button that opens the file picker, and a list of the files chosen. Files outside accept, over maxSize or past the first when multiple is off are rejected, each with its reason.",
+  "dependencies": ["reka-ui@2.11.0"],
+  "registryDependencies": ["button", "utils"],
+  "files": [
+    "FileUpload.vue",
+    "FileUploadList.vue",
+    "FileUploadItem.vue",
+    "file-upload.ts",
+    "index.ts"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "tier": 3
+  }
+}

@@ -29,6 +29,7 @@ sends each file, and lists the files it keeps with `FileUploadList` and
 | `FileUpload` | `multiple` | `boolean` | `false` | More than one file per choice or drop |
 | `FileUpload` | `maxSize` | `number` | none | The largest file taken, in bytes |
 | `FileUpload` | `disabled` | `boolean` | `false` | The button can't be pressed and a drop is ignored |
+| `FileUpload` | `invalid` | `boolean` | `false` | The files don't meet the form's rule: a `danger` edge and `aria-invalid` on the button |
 | `FileUpload` | `chooseLabel` | `string` | `'Choose files'` | The button's text |
 | `FileUpload` | `dropLabel` | `string` | `'Drop files here, or'` | The line before the button |
 | `FileUploadItem` | `name` | `string` | none | Required. The file's name |
@@ -44,13 +45,19 @@ browsers do, only extensions (`.pdf`), the wildcards `audio/*`, `video/*`
 and `image/*`, and types without parameters (`text/csv`) count; other
 tokens are ignored, and `*/*` takes any file. A file whose system reports
 no type passes only an extension token. A `maxSize` that isn't a number
-rejects every file.
+rejects every file. A dropped folder is rejected with `'type'`: it
+isn't a file.
+
+Inside `form`'s `FormField`, the field's label names the button, before
+its own text ("Receipts Choose files"), its description and message
+describe it, and its error marks it invalid. A drop fires `change` on the
+zone, as a choice does on the input, so the field validates again.
 
 ## Slots
 
 | Part | Slot | Props | Content |
 | --- | --- | --- | --- |
-| `FileUpload` | `default` | `open` | Replaces the line and the button; call `open()` to show the picker |
+| `FileUpload` | `default` | `open`, `disabled`, `invalid` | Replaces the line and the button; call `open()` to show the picker, and bind `disabled` and `invalid` on your own button |
 | `FileUploadList` | `default` | none | The `FileUploadItem`s, in order |
 | `FileUploadItem` | `details` | none | After the size on the second line, such as a status |
 | `FileUploadItem` | `actions` | `nameId` | Buttons at the row's end; `nameId` is the name's `id`, to name each button with the file |
@@ -70,14 +77,14 @@ One choice or drop emits `select`, `reject`, or both, each once.
 None of their own. The zone has a dashed `border-control` edge, `md`
 radius, `muted-foreground` text and `gap-lg` padding; while files are
 dragged over it, its edge turns `primary` on a `primary-subtle` fill.
-The button is an `outline` `button`. Disabled, the line uses
-`disabled-foreground`. The list separates its items by `border`; an
+Invalid, its edge is `danger`, until files are dragged over it. The button is an `outline` `button`;
+disabled, the button shows it and the line stays as it is. The list separates its items by `border`; an
 item's name is `font-medium` `foreground` and its second line
 `muted-foreground`, `xs`.
 
 ## States
 
-empty zone; files dragged over it; disabled; a list of files, with
+empty zone; files dragged over it; disabled; invalid; a list of files, with
 details, actions and content under the row; long names wrapping; at
 375 px.
 
@@ -95,7 +102,8 @@ Choosing the same file again emits it again.
 - The zone isn't a control: the button is, so keyboard and screen-reader
   users choose files, and drag and drop is an extra for pointers.
 - The file input is hidden from the page and from the tab order; the
-  button opens it.
+  button opens it. A drop on a disabled zone is caught and ignored, so
+  the browser never leaves the page to open the file.
 - The list is a `ul`; name each item's buttons with the file, through
   `nameId`: "Remove taxi.pdf".
 - Meaning isn't shown by colour alone: the dragged-over zone changes its
