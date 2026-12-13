@@ -66,6 +66,7 @@ describe('registry:build', () => {
         'landmark',
         'list-detail',
         'list-filters',
+        'navigation-menu',
         'no-results-state',
         'notification-list',
         'number-input',

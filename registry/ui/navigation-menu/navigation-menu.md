@@ -33,7 +33,7 @@ its own name.
 | Part | Prop | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `NavigationMenu` | `modelValue` | `string` | `''` | `v-model`; the `value` of the open item, `''` when none is open |
-| `NavigationMenuItem` | `value` | `string` | a generated id | Names the item for `v-model` |
+| `NavigationMenuItem` | `value` | `string` | none | Names the item for `v-model`; a generated id when unset |
 | `NavigationMenuTrigger` | `disabled` | `boolean` | `false` | The trigger can't be pressed or opened, and arrow keys skip it |
 | `NavigationMenuLink` | `href` | `string` | none | The page's address; ignored with `asChild` |
 | `NavigationMenuLink` | `active` | `boolean` | `false` | The current page: sets `aria-current="page"` |
@@ -104,7 +104,9 @@ outside closes it. Following a link closes its panel.
 - Each trigger is a `button` with `aria-expanded` and `aria-controls`;
   its open panel is labelled by the trigger.
 - The current page's link has `aria-current="page"`, and shows it by
-  weight as well as colour.
+  weight as well as colour. With `asChild`, pass `active` too: a router
+  link's own `aria-current` reaches screen readers, but only `active`
+  shows the mark.
 - The chevron in a trigger is hidden from screen readers.
 
 ## Do

@@ -89,3 +89,4 @@
 - 2026-12-12 update knowledge/gotchas/registry-items.md and docs-site.md — Reka Stepper traps; the overlay check reads comments (P3-05)
 - 2026-12-12 update knowledge/gotchas/registry-items.md — Reka ContextMenu traps (P3-06)
 - 2026-12-13 update knowledge/gotchas/registry-items.md — Reka Tree traps (P3-07)
+- 2026-12-13 update knowledge/gotchas/registry-items.md — Reka NavigationMenu traps (P3-08)

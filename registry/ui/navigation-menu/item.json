@@ -1,0 +1,22 @@
+{
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "title": "Navigation Menu",
+  "description": "A site's horizontal top navigation: links, and triggers that open panels of more links on click, hover or keyboard, kept on screen and following the page's reading direction.",
+  "dependencies": ["reka-ui@2.11.0"],
+  "registryDependencies": ["utils", "icon"],
+  "files": [
+    "NavigationMenu.vue",
+    "NavigationMenuList.vue",
+    "NavigationMenuItem.vue",
+    "NavigationMenuTrigger.vue",
+    "NavigationMenuContent.vue",
+    "NavigationMenuLink.vue",
+    "navigation-menu.variants.ts",
+    "index.ts"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "tier": 3
+  }
+}
