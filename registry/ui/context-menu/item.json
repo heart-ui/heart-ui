@@ -1,0 +1,27 @@
+{
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "Context Menu",
+  "description": "A menu of actions opened by right-click, long-press or Shift+F10 in an area, sharing dropdown-menu's parts and item styles: danger items, leading/trailing slots, checkbox and radio items, labels, separators and submenus.",
+  "dependencies": ["reka-ui@2.11.0"],
+  "registryDependencies": ["utils", "icon", "dropdown-menu"],
+  "files": [
+    "ContextMenu.vue",
+    "ContextMenuTrigger.vue",
+    "ContextMenuContent.vue",
+    "ContextMenuItem.vue",
+    "ContextMenuCheckboxItem.vue",
+    "ContextMenuRadioGroup.vue",
+    "ContextMenuRadioItem.vue",
+    "ContextMenuLabel.vue",
+    "ContextMenuSeparator.vue",
+    "ContextMenuSub.vue",
+    "ContextMenuSubTrigger.vue",
+    "ContextMenuSubContent.vue",
+    "index.ts"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "tier": 3
+  }
+}

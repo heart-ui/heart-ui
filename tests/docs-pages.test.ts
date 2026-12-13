@@ -35,6 +35,7 @@ describe('docs pages', () => {
       .map((entry) => entry.name)
     expect(overlays).toEqual([
       'combobox',
+      'context-menu',
       'dialog',
       'drawer',
       'dropdown-menu',
@@ -115,6 +116,7 @@ describe('docs pages', () => {
       'card',
       'checkbox',
       'combobox',
+      'context-menu',
       'dialog',
       'drawer',
       'dropdown-menu',
@@ -152,6 +154,7 @@ describe('docs pages', () => {
       ['card', 'Card.demo.vue'],
       ['checkbox', 'Checkbox.demo.vue'],
       ['combobox', 'Combobox.demo.vue'],
+      ['context-menu', 'ContextMenu.demo.vue'],
       ['dialog', 'Dialog.demo.vue'],
       ['drawer', 'Drawer.demo.vue'],
       ['dropdown-menu', 'DropdownMenu.demo.vue'],
@@ -619,6 +622,7 @@ describe('docs page generator edge cases', () => {
       'Card',
       'Checkbox',
       'Combobox',
+      'Context Menu',
       'Dialog',
       'Drawer',
       'Dropdown Menu',
