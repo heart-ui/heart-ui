@@ -1,4 +1,4 @@
-# Data table
+# Data Table
 
 Rows of records that people sort, select, page through and choose columns
 for, built on `table` with TanStack Table. Use `table` when the rows are
@@ -58,7 +58,7 @@ added to the column's head and cells. `enableSorting: false` and
 | --- | --- | --- | --- | --- |
 | `DataTable` | `data` | `TData[]` | none | The rows; required. With `manual`, the current page, already sorted |
 | `DataTable` | `columns` | `DataTableColumn<TData>[]` | none | The columns, in order; required |
-| `DataTable` | `rowKey` | `(row: TData) => string \| number` | none | Each row's key, kept in `selected`. Unset, the row's `id` field |
+| `DataTable` | `rowKey` | `(row: TData) => string \| number` | none | Each row's key, kept in `selected`. Unset, the row's `id` field. Only a string or a finite number is a key; a row without one can't be selected |
 | `DataTable` | `manual` | `boolean` | `false` | The caller sorts and pages: `data` is shown as given, and `sorting` and `page` only report what people ask for |
 | `DataTable` | `total` | `number` | none | With `manual`, how many rows all pages hold; sets the page count |
 | `DataTable` | `pageSize` | `number` | none | Rows per page. Unset, every row is on one page |
@@ -108,9 +108,14 @@ other attributes on that `div`. `DataTableToolbar` renders a `div`,
 ## Tokens
 
 None of its own. The table is `table`'s; a selected row is filled with
-`primary-subtle`. Column headers that sort are `ghost` buttons at `sm`
-height, with an arrow showing the direction. The view options button is an
-`outline` button at `md` height.
+`muted-hover`, a step past the `muted` of neutral badges and hovers.
+Column headers that sort are `ghost` buttons at `sm` height (`control-md`
+below 768 px), with an arrow showing the direction; the title lines up
+with the column's values. The view options button is an `outline` button
+at `md` height. On a selected row a `secondary` button's hover and a
+`ghost` button's press match the fill, and cell text stays
+`foreground` or `muted-foreground`: `subtle-foreground` falls below AA
+there.
 
 ## States
 
@@ -140,11 +145,11 @@ on the client; `manual` with a `total`; no rows (the `empty` slot);
   (`th scope="row"`). Each row checkbox is named by `selectRowLabel` and
   that cell, as "Select row 1042".
 - The header checkbox is mixed while some rows of the page are selected,
-  and selects the page's rows when pressed; it is disabled while there are
-  no rows.
+  and selects the page's rows when pressed; it is disabled while no row on
+  the page can be selected.
 - Sorting moves to page `1`, since the rows on the page change.
 - The view options menu lists the columns that hide as checkbox items, each
-  checked while its column shows.
+  checked while its column shows. The last column shown can't be hidden.
 - A selected row is filled, and its checkbox says so; colour is not the
   only cue.
 - Show the count of selected rows with `table-toolbar` bound to the same

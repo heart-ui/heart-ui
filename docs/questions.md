@@ -1394,3 +1394,37 @@ Gaps and conflicts found while building. Format in
   the command item only. Why: a token change is outside this task; the
   same gap in `combobox` and `dropdown-menu` is a ticket. Proposal: a dark
   `muted` that differs from `surface-raised`.
+
+- 2026-12-14 P3-14: the catalog says `data-table` is built on
+  `@tanstack/vue-table`; its current major is 9, whose API differs from
+  the v8 most examples show (`useTable` with a `tableFeatures` registry,
+  row models as feature slots). Chose: 9.3.1, registering only sorting,
+  selection, visibility and pagination. Also: `DataTable` has ten props
+  past `class`, over the soft limit of eight; each is the table's own
+  (data, columns, key, server mode, its total, page size, selection,
+  density and two checkbox names), so no part split reads better.
+  `selected` keeps the caller's keys (numbers stay numbers) rather than
+  TanStack's string ids, so `table-toolbar` binds to the same list. And:
+  `scripts/api-snapshot.ts` prints a union's members in the type
+  checker's internal order, so `DataTable`'s `scope="row"` reprinted
+  `table`'s `TableHead` `scope` as `'row' | 'col' | …` (same type; the
+  breaking-change guard passes). Proposal: keep declaration order in the
+  snapshot generator. Decided by the agent (delegated).
+  Review round 1: `docs/tokens.md` names `primary-subtle` for selected
+  rows, but in `graphite` dark `primary-950` equals `neutral-950`, the
+  background, so the fill vanished (light `primary-50` is near white too).
+  Chose: `muted-hover` for the selected row, which stands apart from the
+  background in every preset and mode, and a step past the `muted` of a
+  neutral badge on the row (tests measure the background and the badge in
+  all twelve), as `command` chose for its highlight; the
+  checked checkbox stays the cue that isn't colour. Why: a token change is
+  outside this task. Proposal: the generator keeps dark `primary-subtle`
+  apart from `background` for low-chroma primaries; `tree` uses the same
+  pair. Also: sort buttons in column headers are `sm`, raised to
+  `control-md` below 768 px, as `layout-rules.md` asks of touch targets.
+  Review round 3: no neutral step avoids every clash. On a selected row a
+  `secondary` button's hover and a `ghost` button's press match the fill,
+  and in light mode the divider between two selected rows (`border`, also
+  neutral-200) disappears. Accepted; the spec says so. Proposal: a named
+  "selected item" fill in tokens.md that differs from `background`, every
+  `muted` step and, in light mode, `border`.

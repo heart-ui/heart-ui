@@ -48,6 +48,7 @@ describe('registry:build', () => {
         'confirm-dialog',
         'context-menu',
         'dashboard',
+        'data-table',
         'date-picker',
         'date-range-picker',
         'detail-page',
