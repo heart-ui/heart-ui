@@ -1,0 +1,14 @@
+{
+  "name": "date-range-picker",
+  "type": "registry:ui",
+  "title": "Date Range Picker",
+  "description": "A start and end date field to type into, with a button that opens a month in a popover to pick both and optional presets: three sizes, an invalid state, min and max, disabled days, form submission as an ISO interval, and parts named and ordered by the locale and its calendar system.",
+  "dependencies": [
+    "reka-ui@2.11.0",
+    "class-variance-authority@0.7.1",
+    "@internationalized/date@3.12.4"
+  ],
+  "registryDependencies": ["utils", "icon", "form-control", "popover", "button"],
+  "files": ["DateRangePicker.vue", "date-range-picker.variants.ts", "index.ts"],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

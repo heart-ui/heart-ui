@@ -1,0 +1,148 @@
+{
+  "name": "date-range-picker",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "DateRangePicker",
+      "props": [
+        {
+          "name": "presets",
+          "type": "DateRangePreset[]",
+          "required": false,
+          "description": "Ranges offered as buttons beside the calendar."
+        },
+        {
+          "name": "size",
+          "type": "'md' | 'sm' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "min",
+          "type": "DateValue",
+          "required": false,
+          "description": "Earlier days are disabled in the calendar; a typed earlier end marks the field invalid."
+        },
+        {
+          "name": "max",
+          "type": "DateValue",
+          "required": false,
+          "description": "Later days are disabled in the calendar; a typed later end marks the field invalid."
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "((date: DateValue) => boolean)",
+          "required": false,
+          "description": "Disables more days (weekends, booked days); a typed range holding one marks the field invalid."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Submits the range as `YYYY-MM-DD/YYYY-MM-DD` (Gregorian days) in a hidden input."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Blocks the form's submit until both ends are set."
+        },
+        {
+          "name": "startLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Start date'"
+        },
+        {
+          "name": "endLabel",
+          "type": "string",
+          "required": false,
+          "default": "'End date'"
+        },
+        {
+          "name": "dayLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Day'"
+        },
+        {
+          "name": "monthLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Month'"
+        },
+        {
+          "name": "yearLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Year'"
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Open calendar'"
+        },
+        {
+          "name": "calendarLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Calendar'"
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Previous month'"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Next month'"
+        },
+        {
+          "name": "presetsLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Presets'"
+        },
+        {
+          "name": "modelValue",
+          "type": "DateRange",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "DateRange | undefined"
+        },
+        {
+          "name": "update:open",
+          "payload": "boolean"
+        }
+      ]
+    }
+  ]
+}

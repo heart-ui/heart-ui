@@ -49,8 +49,10 @@ const presets = [
 ```
 
 Each preset is a button beside the calendar (above it on narrow screens).
-Pressing one emits its range and closes the calendar; the preset equal to
-the current range, by day, is pressed (`aria-pressed`).
+Pressing one emits its range, keeping each end's time as a pick in the
+calendar does, and closes the calendar; the preset equal to the current
+range, by day, is pressed (`aria-pressed`). A preset the calendar couldn't
+pick (an end outside `min` or `max`, or a disabled day in it) is disabled.
 
 ## Props
 
@@ -58,15 +60,15 @@ the current range, by day, is pressed (`aria-pressed`).
 | --- | --- | --- | --- |
 | `modelValue` | `DateRange` | none | The range. Set by typing a whole date into either half, by choosing both ends in the calendar, or by a preset; emptying a part clears that end (`undefined`) |
 | `open` | `boolean` | `false` | Whether the calendar is open. Bind `v-model:open` to control it |
-| `presets` | `{ label: string; value: DateRange }[]` | none | Ranges offered as buttons beside the calendar |
+| `presets` | `{ label: string; value: DateRange }[]` | none | Ranges offered as buttons beside the calendar; one outside the limits is disabled |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | The field's height and text size, as `input`'s |
 | `invalid` | `boolean` | `false` | Shows the danger border and sets `aria-invalid` on each part |
 | `min` | `DateValue` | none | Earlier days are disabled in the calendar; a typed earlier end marks the field invalid |
 | `max` | `DateValue` | none | Later days are disabled in the calendar; a typed later end marks the field invalid |
 | `isDateDisabled` | `(date: DateValue) => boolean` | none | Disables more days (weekends, booked days); a typed range that holds one marks the field invalid |
 | `disabled` | `boolean` | `false` | Nothing can be typed, the button doesn't open, nothing takes focus |
-| `name` | `string` | none | Submits the range as `YYYY-MM-DD/YYYY-MM-DD` (an ISO 8601 interval of the Gregorian days, whatever the values' calendar) in a hidden input; empty until both ends are set |
-| `required` | `boolean` | `false` | Blocks the form's submit until both ends are set |
+| `name` | `string` | none | Submits the range as `YYYY-MM-DD/YYYY-MM-DD` (an ISO 8601 interval of the Gregorian days, whatever the values' calendar) in a hidden input; empty until both ends are set, and while the end is before the start |
+| `required` | `boolean` | `false` | Blocks the form's submit until both ends are set, in order |
 | `startLabel` | `string` | `Start date` | Names the start half's group |
 | `endLabel` | `string` | `End date` | Names the end half's group |
 | `dayLabel` | `string` | `Day` | Each half's day part |
@@ -134,7 +136,7 @@ system.
 | `ArrowUp`, `ArrowDown` | Step the focused part |
 | `ArrowLeft`, `ArrowRight` | The previous or next part, across the halves and to the button (mirrored in right-to-left text) |
 | `Backspace` | Delete the focused part's last digit; emptying a part clears that end |
-| `Enter`, `Space` on the button | Open the calendar, with focus on the start (else today) |
+| `Enter`, `Space` on the button | Open the calendar, with focus on the start (else the one end set, else today) |
 | `Escape` | Close the calendar, keeping the range as it was, and return focus to the button |
 
 In the calendar, the keys are `calendar`'s: `Enter` or `Space` on a day

@@ -3,6 +3,27 @@
 Gaps and conflicts found while building. Format in
 [tasks/README.md](../tasks/README.md#questions). Newest first.
 
+- 2026-12-13 P3-12: the catalog row for `date-range-picker` names Reka
+  DateRangePicker, no parts, `size`, `invalid` and optional `presets`,
+  but not the presets' shape, how a range is submitted, how the halves
+  are named, or how many months show. Chose: Reka's field, trigger and
+  root for the typed range, our `PopoverContent` holding one month built
+  from Reka's `RangeCalendar` parts with `calendar`'s day look (our
+  `calendar` is single-date and out of scope); `presets` as `{ label,
+  value }[]`, shown as ghost buttons in a group named by `presetsLabel`,
+  the current one `aria-pressed`; each half a group named by
+  `startLabel` (`Start date`) and `endLabel` (`End date`) holding
+  `dayLabel`, `monthLabel` and `yearLabel` parts, an `aria-hidden` dash
+  between; the calendar emits only a complete range and closes; `name`
+  submits one `YYYY-MM-DD/YYYY-MM-DD` value (an ISO 8601 interval of
+  Gregorian days), empty until both ends are set, so `required` blocks a
+  half range; a typed range is invalid when an end is outside the
+  limits, a day in it is disabled, or it ends before it starts. Proposal:
+  a shared range calendar if a third date item needs one. Why: text
+  enters by prop, a half range isn't a value anyone chose, and one
+  standard value keeps `required` simple. Decided by the agent
+  (delegated).
+
 - 2026-12-13 P3-11: the catalog row for `date-picker` names Reka
   DatePicker, `popover` and `calendar`, no parts, `size` and `invalid`,
   but not the props, the segment names, what choosing the chosen day does
