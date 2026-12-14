@@ -1375,3 +1375,22 @@ Gaps and conflicts found while building. Format in
   line test now measures against the drop zone's edge, since "Choose
   files" sits centred in the zone. Why: every rejection carries a reason,
   as the catalog asks, and nothing dropped is lost silently.
+
+- 2026-12-14 P3-13: the catalog says `command`'s Dialog part "opens the
+  palette in a `dialog`", but `DialogContent` pads its body (`p-6`) and
+  has no prop to turn that off, so the palette would sit as a card inside
+  a padded dialog. Chose: `CommandDialog` uses `Dialog` and
+  `DialogContent` with `show-close` off and the body's padding removed by
+  `*:p-0` on the content, which leans on the body being the content's
+  only direct child. Why: it reuses the dialog's own fixes (description,
+  exit layer, focus) instead of copying Reka's Dialog parts. Proposal: a
+  `DialogContent` prop for an unpadded body. Also: a listbox may hold only
+  options and groups, so while nothing shows, `CommandList` drops its
+  `listbox` role and the empty message sits in a plain element. Decided
+  by the agent (delegated).
+  Review round 1: the highlighted item used `muted`, as `combobox` and
+  `dropdown-menu` do, but in dark mode `muted` and `surface-raised` are
+  both neutral-800, so the highlight vanished. Chose: `muted-hover` for
+  the command item only. Why: a token change is outside this task; the
+  same gap in `combobox` and `dropdown-menu` is a ticket. Proposal: a dark
+  `muted` that differs from `surface-raised`.

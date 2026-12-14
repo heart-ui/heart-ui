@@ -44,6 +44,7 @@ describe('registry:build', () => {
         'chart-card',
         'checkbox',
         'combobox',
+        'command',
         'confirm-dialog',
         'context-menu',
         'dashboard',
