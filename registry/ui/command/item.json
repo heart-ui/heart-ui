@@ -1,0 +1,20 @@
+{
+  "name": "command",
+  "type": "registry:ui",
+  "title": "Command",
+  "description": "A search field over a list of actions, in the page or in a dialog: type to narrow the list, move with the arrow keys and run one with Enter or a click; groups with headings, disabled items, an empty message, and filtering a caller can turn off to load results.",
+  "dependencies": ["reka-ui@2.11.0", "class-variance-authority@0.7.1"],
+  "registryDependencies": ["utils", "icon", "dialog"],
+  "files": [
+    "Command.vue",
+    "CommandDialog.vue",
+    "CommandInput.vue",
+    "CommandList.vue",
+    "CommandItem.vue",
+    "CommandGroup.vue",
+    "CommandEmpty.vue",
+    "command.variants.ts",
+    "index.ts"
+  ],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

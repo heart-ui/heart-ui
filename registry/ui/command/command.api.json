@@ -1,0 +1,170 @@
+{
+  "name": "command",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "Command",
+      "props": [
+        {
+          "name": "filter",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Hides items whose text doesn't contain the typed text; `false` for a list the caller loads."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "CommandDialog",
+      "props": [
+        {
+          "name": "filter",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Hides items whose text doesn't contain the typed text; `false` for a list the caller loads."
+        },
+        {
+          "name": "size",
+          "type": "'md' | 'sm' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "titleLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Command palette'",
+          "description": "The dialog's accessible name, heard by screen readers only."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:open",
+          "payload": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "CommandEmpty",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "CommandGroup",
+      "props": [
+        {
+          "name": "heading",
+          "type": "string",
+          "required": false,
+          "description": "Shown above the items, and names the group."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "CommandInput",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Shown while the field is empty."
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Search'",
+          "description": "The field's accessible name."
+        },
+        {
+          "name": "modelValue",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "string"
+        }
+      ]
+    },
+    {
+      "name": "CommandItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Unique in the palette; passed back in `select`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "CommandSelectEvent"
+        }
+      ]
+    },
+    {
+      "name": "CommandList",
+      "props": [
+        {
+          "name": "listLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Commands'",
+          "description": "The list's accessible name."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

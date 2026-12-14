@@ -95,3 +95,4 @@
 - 2026-12-13 update knowledge/gotchas/test-harness.md — fixed visual clock, axe after a mode switch (P3-10)
 - 2026-12-13 update knowledge/gotchas/registry-items.md — Reka DatePicker and DateField traps (P3-11)
 - 2026-12-14 update knowledge/gotchas/registry-items.md — Reka DateRangePicker and RangeCalendar traps (P3-12)
+- 2026-12-14 update knowledge/gotchas/registry-items.md — Reka Listbox traps (P3-13)

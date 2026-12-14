@@ -76,8 +76,10 @@ dialog element.
 ## Tokens
 
 None of its own. The box is `surface-raised` with a `border`, `rounded-lg`
-and `shadow-md` (in a dialog, the dialog's surface instead); the field row
-has a bottom `border`; the highlighted item is `muted`; group headings and
+and `shadow-md`, with the focus ring around it while the field has focus
+(in a dialog, the dialog's surface and no ring); the field row has a bottom
+`border`; the highlighted item is `muted-hover` (`muted` matches
+`surface-raised` in dark mode); group headings and
 the empty message are `muted-foreground`; a disabled item is
 `disabled-foreground`.
 
