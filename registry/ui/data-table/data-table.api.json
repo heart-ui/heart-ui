@@ -1,0 +1,208 @@
+{
+  "name": "data-table",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "DataTable",
+      "props": [
+        {
+          "name": "data",
+          "type": "TData[]",
+          "required": true,
+          "description": "The rows. With `manual`, the current page, already sorted."
+        },
+        {
+          "name": "columns",
+          "type": "DataTableColumn<TData>[]",
+          "required": true,
+          "description": "The columns, in order."
+        },
+        {
+          "name": "rowKey",
+          "type": "((row: TData) => Key)",
+          "required": false,
+          "description": "Each row's key, kept in `selected`. Unset, the row's `id` field."
+        },
+        {
+          "name": "manual",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The caller sorts and pages: `data` is shown as given."
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": false,
+          "description": "With `manual`, how many rows all pages hold."
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "description": "Rows per page. Unset, every row is on one page."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Adds a first column of checkboxes."
+        },
+        {
+          "name": "size",
+          "type": "'md' | 'sm' | 'lg'",
+          "required": false,
+          "default": "'md'",
+          "description": "Row density, as `table`'s `size`."
+        },
+        {
+          "name": "selectAllLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Select all rows on this page'",
+          "description": "The header checkbox's accessible name."
+        },
+        {
+          "name": "selectRowLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Select row'",
+          "description": "Each row checkbox's accessible name, followed by the row's header cell."
+        },
+        {
+          "name": "selected",
+          "type": "Key[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "sorting",
+          "type": "DataTableSorting",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "columnVisibility",
+          "type": "Record<string, boolean>",
+          "required": false,
+          "default": "{}"
+        }
+      ],
+      "slots": [
+        {
+          "name": "caption"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "footer"
+        },
+        {
+          "name": "empty"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:columnVisibility",
+          "payload": "Record<string, boolean>"
+        },
+        {
+          "name": "update:page",
+          "payload": "number"
+        },
+        {
+          "name": "update:selected",
+          "payload": "Key[]"
+        },
+        {
+          "name": "update:sorting",
+          "payload": "DataTableSorting"
+        }
+      ]
+    },
+    {
+      "name": "DataTableColumnHeader",
+      "props": [
+        {
+          "name": "column",
+          "type": "DataTableColumnApi<TData>",
+          "required": true,
+          "description": "The TanStack column it heads."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The column's name."
+        }
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "DataTablePagination",
+      "props": [
+        {
+          "name": "navLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Pagination'",
+          "description": "The landmark's accessible name."
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Previous page'"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Next page'"
+        },
+        {
+          "name": "pageLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Page {page}'",
+          "description": "Each page button's accessible name; every `{page}` becomes its number."
+        }
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "DataTableToolbar",
+      "props": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "DataTableViewOptions",
+      "props": [
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Columns'",
+          "description": "The menu button's visible text."
+        }
+      ],
+      "slots": [],
+      "events": []
+    }
+  ]
+}

@@ -55,7 +55,7 @@
       "props": [
         {
           "name": "scope",
-          "type": "'col' | 'row' | 'colgroup' | 'rowgroup'",
+          "type": "'row' | 'col' | 'colgroup' | 'rowgroup'",
           "required": false,
           "description": "`row` makes the cell a row header, such as a record's id in the first column; `col` inside `TableHeader`."
         }

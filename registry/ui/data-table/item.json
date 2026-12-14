@@ -1,0 +1,26 @@
+{
+  "name": "data-table",
+  "type": "registry:ui",
+  "title": "Data table",
+  "description": "Rows of records people sort by a column, select with checkboxes, page through and choose columns for, on the client or with a server that sorts and pages (manual), built on table with TanStack Table.",
+  "dependencies": ["@tanstack/vue-table@9.3.1"],
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "table",
+    "checkbox",
+    "button",
+    "pagination",
+    "dropdown-menu"
+  ],
+  "files": [
+    "DataTable.vue",
+    "DataTableToolbar.vue",
+    "DataTableColumnHeader.vue",
+    "DataTablePagination.vue",
+    "DataTableViewOptions.vue",
+    "data-table.ts",
+    "index.ts"
+  ],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

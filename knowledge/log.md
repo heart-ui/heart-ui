@@ -96,3 +96,4 @@
 - 2026-12-13 update knowledge/gotchas/registry-items.md — Reka DatePicker and DateField traps (P3-11)
 - 2026-12-14 update knowledge/gotchas/registry-items.md — Reka DateRangePicker and RangeCalendar traps (P3-12)
 - 2026-12-14 update knowledge/gotchas/registry-items.md — Reka Listbox traps (P3-13)
+- 2026-12-14 update knowledge/gotchas/registry-build.md — TanStack Table v9 and API snapshot union order (P3-14)

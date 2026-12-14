@@ -22,7 +22,7 @@ Recipe C. Specs: [components/index.md](../docs/components/index.md#tier-3-phase-
 | P3-11 | `date-picker` | P3-10 | review |
 | P3-12 | `date-range-picker` | P3-10 | review |
 | P3-13 | `command` | P2-56 | review |
-| P3-14 | `data-table` | P2-56 | todo |
+| P3-14 | `data-table` | P2-56 | review |
 | P3-15 | `chart` | P2-56 | todo |
 
 Extra acceptance for specific items:
