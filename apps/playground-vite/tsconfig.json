@@ -14,6 +14,8 @@
     "src/**/*.vue",
     "../gallery-rules.ts",
     "test/**/*.ts",
-    "../../registry/**/*.test.ts"
+    "../../registry/**/*.test.ts",
+    "../../packages/chart-echarts/src/**/*.ts",
+    "../../packages/chart-echarts/test/**/*.ts"
   ]
 }

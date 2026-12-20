@@ -99,3 +99,5 @@
 - 2026-12-14 update knowledge/gotchas/registry-build.md — TanStack Table v9 and API snapshot union order (P3-14)
 - 2026-12-20 update knowledge/gotchas/registry-items.md — Unovis traps (P3-15)
 - 2026-12-20 update knowledge/gotchas/test-harness.md — blank SVG in full-page captures (P3-15)
+- 2026-12-20 update knowledge/gotchas/registry-items.md — ECharts traps (P3-16)
+- 2026-12-20 update knowledge/gotchas/test-harness.md — package browser tests: dependency reload, pnpm --filter on a missing script (P3-16)

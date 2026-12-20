@@ -1,8 +1,42 @@
 {
   "name": "@heart-ui/chart-echarts",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.0",
   "private": true,
-  "description": "ECharts engine for Heart UI charts. Stub until Phase 3.",
+  "description": "ECharts engine for Heart UI charts: an adapter for the chart component's adapter prop.",
   "license": "MIT",
-  "type": "module"
+  "homepage": "https://heart.tammai.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heart-ui/heart-ui.git",
+    "directory": "packages/chart-echarts"
+  },
+  "bugs": "https://github.com/heart-ui/heart-ui/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "prepare": "tsdown",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5.0"
+  },
+  "dependencies": {
+    "echarts": "6.1.0"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "5.1.0",
+    "playwright": "1.65.0",
+    "tsdown": "0.23.7",
+    "vitest": "5.1.0",
+    "vue": "3.5.45"
+  }
 }
