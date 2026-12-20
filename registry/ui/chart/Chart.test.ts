@@ -92,14 +92,17 @@ const plot = () => document.querySelector<HTMLElement>('[data-slot="chart-plot"]
 const tooltipFrame = () =>
   document.querySelector<HTMLElement>('[data-slot="chart-tooltip"]')!.parentElement!
 
-// Points at the first row's x position, inside the plot.
+// Points at the first row's x position, inside the plot. That row sits on the plot's left
+// edge, where a pointer a fraction of a unit outside shows no tooltip, and a label's centre
+// moves with the font: aim at the tick's line, a step inward.
 async function pointAtPlot() {
   const svg = plot().querySelector('svg')!
   const box = svg.getBoundingClientRect()
-  const tick = byClass(Axis.selectors.tick)[0]!.getBoundingClientRect()
+  const tick = byClass(Axis.selectors.tick)[0]!
+  const line = (tick.querySelector('line') ?? tick).getBoundingClientRect()
   await userEvent.hover(svg, {
     position: {
-      x: Math.round(tick.left + tick.width / 2 - box.left),
+      x: Math.ceil(line.left + line.width / 2 - box.left) + 2,
       y: Math.round(box.height / 2),
     },
   })
