@@ -21,6 +21,9 @@ const primary500 = (theme: string) => {
 }
 
 const datedDemos = new Set(['calendar'])
+// Charts draw after mount and animate by timer, which `animations: 'disabled'` doesn't stop;
+// reduced motion sets their duration to zero.
+const chartDemos = new Set(['chart', 'chart-card'])
 
 for (const { kind, name } of demoFiles()) {
   for (const state of demoStates(kind, name)) {
@@ -34,6 +37,7 @@ for (const { kind, name } of demoFiles()) {
             // its baseline from day to day. Only those get the fixed clock: it shifts when a
             // dialog's field takes focus, so other demos keep the real one.
             if (datedDemos.has(name)) await page.clock.setFixedTime(new Date('2026-12-14T10:00:00'))
+            if (chartDemos.has(name)) await page.emulateMedia({ reducedMotion: 'reduce' })
             const response = await page.goto(
               `/demo/${name}?theme=${theme}&mode=${mode}&state=${state}`,
             )
@@ -49,6 +53,12 @@ for (const { kind, name } of demoFiles()) {
                 (image) =>
                   image.complete &&
                   (image.naturalWidth === 0) === (getComputedStyle(image).display === 'none'),
+              ),
+            )
+            // Every chart shown has drawn its axes or slices.
+            await page.waitForFunction(() =>
+              [...document.querySelectorAll('[data-slot="chart-plot"]')].every(
+                (plot) => plot.querySelectorAll('svg path').length > 2,
               ),
             )
             if (kind !== 'ui') {
@@ -78,6 +88,12 @@ for (const { kind, name } of demoFiles()) {
               return [resolve('var(--h-raw-primary-500)'), resolve(value)]
             }, primary500(theme))
             expect(shown, theme).toBe(expected)
+            // Under parallel load, a full-page capture that reaches past the viewport sometimes
+            // paints a chart's SVG blank. A viewport as tall as the page keeps it in view.
+            if ((await page.locator('[data-slot="chart-plot"]').count()) > 0) {
+              const height = await page.evaluate(() => document.documentElement.scrollHeight)
+              if (height > 800) await page.setViewportSize({ width, height })
+            }
             await expect(page).toHaveScreenshot(
               baselineName({ kind, name, state, theme, mode, width }),
               { fullPage: true, animations: 'disabled' },

@@ -41,6 +41,7 @@ describe('registry:build', () => {
         'button',
         'calendar',
         'card',
+        'chart',
         'chart-card',
         'checkbox',
         'combobox',

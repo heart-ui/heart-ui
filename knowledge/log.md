@@ -97,3 +97,5 @@
 - 2026-12-14 update knowledge/gotchas/registry-items.md — Reka DateRangePicker and RangeCalendar traps (P3-12)
 - 2026-12-14 update knowledge/gotchas/registry-items.md — Reka Listbox traps (P3-13)
 - 2026-12-14 update knowledge/gotchas/registry-build.md — TanStack Table v9 and API snapshot union order (P3-14)
+- 2026-12-20 update knowledge/gotchas/registry-items.md — Unovis traps (P3-15)
+- 2026-12-20 update knowledge/gotchas/test-harness.md — blank SVG in full-page captures (P3-15)
