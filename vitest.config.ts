@@ -16,7 +16,13 @@ export default defineConfig({
       // Kept inside the docs app so their imports resolve VitePress, which only apps/docs depends on.
       'apps/docs/test/**/*.test.ts',
     ],
-    // Seeded regressions run every heavy script in a sandbox: `pnpm test:harness`.
-    exclude: ['tests/harness.test.ts', 'tests/cli-e2e.test.ts', '**/node_modules/**'],
+    // Seeded regressions run every heavy script in a sandbox: `pnpm test:harness`. A package's
+    // browser tests run in its own browser config, from `test:browser`.
+    exclude: [
+      'tests/harness.test.ts',
+      'tests/cli-e2e.test.ts',
+      'packages/*/test/**/*.browser.test.ts',
+      '**/node_modules/**',
+    ],
   },
 })

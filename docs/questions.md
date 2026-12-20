@@ -1449,3 +1449,18 @@ Gaps and conflicts found while building. Format in
   the marks take no `class`, against the rule that every component
   accepts one. Proposal: a line in conventions.md for parts that only
   configure their parent. Decided by the agent (delegated).
+
+- 2026-12-20 P3-16: the task names the package and the docs page but not
+  how the package reaches the adapter contract, where the guide lives, or
+  how "the demos render through either adapter" is tested. Chose: the
+  package repeats `ChartRenderProps` by shape (`src/types.ts`), since the
+  chart item is copied into each project at a path the package can't
+  import; a type-checked test assigns the package's adapter to the item's
+  `ChartAdapter`, so the two can't drift apart unnoticed. The guide is
+  `docs/chart-adapters.md`, published at `/guide/chart-adapters`. The
+  package's browser tests render the registry's own `chart` and
+  `chart-card` demos unchanged, with its Vite config resolving the chart's
+  default adapter module to the ECharts adapter, and they run as a project
+  of `pnpm test:browser`. ECharts parses colors itself, so the adapter
+  reads each token's computed value and converts it to `rgb()` through a
+  canvas, and reads them again when `html`'s attributes change.

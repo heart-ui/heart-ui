@@ -2,7 +2,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { registryDir } from '../apps/demo-files.ts'
-import { docsItems, escapeHtml, markdownTitle } from '../apps/docs/scripts/items.ts'
+import {
+  docsItems,
+  escapeHtml,
+  guides as siteGuides,
+  markdownTitle,
+  sitePages,
+} from '../apps/docs/scripts/items.ts'
 import {
   type ApiComponent,
   componentExports,
@@ -839,5 +845,32 @@ describe('P2-54 guides', () => {
     ]) {
       expect(agents, path).toContain(`\`${path}\``)
     }
+  })
+})
+
+describe('P3-16 adapter guide', () => {
+  const read = (path: string) => readFileSync(join(import.meta.dirname, '..', path), 'utf8')
+  const guide = () => read('docs/chart-adapters.md')
+
+  it('P3-16 AC-009 is a site guide at /guide/chart-adapters', () => {
+    expect(siteGuides).toContain('chart-adapters')
+    expect(sitePages()).toContainEqual({
+      source: 'docs/chart-adapters.md',
+      file: 'guide/chart-adapters.md',
+      url: '/guide/chart-adapters',
+    })
+    expect(markdownTitle(guide())).toBe('Writing a chart adapter')
+  })
+
+  it('P3-16 AC-009 names every ChartRenderProps field, both adapters and the adapter prop', () => {
+    const text = guide()
+    const fields = /export interface ChartRenderProps \{([\s\S]+?)\n\}/.exec(
+      read('registry/ui/chart/chart.ts'),
+    )![1]!
+    const names = [...fields.matchAll(/^\s+(\w+)[?]?:/gm)].map((match) => match[1]!)
+    expect(names.length).toBeGreaterThan(5)
+    for (const name of names) expect(text, name).toContain(`\`${name}\``)
+    for (const word of ['unovisAdapter', 'echartsAdapter', '@heart-ui/chart-echarts', ':adapter='])
+      expect(text, word).toContain(word)
   })
 })

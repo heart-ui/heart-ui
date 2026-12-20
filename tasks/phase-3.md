@@ -40,7 +40,7 @@ Extra acceptance for specific items:
 
 ### P3-16 ECharts adapter
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P3-15
 - Deliver: `packages/chart-echarts` implementing `ChartAdapter`, plus a
