@@ -1,0 +1,126 @@
+{
+  "name": "chart",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "ChartArea",
+      "props": [
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "required": true,
+          "description": "One area per series, stacked."
+        }
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "ChartBar",
+      "props": [
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "required": true,
+          "description": "One bar per row and series."
+        },
+        {
+          "name": "stacked",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Stacks the series in one bar per row, instead of side by side."
+        }
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "ChartContainer",
+      "props": [
+        {
+          "name": "data",
+          "type": "ChartDatum[]",
+          "required": true,
+          "description": "The rows."
+        },
+        {
+          "name": "index",
+          "type": "string",
+          "required": true,
+          "description": "The field that labels each row: the x axis, or a donut's slices."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Names the chart for screen readers, as a title would."
+        },
+        {
+          "name": "indexFormat",
+          "type": "((value: ChartValue) => string)",
+          "required": false,
+          "description": "Formats a row's label. Unset, `String(value)`."
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Formats a value. Unset, the browser's number format."
+        },
+        {
+          "name": "adapter",
+          "type": "ChartAdapter",
+          "required": false,
+          "default": "unovisAdapter",
+          "description": "The engine that draws the marks."
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "description": "The marks, then `ChartTooltip` and `ChartLegend`."
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "ChartDonut",
+      "props": [
+        {
+          "name": "series",
+          "type": "ChartSeries",
+          "required": true,
+          "description": "The field each slice's size comes from."
+        }
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "ChartLegend",
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "ChartLine",
+      "props": [
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "required": true,
+          "description": "One line per series."
+        }
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "ChartTooltip",
+      "props": [],
+      "slots": [],
+      "events": []
+    }
+  ]
+}

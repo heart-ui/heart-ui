@@ -10,7 +10,7 @@ for a trend or a share people read at a glance. Use `table` or
 ```vue
 <ChartContainer :data="revenue" index="month" label="Revenue and costs by month">
   <ChartBar :series="[{ key: 'revenue', label: 'Revenue' }]" />
-  <ChartLine :series="[{ key: 'costs', label: 'Costs' }]" />
+  <ChartLine :series="[{ key: 'costs', label: 'Costs', color: 4 }]" />
   <ChartTooltip />
   <ChartLegend />
 </ChartContainer>
@@ -25,6 +25,12 @@ card, put the chart in `chart-card`'s default slot.
 A series takes `chart-1`, `chart-2` and so on, in the order it appears
 across the container's marks. A 7th series wraps to `chart-1`. Set
 `color: 1` to `6` to pin one. Donut slices take the colors by row.
+Neighbouring colors may differ by hue alone, and the six aren't distinct
+in every preset (in `graphite`, `chart-1` and `chart-6` match). So pin a
+line drawn over bars to a color apart from theirs, as above.
+
+With no rows the chart draws empty axes. Show an empty state instead, as
+`chart-card`'s `empty` does.
 
 The chart is drawn by `adapter`, which defaults to `unovisAdapter`. An
 adapter is `{ name, component }`. Its component takes `ChartRenderProps`:
@@ -54,8 +60,9 @@ engines ship as separate packages.
 | `ChartArea` | `series` | `ChartSeries[]` | none | One area per series, stacked; required |
 | `ChartDonut` | `series` | `ChartSeries` | none | The field each slice's size comes from; required |
 
-Every part takes `class`, merged last. `ChartContainer` renders a `figure`
-and puts `class` and other attributes on it. The plot is as wide as the
+`ChartContainer`, `ChartTooltip` and `ChartLegend` take `class`, merged
+last. The marks render no element, so they take none. `ChartContainer`
+renders a `figure` and puts `class` and other attributes on it. The plot is as wide as the
 figure and keeps a 16:9 ratio. `ChartLegend` renders a `ul` where it is
 placed in the container. `ChartTooltip`'s `class` goes on the tooltip's
 content. The marks and `ChartTooltip` render nothing themselves: they add
@@ -78,9 +85,11 @@ None.
 | --- | --- | --- |
 | `chart-1` to `chart-6` | none | Series and slice colors, in order |
 | `muted-foreground` | none | Axis labels |
-| `border` | none | Grid and axis lines |
-| `surface-raised`, `foreground` | none | The tooltip's surface and text |
-| `font-sans` | none | Every text in the plot |
+| `muted-hover` | none | Grid and axis lines. `border` would match a card's fill in dark mode |
+| `surface-raised`, `foreground`, `border`, `radius-md`, `shadow-md` | none | The tooltip's frame and text, as a popover's |
+| `gap-sm`, `control-px-sm` | none | The tooltip's padding |
+| `font-sans`, `text-xs`, `text-sm` | none | Text in the plot, and axis label sizes |
+| `duration-normal`, `duration-fast` | none | How long marks take to draw and the tooltip to fade. Both are zero under reduced motion |
 
 ## States
 
@@ -99,6 +108,8 @@ colors wrap); new data; light and dark; 375 px in `chart-card`; RTL.
 - `ChartContainer` is a `figure` named by `label`. The drawn plot is hidden
   from screen readers. A visually hidden table lists each row's label and
   every series' formatted value (for a donut, each slice and its value).
+- On a right-to-left page the plot still reads left to right, as its
+  axes do. The legend, table and tooltip text follow the page.
 - The tooltip follows the pointer only. Keyboard and screen reader users
   read the values from the table.
 - Color alone tells series apart in the plot. Add a `ChartLegend`

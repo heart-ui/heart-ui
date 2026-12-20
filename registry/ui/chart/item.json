@@ -1,0 +1,22 @@
+{
+  "name": "chart",
+  "type": "registry:ui",
+  "title": "Chart",
+  "description": "Line, bar, area and donut charts of a few series in the theme's chart colors, with a tooltip, a legend and a table for screen readers, drawn by Unovis through a swappable adapter.",
+  "dependencies": ["@unovis/ts@1.9.0", "@unovis/vue@1.9.0"],
+  "registryDependencies": ["utils"],
+  "files": [
+    "ChartContainer.vue",
+    "ChartLine.vue",
+    "ChartBar.vue",
+    "ChartArea.vue",
+    "ChartDonut.vue",
+    "ChartTooltip.vue",
+    "ChartLegend.vue",
+    "ChartUnovis.vue",
+    "chart.ts",
+    "chart-unovis.ts",
+    "index.ts"
+  ],
+  "meta": { "version": "0.1.0", "tier": 3 }
+}

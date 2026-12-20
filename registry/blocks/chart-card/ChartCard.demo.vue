@@ -9,15 +9,7 @@ import {
   SidebarItem,
   SidebarTrigger,
 } from '@/components/ui/sidebar'
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+import { ChartBar, ChartContainer, ChartTooltip } from '@/components/ui/chart'
 import { Icon } from '@/lib/icon'
 import DemoStates from '../_fixtures/DemoStates.vue'
 import type { DemoState } from '../_fixtures/demo-state'
@@ -26,11 +18,11 @@ import { AppShell } from '../../layouts/app-shell'
 import { Dashboard } from '../../layouts/dashboard'
 import { ChartCard } from '.'
 
-// Fixed locale, so the screenshots never change between machines. Whole euros fit a 375 px card.
+// Fixed locale, so the screenshots never change between machines. Compact euros fit a 375 px card.
 const euros = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'EUR',
-  maximumFractionDigits: 0,
+  notation: 'compact',
 })
 const revenue = [
   ['January', 3812000],
@@ -47,9 +39,10 @@ const revenue = [
   ['December', 5902300],
 ] as const
 
-// Until the chart component exists, a table of the values stands in for the chart.
 const months = (state: DemoState) =>
-  state === 'empty' ? [] : state === 'long' ? revenue : revenue.slice(6)
+  (state === 'empty' ? [] : state === 'long' ? revenue : revenue.slice(6)).map(
+    ([month, cents]) => ({ month, revenue: cents / 100 }),
+  )
 const titles: Partial<Record<DemoState, { title: string; description: string }>> = {
   long: {
     title: 'Revenue from every workspace across all regions and currencies this financial year',
@@ -105,23 +98,17 @@ const retried = ref(0)
                 Export
               </Button>
             </template>
-            <Table v-if="months(state as DemoState).length">
-              <TableCaption>Revenue by month</TableCaption>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Month</TableHead>
-                  <TableHead class="text-end">Revenue</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow v-for="[month, cents] in months(state as DemoState)" :key="month">
-                  <TableHead scope="row">{{ month }}</TableHead>
-                  <TableCell class="text-end tabular-nums">{{
-                    euros.format(cents / 100)
-                  }}</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+            <ChartContainer
+              v-if="months(state as DemoState).length"
+              :data="months(state as DemoState)"
+              index="month"
+              label="Revenue by month, in euros"
+              :index-format="(value) => String(value).slice(0, 3)"
+              :value-format="euros.format"
+            >
+              <ChartBar :series="[{ key: 'revenue', label: 'Revenue' }]" />
+              <ChartTooltip />
+            </ChartContainer>
             <template #emptyActions>
               <Button variant="outline">New quote</Button>
             </template>

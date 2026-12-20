@@ -44,8 +44,8 @@ interface ChartCardProps {
 // in the empty state.
 ```
 
-Until the `chart` component exists, the default slot takes whatever
-stands in for the chart, such as a table of its values.
+The default slot takes the chart: a `chart` (`ChartContainer` and its
+marks), named by its own `label`.
 
 ## States
 
@@ -86,25 +86,17 @@ back its words.
 
 ```vue
 <ChartCard title="Revenue" description="Last 2 months, in euros">
-  <Table>
-    <TableCaption>Revenue by month</TableCaption>
-    <TableHeader>
-      <TableRow>
-        <TableHead>Month</TableHead>
-        <TableHead class="text-end">Revenue</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      <TableRow>
-        <TableHead scope="row">November</TableHead>
-        <TableCell class="text-end tabular-nums">€53,849</TableCell>
-      </TableRow>
-      <TableRow>
-        <TableHead scope="row">December</TableHead>
-        <TableCell class="text-end tabular-nums">€59,023</TableCell>
-      </TableRow>
-    </TableBody>
-  </Table>
+  <ChartContainer
+    :data="[
+      { month: 'November', revenue: 53849 },
+      { month: 'December', revenue: 59023 },
+    ]"
+    index="month"
+    label="Revenue by month, in euros"
+  >
+    <ChartBar :series="[{ key: 'revenue', label: 'Revenue' }]" />
+    <ChartTooltip />
+  </ChartContainer>
 </ChartCard>
 ```
 

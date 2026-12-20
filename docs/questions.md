@@ -1428,3 +1428,24 @@ Gaps and conflicts found while building. Format in
   neutral-200) disappears. Accepted; the spec says so. Proposal: a named
   "selected item" fill in tokens.md that differs from `background`, every
   `muted` step and, in light mode, `border`.
+
+- 2026-12-20 P3-15: the task asks for a `ChartAdapter` interface but not
+  its shape, and Unovis documents no SSR or accessibility support. Chose:
+  an adapter is `{ name, component }`, a Vue component taking
+  `ChartRenderProps` (data, index, marks with each series' color as a
+  number from 1 to 6, the tooltip, the two formats). The container draws
+  the plot and a visually hidden table of the values only after mount, a
+  `figure` named by `label` with the plot `aria-hidden`. Why: a component
+  fits Unovis's Vue parts and an ECharts adapter alike, and a color
+  number suits a canvas engine that resolves the token itself. Unovis
+  draws into the DOM, and the marks register after the container renders.
+  Also: Unovis's own CSS variables (axes, grid, tooltip, crosshair,
+  donut) are set from tokens in an inline `style` on the adapter's root,
+  for both `--vis-*` and `--vis-dark-*`, since it also reads
+  `html[data-theme="dark"]`. Conventions allow no `<style>` block or
+  arbitrary property here, and every value is a token variable (`--h-*`,
+  or Tailwind's `--text-xs` and `--text-sm` for the type scale). And: the
+  marks and `ChartTooltip` render no element (`render: () => null`), so
+  the marks take no `class`, against the rule that every component
+  accepts one. Proposal: a line in conventions.md for parts that only
+  configure their parent. Decided by the agent (delegated).
