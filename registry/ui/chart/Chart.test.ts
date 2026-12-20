@@ -762,6 +762,23 @@ describe('Chart', () => {
       expect(clips).toEqual([])
     })
 
+    it('keeps the screen-reader table inside the figure', async () => {
+      // A table is never shorter than its rows, whatever height it is given.
+      const year = Array.from({ length: 12 }, (_, at) => ({
+        month: `M${at}`,
+        revenue: at,
+        costs: at,
+      }))
+      const { root } = mount(
+        () => [h(ChartBar, { series: [revenue] }), h(ChartLine, { series: [costs] })],
+        { data: year, style: { width: '15%' } },
+      )
+      await drawn()
+      const figure = root.querySelector('figure')!
+      expect(figure.scrollHeight).toBe(figure.clientHeight)
+      expect(figure.scrollWidth).toBe(figure.clientWidth)
+    })
+
     it('redraws new data without drawing a new chart', async () => {
       const { data } = mount(() => [h(ChartBar, { series: [revenue] })])
       await drawn()

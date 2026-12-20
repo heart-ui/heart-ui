@@ -148,20 +148,26 @@ const cell = (row: ChartDatum, key: string) => {
       <component :is="props.adapter.component" v-if="mounted" v-bind="renderProps" />
     </div>
     <slot />
-    <table v-if="mounted" data-slot="chart-table" class="sr-only table-fixed">
-      <thead>
-        <tr>
-          <td />
-          <!-- By position: two series may draw the same field. -->
-          <th v-for="(series, at) in tableSeries" :key="at" scope="col">{{ series.label }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="(row, at) in props.data" :key="at">
-          <th scope="row">{{ indexFormat(row[props.index]) }}</th>
-          <td v-for="(series, column) in tableSeries" :key="column">{{ cell(row, series.key) }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- A table is never shorter than its rows, so sr-only on the table alone still overflows
+      the figure; the box clips it. -->
+    <div v-if="mounted" class="sr-only">
+      <table data-slot="chart-table" class="sr-only table-fixed">
+        <thead>
+          <tr>
+            <td />
+            <!-- By position: two series may draw the same field. -->
+            <th v-for="(series, at) in tableSeries" :key="at" scope="col">{{ series.label }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(row, at) in props.data" :key="at">
+            <th scope="row">{{ indexFormat(row[props.index]) }}</th>
+            <td v-for="(series, column) in tableSeries" :key="column">
+              {{ cell(row, series.key) }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </figure>
 </template>
