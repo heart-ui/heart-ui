@@ -56,15 +56,59 @@ export function demoStates(kind: DemoKind, name: string, registry = registryDir)
   return statesFor(kind, item?.meta)
 }
 
-/** A baseline's file name. ui demos have one state, so their names carry none. */
-export function baselineName(at: {
+/** One screenshot of the visual matrix. */
+export type VisualShot = {
   kind: DemoKind
   name: string
   state: string
   theme: string
   mode: 'light' | 'dark'
   width: number
-}) {
+  dir?: 'ltr' | 'rtl'
+}
+
+/**
+ * A baseline's file name. ui demos have one state, so their names carry none; a right-to-left
+ * shot ends in `-rtl`.
+ */
+export function baselineName(at: VisualShot) {
   const state = at.kind === 'ui' ? '' : `-${at.state}`
-  return `${at.kind}-${at.name}${state}-${at.theme}-${at.mode}-${at.width}.png`
+  const dir = at.dir === 'rtl' ? '-rtl' : ''
+  return `${at.kind}-${at.name}${state}-${at.theme}-${at.mode}-${at.width}${dir}.png`
+}
+
+/** The component names in the catalog's Tier 1 table (`docs/components/index.md`). */
+export function tier1Components() {
+  const catalog = readFileSync(join(registryDir, '../docs/components/index.md'), 'utf8')
+  const section = /^## Tier 1\b.*$([\s\S]*?)^## /m.exec(catalog)?.[1] ?? ''
+  return [...section.matchAll(/^\| `([a-z-]+)` \|/gm)].map((match) => match[1]!)
+}
+
+/**
+ * Every shot of the visual matrix. Left to right: each theme, mode, state and width. Right to
+ * left: Tier 1 components and every layout, in the default theme, light, default state, at the
+ * kind's widths. Direction changes arrangement, not color.
+ */
+export function visualShots(registry = registryDir): VisualShot[] {
+  const tier1 = new Set(tier1Components())
+  const shots: VisualShot[] = []
+  for (const { kind, name } of demoFiles(registry)) {
+    for (const state of demoStates(kind, name, registry))
+      for (const theme of visualThemes(kind, registry))
+        for (const mode of ['light', 'dark'] as const)
+          for (const width of visualWidths[kind])
+            shots.push({ kind, name, state, theme, mode, width, dir: 'ltr' })
+    if (kind === 'layouts' || (kind === 'ui' && tier1.has(name)))
+      for (const width of visualWidths[kind])
+        shots.push({
+          kind,
+          name,
+          state: 'default',
+          theme: 'default',
+          mode: 'light',
+          width,
+          dir: 'rtl',
+        })
+  }
+  return shots
 }

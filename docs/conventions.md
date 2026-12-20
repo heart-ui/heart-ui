@@ -97,6 +97,12 @@ named `<Component><Part>.vue`. Blocks and layouts use the same anatomy with
   for keyframes that utilities cannot express, and the rules that apply
   them inside a private `@layer heart-<name>` (`accordion`, `drawer`).
 - Logical properties only: `ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`.
+  `heart-ui/no-physical-direction` rejects physical utilities in `registry/`.
+  It lets a class under `rtl:` or `ltr:` pass, but don't follow direction
+  with those variants: the production build rewrites them (see the registry
+  items gotchas). A Reka root
+  writes `dir="ltr"` unless given a direction: render it `as-child` on an
+  element of ours that writes none, so a part follows the page.
 - SSR-safe: no `window` or `document` at setup time; ids from `useId()`.
 
 ## Definition of done

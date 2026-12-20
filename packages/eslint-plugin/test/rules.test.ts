@@ -1,7 +1,7 @@
 import { RuleTester, type Linter } from 'eslint'
 import ts from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import plugin from '../src/index'
 
 RuleTester.describe = describe
@@ -435,5 +435,99 @@ describe('no-raw-values closing fixes', () => {
       invalid(template('<X :pt="{ root: { class: \'w-[13px]\' } }" />'), 'arbitraryValue'),
       invalid(script("export const c = h('div', { class: { 'bg-red-500': on } })"), 'paletteClass'),
     ],
+  })
+})
+
+describe('no-physical-direction', () => {
+  const rule = plugin.rules['no-physical-direction']!
+  const bad = (base: { code: string; filename: string }) => invalid(base, 'physicalDirection')
+
+  describe('no-physical-direction rejects', () => {
+    tester.run('no-physical-direction', rule, {
+      valid: [],
+      invalid: [
+        bad(template('<div class="pl-4" />')),
+        bad(template('<div class="flex pr-control-px-md" />')),
+        bad(template('<div class="md:ml-2" />')),
+        bad(template('<div class="-mr-1" />')),
+        bad(template('<div class="!pl-2" />')),
+        bad(template('<div class="hover:right-2" />')),
+        bad(template('<div class="absolute left-0 top-0" />')),
+        bad(template('<div class="left-1/2" />')),
+        bad(template('<div class="border-l" />')),
+        bad(template('<div class="border-r-2" />')),
+        bad(template('<div class="rounded-l-md" />')),
+        bad(template('<div class="rounded-tr" />')),
+        bad(template('<div class="text-left" />')),
+        bad(template('<div class="text-right" />')),
+        bad(template('<div class="float-left" />')),
+        bad(template('<div class="clear-right" />')),
+        bad(template('<div class="scroll-ml-2" />')),
+        bad(template('<div class="scroll-pr-4" />')),
+        bad(template("<div :class=\"['pl-4', open && 'mr-2']\" />")),
+        bad(template('<div :class="{ \'pl-4\': open }" />')),
+        bad(template('<Item content-class="ml-2" />')),
+        bad(sfcScript("const classes = cn('ml-2', props.class)")),
+        bad(script("export const variants = cva('pl-4', { variants: { size: { sm: 'pr-2' } } })")),
+        bad(template('<div :class="`flex pl-4 ${size}`" />')),
+        bad(sfcScript("const classes = cn({ 'ml-2': open })")),
+        bad(script("export const c = h(Item, { contentClass: 'ml-2' })")),
+      ].map((test) =>
+        test.code.includes("'pl-4', open && 'mr-2'") || test.code.includes('cva(')
+          ? {
+              ...test,
+              errors: [{ messageId: 'physicalDirection' }, { messageId: 'physicalDirection' }],
+            }
+          : test,
+      ),
+    })
+  })
+
+  describe('no-physical-direction rejects, naming the logical utility', () => {
+    tester.run('no-physical-direction', rule, {
+      valid: [],
+      invalid: (
+        [
+          ['pl-4', 'ps-'],
+          ['md:-mr-1', '-me-'],
+          ['scroll-pr-4', 'scroll-pe-'],
+          ['left-0', 'start-'],
+          ['-right-2', '-end-'],
+          ['border-l-2', 'border-s'],
+          ['rounded-r-md', 'rounded-e'],
+          ['rounded-tl', 'rounded-ss'],
+          ['rounded-br-lg', 'rounded-ee'],
+          ['text-right', 'text-end'],
+          ['float-left', 'float-start'],
+        ] as const
+      ).map(([physical, logical]) => ({
+        ...template(`<div class="${physical}" />`),
+        errors: [{ message: new RegExp(`^${physical} is physical.*the logical ${logical}\\.`) }],
+      })),
+    })
+  })
+
+  describe('no-physical-direction passes', () => {
+    tester.run('no-physical-direction', rule, {
+      valid: [
+        template('<div class="ps-4 pe-2 ms-auto me-1 -ms-1" />'),
+        template('<div class="absolute start-0 end-0 inset-x-0" />'),
+        template('<div class="border-s border-e-2 rounded-s-md rounded-ee rounded-lg" />'),
+        template('<div class="text-start text-end float-start" />'),
+        template('<div class="place-items-center prose p-4 m-2 px-4 mx-auto" />'),
+        template('<div class="rtl:pl-2 ltr:pr-2 rtl:-scale-x-100" />'),
+        template('<Popover side="left" align="end" />'),
+        template('<p>Keep the left and right panes</p>'),
+        sfcScript("// pl-4 in a comment\nconst side = 'left'"),
+        script("export const placement = { side: 'right' }"),
+      ],
+      invalid: [],
+    })
+  })
+
+  it('names the logical utility in its message', () => {
+    const message = rule.meta!.messages!.physicalDirection!
+    expect(message).toMatch(/logical/)
+    expect(message).toContain('{{logical}}')
   })
 })

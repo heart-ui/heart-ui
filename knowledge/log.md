@@ -101,3 +101,4 @@
 - 2026-12-20 update knowledge/gotchas/test-harness.md — blank SVG in full-page captures (P3-15)
 - 2026-12-20 update knowledge/gotchas/registry-items.md — ECharts traps (P3-16)
 - 2026-12-20 update knowledge/gotchas/test-harness.md — package browser tests: dependency reload, pnpm --filter on a missing script (P3-16)
+- 2026-12-20 update knowledge/gotchas/registry-items.md — `:dir="undefined"` drops a caller's dir; Reka direction comes from ConfigProvider (P3-22)

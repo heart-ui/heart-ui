@@ -53,7 +53,8 @@ export function hasNamedColor(value: string) {
     .some((word) => namedColors.has(word))
 }
 
-function splitVariants(token: string) {
+/** A class token split at its top-level colons: the variants, then the utility. */
+export function splitVariants(token: string) {
   const parts: string[] = []
   let depth = 0
   let start = 0

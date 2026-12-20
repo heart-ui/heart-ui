@@ -104,7 +104,7 @@ Extra acceptance for specific items:
 
 ### P3-22 Right-to-left and labels
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P3-01 to P3-15
 - Deliver: the visual matrix gains `dir=rtl` for Tier 1 components and all

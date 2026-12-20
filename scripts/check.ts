@@ -82,7 +82,8 @@ function itemPlan(name: string, temp: () => string): Step[] {
   const hasBrowserTest = kind !== 'lib' && files.some((file) => file.endsWith('.test.ts'))
   const isItem = files.includes('item.json')
   // Block and layout demos run on the shared demo support, so its checks run with them.
-  // Every `_` folder the registry build skips as demo support (scripts/registry-build.ts).
+  // The blocks' and layouts' `_` folders the registry build skips as demo support
+  // (scripts/registry-build.ts); a ui item's fixtures are linted by the full `pnpm lint`.
   const support =
     kind === 'blocks' || kind === 'layouts'
       ? ['blocks', 'layouts'].flatMap((k) =>
