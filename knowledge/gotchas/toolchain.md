@@ -14,3 +14,4 @@ description: TypeScript 7 vs vue-tsc, seeded-error tests, empty tsconfig project
 - **`pnpm --filter <pkg> <script>` exits 0 when the script is missing.** Run `pnpm --dir <path> run <script>` when a missing script must fail.
 - **pnpm keeps warning "Ignored build scripts" in an existing checkout** after `ignoredBuiltDependencies` is set; a fresh install is clean. Check warnings on a fresh copy.
 - **A blank page in a dev server is a stale Vite dependency cache** (two copies of Vue). Restart it with `vite --force`.
+- **Vite 8 doesn't fully minify an ES library build.** In library mode with `formats: ['es']` it mangles names but keeps whitespace and `/* @__PURE__ */` annotations for the app's bundler, whatever `build.minify` says. To measure a bundle as an app ships it (`scripts/size.ts`), set `build.rolldownOptions.output: { minify: true, comments: false }`. And size-limit's `kB` is 1000 B, Brotli by default (`@size-limit/file`).

@@ -1,0 +1,232 @@
+[
+  {
+    "name": "accordion",
+    "path": "dist/size/accordion.js",
+    "limit": "18.9 kB"
+  },
+  {
+    "name": "alert",
+    "path": "dist/size/alert.js",
+    "limit": "18.5 kB"
+  },
+  {
+    "name": "avatar",
+    "path": "dist/size/avatar.js",
+    "limit": "11.4 kB"
+  },
+  {
+    "name": "badge",
+    "path": "dist/size/badge.js",
+    "limit": "18.7 kB"
+  },
+  {
+    "name": "breadcrumb",
+    "path": "dist/size/breadcrumb.js",
+    "limit": "18.5 kB"
+  },
+  {
+    "name": "button",
+    "path": "dist/size/button.js",
+    "limit": "19.3 kB"
+  },
+  {
+    "name": "calendar",
+    "path": "dist/size/calendar.js",
+    "limit": "25.3 kB"
+  },
+  {
+    "name": "card",
+    "path": "dist/size/card.js",
+    "limit": "19.5 kB"
+  },
+  {
+    "name": "chart",
+    "path": "dist/size/chart.js",
+    "limit": "76.0 kB"
+  },
+  {
+    "name": "checkbox",
+    "path": "dist/size/checkbox.js",
+    "limit": "19.9 kB"
+  },
+  {
+    "name": "combobox",
+    "path": "dist/size/combobox.js",
+    "limit": "21.6 kB"
+  },
+  {
+    "name": "command",
+    "path": "dist/size/command.js",
+    "limit": "22.6 kB"
+  },
+  {
+    "name": "context-menu",
+    "path": "dist/size/context-menu.js",
+    "limit": "21.7 kB"
+  },
+  {
+    "name": "data-table",
+    "path": "dist/size/data-table.js",
+    "limit": "38.2 kB"
+  },
+  {
+    "name": "date-picker",
+    "path": "dist/size/date-picker.js",
+    "limit": "26.7 kB"
+  },
+  {
+    "name": "date-range-picker",
+    "path": "dist/size/date-range-picker.js",
+    "limit": "28.2 kB"
+  },
+  {
+    "name": "dialog",
+    "path": "dist/size/dialog.js",
+    "limit": "21.8 kB"
+  },
+  {
+    "name": "drawer",
+    "path": "dist/size/drawer.js",
+    "limit": "22.1 kB"
+  },
+  {
+    "name": "dropdown-menu",
+    "path": "dist/size/dropdown-menu.js",
+    "limit": "20.9 kB"
+  },
+  {
+    "name": "empty-state",
+    "path": "dist/size/empty-state.js",
+    "limit": "19.7 kB"
+  },
+  {
+    "name": "file-upload",
+    "path": "dist/size/file-upload.js",
+    "limit": "21.5 kB"
+  },
+  {
+    "name": "form",
+    "path": "dist/size/form.js",
+    "limit": "26.2 kB"
+  },
+  {
+    "name": "input",
+    "path": "dist/size/input.js",
+    "limit": "20.4 kB"
+  },
+  {
+    "name": "label",
+    "path": "dist/size/label.js",
+    "limit": "11.2 kB"
+  },
+  {
+    "name": "navigation-menu",
+    "path": "dist/size/navigation-menu.js",
+    "limit": "19.6 kB"
+  },
+  {
+    "name": "number-input",
+    "path": "dist/size/number-input.js",
+    "limit": "20.2 kB"
+  },
+  {
+    "name": "pagination",
+    "path": "dist/size/pagination.js",
+    "limit": "19.2 kB"
+  },
+  {
+    "name": "placeholder",
+    "path": "dist/size/placeholder.js",
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "popover",
+    "path": "dist/size/popover.js",
+    "limit": "20.9 kB"
+  },
+  {
+    "name": "progress",
+    "path": "dist/size/progress.js",
+    "limit": "10.2 kB"
+  },
+  {
+    "name": "radio-group",
+    "path": "dist/size/radio-group.js",
+    "limit": "11.7 kB"
+  },
+  {
+    "name": "scroll-area",
+    "path": "dist/size/scroll-area.js",
+    "limit": "11.3 kB"
+  },
+  {
+    "name": "select",
+    "path": "dist/size/select.js",
+    "limit": "21.1 kB"
+  },
+  {
+    "name": "separator",
+    "path": "dist/size/separator.js",
+    "limit": "9.8 kB"
+  },
+  {
+    "name": "sidebar",
+    "path": "dist/size/sidebar.js",
+    "limit": "22.6 kB"
+  },
+  {
+    "name": "skeleton",
+    "path": "dist/size/skeleton.js",
+    "limit": "9.4 kB"
+  },
+  {
+    "name": "slider",
+    "path": "dist/size/slider.js",
+    "limit": "11.5 kB"
+  },
+  {
+    "name": "stepper",
+    "path": "dist/size/stepper.js",
+    "limit": "21.8 kB"
+  },
+  {
+    "name": "switch",
+    "path": "dist/size/switch.js",
+    "limit": "11.1 kB"
+  },
+  {
+    "name": "table",
+    "path": "dist/size/table.js",
+    "limit": "11.4 kB"
+  },
+  {
+    "name": "tabs",
+    "path": "dist/size/tabs.js",
+    "limit": "11.0 kB"
+  },
+  {
+    "name": "tags-input",
+    "path": "dist/size/tags-input.js",
+    "limit": "20.9 kB"
+  },
+  {
+    "name": "textarea",
+    "path": "dist/size/textarea.js",
+    "limit": "11.0 kB"
+  },
+  {
+    "name": "toast",
+    "path": "dist/size/toast.js",
+    "limit": "21.0 kB"
+  },
+  {
+    "name": "tooltip",
+    "path": "dist/size/tooltip.js",
+    "limit": "19.7 kB"
+  },
+  {
+    "name": "tree",
+    "path": "dist/size/tree.js",
+    "limit": "19.6 kB"
+  }
+]

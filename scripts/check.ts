@@ -15,6 +15,7 @@ const steps = [
   'test:browser',
   'test:visual',
   'test:ssr',
+  'size',
   'registry:build',
   'test:cli-e2e',
 ]
@@ -155,6 +156,10 @@ function itemPlan(name: string, temp: () => string): Step[] {
     hasDemo
       ? { name: 'test:ssr', commands: [['pnpm', 'run', 'test:ssr']], env }
       : skip('test:ssr', `${folder} has no demo`),
+    // Budgets cover components: a ui folder with a demo (scripts/size.ts).
+    kind === 'ui' && hasDemo
+      ? { name: 'size', commands: [['node', 'scripts/size.ts', '--item', name]] }
+      : skip('size', `${folder} is not a component; budgets cover registry/ui`),
     {
       // The whole registry: registryDependencies need the other items to validate.
       name: 'registry:build',

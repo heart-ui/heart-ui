@@ -116,7 +116,7 @@ Extra acceptance for specific items:
 
 ### P3-23 Size budgets
 
-- Status: todo
+- Status: review
 - Owner: agent
 - Depends on: P3-01 to P3-15
 - Deliver: `size-limit` config with a budget per component, measured on
