@@ -148,12 +148,20 @@ pull request.
 ## Checks
 
 `pnpm check` runs, in order: `lint`, `typecheck`, `test:unit`,
-`test:browser`, `test:visual`, `test:ssr`, `registry:build`, `test:cli-e2e`. Each is also
-a standalone script. `check:item <name>` filters every step to one item.
+`test:browser`, `test:visual`, `test:ssr`, `size`, `registry:build`, `test:cli-e2e`. Each
+is also a standalone script. `check:item <name>` filters every step to one item.
 CI runs every step of `pnpm check` on each pull request and blocks merge
 on failure: each step is its own job in `.github/workflows/check.yml`, side
 by side, with `test:visual` split into two shards, so a new step goes in
 that workflow's matrix too (`tests/check.test.ts` keeps them equal).
+
+`size` builds each component's demo (a `registry/ui` folder with a demo)
+without Vue and Reka UI and checks its Brotli size against its budget in
+`.size-limit.json`. A budget is the measured size plus 10%.
+`pnpm size:budgets` writes one for each new component and drops those of
+removed ones, leaving the rest; after a change that grows a component on
+purpose, `pnpm size:budgets --item <name>` sets that one again. The pull
+request lists each new budget for approval.
 
 ## Docs site
 

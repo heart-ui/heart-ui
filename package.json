@@ -29,7 +29,9 @@
     "check": "node scripts/check.ts",
     "check:item": "node scripts/check.ts --item",
     "icons": "node scripts/icons.ts",
-    "docs:labels": "node scripts/labels-doc.ts"
+    "docs:labels": "node scripts/labels-doc.ts",
+    "size": "node scripts/size.ts",
+    "size:budgets": "node scripts/size.ts --budgets"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",
@@ -37,6 +39,7 @@
     "@iconify-json/fluent": "1.2.61",
     "@iconify/vue": "5.0.5",
     "@internationalized/date": "3.12.4",
+    "@size-limit/file": "14.3.0",
     "@tanstack/vue-table": "9.3.1",
     "@types/node": "22.20.5",
     "@unovis/ts": "1.9.0",
@@ -51,6 +54,7 @@
     "playwright": "1.65.0",
     "prettier": "3.10.0",
     "reka-ui": "2.11.0",
+    "size-limit": "14.3.0",
     "tailwind-merge": "3.7.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",

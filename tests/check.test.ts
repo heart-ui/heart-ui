@@ -11,6 +11,7 @@ const steps = [
   'test:browser',
   'test:visual',
   'test:ssr',
+  'size',
   'registry:build',
   'test:cli-e2e',
 ]
@@ -108,6 +109,24 @@ describe('check:item', () => {
     )
   })
 
+  it('P3-23 plans size after test:ssr, as its standalone script', () => {
+    const planned = plan().map((entry) => entry.step)
+    expect(planned.indexOf('size')).toBe(planned.indexOf('test:ssr') + 1)
+    expect(plan().find((entry) => entry.step === 'size')!.command).toBe('pnpm run size')
+  })
+
+  it('P3-23 checks the size of one component, and skips items that are not one', () => {
+    const size = (item: string) =>
+      plan('--item', item).find((entry) => entry.step === 'size')!.command
+    expect(size('placeholder')).toBe('node scripts/size.ts --item placeholder')
+    expect(size('placeholder-block')).toBe(
+      'skipped: registry/blocks/placeholder-block is not a component; budgets cover registry/ui',
+    )
+    expect(size('utils')).toBe(
+      'skipped: registry/lib/utils is not a component; budgets cover registry/ui',
+    )
+  })
+
   it('rejects an unknown item before running any step', () => {
     const result = check('--item', 'no-such-item')
     expect(result.status).toBe(1)
@@ -144,6 +163,12 @@ describe('CI workflow', () => {
     expect(
       entries.filter((entry) => entry.step === 'test:visual').map((entry) => entry.args),
     ).toEqual(['--shard=1/2', '--shard=2/2'])
+  })
+
+  it('P3-23 runs size as its own job, after test:ssr', () => {
+    const steps = matrix().map((entry) => entry.step)
+    expect(steps).toContain('size')
+    expect(steps.indexOf('size')).toBe(steps.lastIndexOf('test:ssr') + 1)
   })
 
   it('runs the seeded-regression harness only on pushes to main, in its own job', () => {

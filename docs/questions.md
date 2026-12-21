@@ -1481,3 +1481,16 @@ Gaps and conflicts found while building. Format in
   keys still need the `ConfigProvider` direction in an app; the docs say
   so for the dropdown and breadcrumb, not yet in one place. Decided by
   the agent (delegated).
+
+- 2026-12-21 P3-23: the task names `size-limit` and the demo bundle but
+  not the plugin, the bundler, what counts as a component, or how budgets
+  are kept. Chose: `@size-limit/file`, the plugin size-limit needs to
+  measure a built file (Brotli, 1 kB = 1000 B); each demo built by the
+  playground's Vite and `@vitejs/plugin-vue` in library mode, minified,
+  with `vue` and `reka-ui` external, since esbuild can't compile `.vue`
+  without a plugin the conventions don't name; a component is a
+  `registry/ui` folder with a demo (46, `placeholder` included); budgets
+  in `.size-limit.json`, written by `pnpm size:budgets` at the measured
+  size plus 10%, rounded up to 0.1 kB. CSS isn't measured: the
+  stylesheet is built once for the whole app. Decided by the agent
+  (delegated).
