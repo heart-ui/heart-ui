@@ -1,6 +1,13 @@
 <script setup lang="ts">
-import { defineAsyncComponent, provide } from 'vue'
-import { demoStateKey, demos, demoWrapper, galleryState } from '../../../../gallery-rules'
+import { computed, defineAsyncComponent, provide } from 'vue'
+import DemoDirection from '@registry/ui/_fixtures/DemoDirection.vue'
+import {
+  demoStateKey,
+  demos,
+  demoWrapper,
+  galleryAttrs,
+  galleryState,
+} from '../../../../gallery-rules'
 
 const route = useRoute()
 const name = String(route.params.name)
@@ -16,8 +23,13 @@ if (!load) {
 const Demo = defineAsyncComponent(load)
 // A layout demo, or a block demo in app-shell, renders the page's main itself.
 const wrapper = demoWrapper(name)
+// A left-to-right page has no provider, as an app that never sets a direction.
+const rtl = computed(() => galleryAttrs(route.query).dir === 'rtl')
 </script>
 
 <template>
-  <component :is="wrapper"><Demo /></component>
+  <DemoDirection v-if="rtl">
+    <component :is="wrapper"><Demo /></component>
+  </DemoDirection>
+  <component :is="wrapper" v-else><Demo /></component>
 </template>

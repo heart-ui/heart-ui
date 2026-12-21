@@ -48,7 +48,11 @@ export default defineConfig(
   {
     files: ['registry/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}'],
     plugins: { 'heart-ui': heartUi },
-    rules: { 'heart-ui/no-raw-values': 'error', 'heart-ui/no-reka-outside-ui': 'error' },
+    rules: {
+      'heart-ui/no-raw-values': 'error',
+      'heart-ui/no-reka-outside-ui': 'error',
+      'heart-ui/no-physical-direction': 'error',
+    },
   },
   prettier,
 )

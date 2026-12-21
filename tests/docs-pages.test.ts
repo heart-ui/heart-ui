@@ -874,3 +874,17 @@ describe('P3-16 adapter guide', () => {
       expect(text, word).toContain(word)
   })
 })
+
+describe('P3-22 labels guide', () => {
+  const read = (path: string) => readFileSync(join(import.meta.dirname, '..', path), 'utf8')
+
+  it('P3-22 AC-007 is a site guide at /guide/labels', () => {
+    expect(siteGuides).toContain('labels')
+    expect(sitePages()).toContainEqual({
+      source: 'docs/labels.md',
+      file: 'guide/labels.md',
+      url: '/guide/labels',
+    })
+    expect(markdownTitle(read('docs/labels.md'))).toBe('Label props')
+  })
+})

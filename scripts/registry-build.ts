@@ -55,7 +55,7 @@ const kinds = {
   lib: { type: 'registry:lib', meta: ['version'], required: ['version'] },
 } as const
 // Under these, a folder named `_<name>` holds demo support (fixtures, the state switch): never an item.
-const supportKinds = new Set(['blocks', 'layouts'])
+const supportKinds = new Set(['ui', 'blocks', 'layouts'])
 // Under these, a folder holding only demos, tests, docs and dotfiles is a fixture, not an item.
 const fixtureKinds = new Set(['ui', 'blocks', 'layouts'])
 // Built from knob files by a later task, not from item folders.

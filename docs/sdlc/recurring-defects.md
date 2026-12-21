@@ -104,3 +104,4 @@ One line per defect: what it looks like, then the severity.
 - Motion from a library's own default duration instead of a motion token, so reduced motion and the token scale don't apply: high.
 - A line or rule on the `border` token drawn over a card fill, which equals `border` in dark mode, so grids and dividers vanish there; check the pair in both modes: high.
 - A chart or other engine-drawn surface mirrored for right to left when the engine lays out left to right only, so labels cover the marks; keep the plot left to right and the text around it in the page's direction: high.
+- A change to what a registry item outputs (its template, classes or behaviour) with no new `meta.version`, regenerated API snapshot and `'heart-ui'` changeset, so users of the published version never get it and `registry:publish` refuses the changed files: high.

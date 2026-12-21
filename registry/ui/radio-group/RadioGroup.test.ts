@@ -91,6 +91,23 @@ describe('RadioGroup', () => {
   })
 
   describe('layout and attributes', () => {
+    it('writes the dir a caller passes', () => {
+      const { root } = plans({ dir: 'rtl' })
+      expect(root.querySelector('[role="radiogroup"]')!.getAttribute('dir')).toBe('rtl')
+    })
+
+    it('writes no dir, so a right-to-left page lays the group out right to left', () => {
+      document.documentElement.dir = 'rtl'
+      try {
+        const { root } = plans()
+        const group = root.querySelector<HTMLElement>('[role="radiogroup"]')!
+        expect(group.getAttribute('dir')).toBeNull()
+        expect(getComputedStyle(group).direction).toBe('rtl')
+      } finally {
+        document.documentElement.removeAttribute('dir')
+      }
+    })
+
     it('lays items out in a column by default and in a row when horizontal', () => {
       const column = plans().root.querySelector<HTMLElement>('[role="radiogroup"]')!
       const row = plans({ orientation: 'horizontal' }).root.querySelector<HTMLElement>(

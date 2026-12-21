@@ -234,7 +234,7 @@ describe('registry:build', () => {
     )
   })
 
-  it.each(['blocks', 'layouts'])(
+  it.each(['ui', 'blocks', 'layouts'])(
     'skips a demo-support folder under %s',
     (kind) => {
       const dir = registry({

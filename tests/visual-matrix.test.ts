@@ -9,6 +9,7 @@ import {
   demoFiles,
   demoStates,
   themeNames,
+  visualShots,
   visualThemes,
   visualWidths,
 } from '../apps/demo-files'
@@ -34,21 +35,31 @@ describe('visual matrix covers every theme', () => {
   })
 
   it('has exactly the baselines the matrix names', () => {
-    const named = new Set<string>()
+    const named = new Set(visualShots().map(baselineName))
+    const files = new Set(readdirSync(join(visual, '__screenshots__')))
+    expect([...named].filter((file) => !files.has(file))).toEqual([])
+    expect([...files].filter((file) => !named.has(file))).toEqual([])
+  })
+
+  it('shoots every theme, mode, width and state left to right', () => {
+    const named = new Set(
+      visualShots()
+        .filter((shot) => shot.dir === 'ltr')
+        .map(baselineName),
+    )
     for (const { kind, name } of demoFiles()) {
       for (const state of demoStates(kind, name)) {
         for (const theme of visualThemes(kind)) {
           for (const mode of ['light', 'dark'] as const) {
             for (const width of visualWidths[kind]) {
-              named.add(baselineName({ kind, name, state, theme, mode, width }))
+              expect(named).toContain(
+                baselineName({ kind, name, state, theme, mode, width, dir: 'ltr' }),
+              )
             }
           }
         }
       }
     }
-    const files = new Set(readdirSync(join(visual, '__screenshots__')))
-    expect([...named].filter((file) => !files.has(file))).toEqual([])
-    expect([...files].filter((file) => !named.has(file))).toEqual([])
   })
 
   it('names ui baselines as before and block baselines with their state', () => {
@@ -95,5 +106,53 @@ describe('visual matrix covers every theme', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
+  })
+})
+
+describe('right-to-left', () => {
+  const tier1 = [
+    'button',
+    'input',
+    'textarea',
+    'label',
+    'checkbox',
+    'radio-group',
+    'switch',
+    'select',
+    'dialog',
+    'dropdown-menu',
+    'tooltip',
+    'tabs',
+    'card',
+    'badge',
+    'toast',
+  ]
+  const layouts = demoFiles()
+    .filter((demo) => demo.kind === 'layouts')
+    .map((demo) => demo.name)
+
+  it('P3-22 AC-001 shoots Tier 1 at 1024 and every layout at three widths, right to left', () => {
+    const rtl = visualShots().filter((shot) => shot.dir === 'rtl')
+    const expected = [
+      ...tier1.map((name) => `ui-${name}-default-light-1024-rtl.png`),
+      ...layouts.flatMap((name) =>
+        [375, 768, 1280].map((width) => `layouts-${name}-default-default-light-${width}-rtl.png`),
+      ),
+    ]
+    expect(layouts.length).toBeGreaterThan(5)
+    expect(rtl.map(baselineName).sort()).toEqual(expected.sort())
+  })
+
+  it('P3-22 AC-001 names a right-to-left baseline with -rtl and a left-to-right one as before', () => {
+    const at = {
+      kind: 'ui',
+      name: 'button',
+      state: 'default',
+      theme: 'default',
+      mode: 'light',
+      width: 1024,
+    } as const
+    expect(baselineName({ ...at, dir: 'rtl' })).toBe('ui-button-default-light-1024-rtl.png')
+    expect(baselineName({ ...at, dir: 'ltr' })).toBe('ui-button-default-light-1024.png')
   })
 })

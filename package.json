@@ -28,7 +28,8 @@
     "registry:publish": "node scripts/registry-publish.ts",
     "check": "node scripts/check.ts",
     "check:item": "node scripts/check.ts --item",
-    "icons": "node scripts/icons.ts"
+    "icons": "node scripts/icons.ts",
+    "docs:labels": "node scripts/labels-doc.ts"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",

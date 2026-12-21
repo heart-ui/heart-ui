@@ -14,7 +14,7 @@ export const radioGroupKey: InjectionKey<RadioGroupContext> = Symbol('radio-grou
 <script setup lang="ts">
 import type { ClassValue } from 'clsx'
 import { RadioGroupRoot } from 'reka-ui'
-import { provide, toRef } from 'vue'
+import { provide, toRef, useAttrs } from 'vue'
 import { cn } from '@/lib/utils/utils'
 
 interface RadioGroupProps {
@@ -45,24 +45,35 @@ provide(radioGroupKey, {
   name: toRef(props, 'name'),
   required: toRef(props, 'required'),
 })
+
+const attrs = useAttrs()
+// Read in the render: a computed wouldn't track a dir the caller adds later.
+const callerDir = () => attrs.dir as string | undefined
 </script>
 
 <template>
-  <!-- Reka gets no orientation, so all four arrow keys move, as in the ARIA radio group pattern. -->
+  <!-- Reka gets no orientation, so all four arrow keys move, as in the ARIA radio group pattern.
+       It writes dir="ltr" on its root unless an app sets a direction, so a right-to-left page's
+       group would run left to right: our element writes only a caller's dir, else follows the page. -->
   <RadioGroupRoot
     v-model="model"
     :disabled="props.disabled"
     :required="props.required && !!props.name"
-    :class="
-      cn(
-        'flex gap-gap-sm',
-        props.orientation === 'horizontal'
-          ? 'flex-row flex-wrap gap-x-gap-md'
-          : 'flex-col items-start',
-        props.class,
-      )
-    "
+    as-child
   >
-    <slot />
+    <div
+      :dir="callerDir()"
+      :class="
+        cn(
+          'flex gap-gap-sm',
+          props.orientation === 'horizontal'
+            ? 'flex-row flex-wrap gap-x-gap-md'
+            : 'flex-col items-start',
+          props.class,
+        )
+      "
+    >
+      <slot />
+    </div>
   </RadioGroupRoot>
 </template>

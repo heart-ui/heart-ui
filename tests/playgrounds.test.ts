@@ -6,9 +6,20 @@ import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { startNodeServer } from '../apps/test-utils'
+import { fluent } from '../registry/lib/icon/sets/fluent'
 
 const root = join(import.meta.dirname, '..')
 const buildTimeout = 600_000
+
+// A chevron's drawing, to tell which way an icon in server HTML points.
+const chevron = (name: 'chevron-left' | 'chevron-right') =>
+  /\bd="([^"]+)"/.exec(fluent[name].body)![1]!
+// The breadcrumb's separators point the reading way, from Reka's ConfigProvider direction.
+function expectSeparatorsPointing(html: string, way: 'left' | 'right') {
+  const other = way === 'left' ? 'right' : 'left'
+  expect(html).toContain(chevron(`chevron-${way}`))
+  expect(html).not.toContain(chevron(`chevron-${other}`))
+}
 
 // `pnpm --filter <app> build` exits 0 when the script is missing; `--dir` fails instead.
 // Earlier output is removed first so no test reads a stale build.
@@ -189,6 +200,11 @@ describe('vite playground', () => {
       expect(pressedState(html)).toBe('empty')
     })
 
+    it("P3-22 vite playground gives a demo Reka's direction from ?dir=rtl", async () => {
+      expectSeparatorsPointing(await render('/demo/breadcrumb', '?dir=rtl'), 'left')
+      expectSeparatorsPointing(await render('/demo/breadcrumb'), 'right')
+    })
+
     it('vite playground renders the placeholder demo', async () => {
       expect(await render('/demo/placeholder')).toContain(placeholderText)
     })
@@ -283,6 +299,11 @@ describe('nuxt playground', () => {
     const html = await response.text()
     // The layout renders the page's main; the gallery's wrapper must not add a second.
     expect(html.match(/<main[\s>]/g)?.length).toBe(1)
+  })
+
+  it("P3-22 nuxt playground gives a demo Reka's direction from ?dir=rtl", async () => {
+    expectSeparatorsPointing(await (await fetch(`${base}/demo/breadcrumb?dir=rtl`)).text(), 'left')
+    expectSeparatorsPointing(await (await fetch(`${base}/demo/breadcrumb`)).text(), 'right')
   })
 
   it('nuxt playground server-renders mode, dir and theme', async () => {

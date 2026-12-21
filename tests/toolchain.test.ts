@@ -184,6 +184,18 @@ describe('toolchain', () => {
     expect([...new Set(rules)].sort()).toEqual(expected)
   })
 
+  it.each([
+    ['registry/ui/sample/Sample.vue', true],
+    ['registry/layouts/sample/sample.ts', true],
+    ['apps/playground-vite/src/Sample.vue', false],
+  ])('P3-22 root config applies no-physical-direction to registry/ only: %s', async (file, on) => {
+    const code = file.endsWith('.vue')
+      ? '<template><div class="pl-4" /></template>\n'
+      : "import { cn } from '@/lib/utils/utils'\nexport const classes = cn('ml-2')\n"
+    const rules = (await lint(file, code)).map((message) => message.ruleId)
+    expect(rules.includes('heart-ui/no-physical-direction')).toBe(on)
+  })
+
   it('eslint accepts TypeScript overloads in a .vue file', async () => {
     const code = [
       '<script setup lang="ts">',
