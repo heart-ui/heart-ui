@@ -65,7 +65,11 @@ Settings have no empty state: a topic always has options.
   options the rest, `gap-lg` apart; the nav is on the start side, the right in
   right-to-left text.
 
-The options are capped at `content-narrow`, aligned to the start. The
+The options are capped at `content-narrow`, aligned to the start. Inside
+`app-shell` with the nav, that fits three cards side by side from 1280 px
+(about 230 px each), such as billing's plans: give a row of cards a grid
+that goes three across at `xl` and stacks below. A topic with a row of
+cards stays in `settings`. The
 header and the row sit `section-gap` apart. A region with no slot renders
 nothing; the options alone fill the row.
 

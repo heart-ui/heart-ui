@@ -11,7 +11,9 @@ recent activity.
 ## Avoid when
 
 Users scan, search and filter many records of one type: use
-`list-filters`. Users study one record: use `detail-page`.
+`list-filters`. Users study one record: use `detail-page`. Users change
+an account's options, such as billing's plan and card, even shown as a
+row of cards: use `settings`.
 
 ## Regions
 

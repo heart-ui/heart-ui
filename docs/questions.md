@@ -1494,3 +1494,16 @@ Gaps and conflicts found while building. Format in
   size plus 10%, rounded up to 0.1 kB. CSS isn't measured: the
   stylesheet is built once for the whole app. Decided by the agent
   (delegated).
+
+- 2026-12-21 P3-25: "the beta result" isn't named. P2-53 ended on two
+  consecutive full runs at 481430a, 95% (`2026-12-12-3.json`) and 100%
+  (`2026-12-12-4.json`). Chose: the lower, 95% (19 of 20), since a single
+  run varies by a spec and the beta was accepted on that pair. Run 1 here
+  passed 18 of 20; the bar applies to the run after the fixes: the
+  heading rule in `layout-rules.md` (09); the rule that a control showing
+  text is named by it, in `layout-rules.md` and the agent rules `init`
+  writes (11, and 16 and 18 before it); and what fits in `settings` (13).
+  A probe showed `settings` inside `app-shell` fits three cards across
+  only from 1280 px; the owner chose to say so in the docs and metadata
+  (`settings` and `dashboard` 0.2.1) rather than widen the layout. The
+  owner also chose which Claude login runs the benchmark sessions. Decided by the agent (delegated), with the owner's two calls.

@@ -140,7 +140,7 @@ Extra acceptance for specific items:
 
 ### P3-25 Benchmark rerun
 
-- Status: todo
+- Status: review
 - Owner: agent, human reviews each fix
 - Depends on: P3-01 to P3-15
 - Deliver: a full run with Tier 3 available, with fixes as in P2-53.

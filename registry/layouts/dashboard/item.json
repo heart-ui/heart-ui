@@ -7,9 +7,9 @@
   "registryDependencies": ["utils", "landmark"],
   "files": ["Dashboard.vue", "index.ts"],
   "meta": {
-    "version": "0.2.0",
+    "version": "0.2.1",
     "useWhen": "Users monitor several measures at a glance, such as revenue, orders and recent activity.",
-    "avoidWhen": "Users scan, search and filter many records of one type: use list-filters. Users study one record: use detail-page.",
+    "avoidWhen": "Users scan, search and filter many records of one type: use list-filters. Users study one record: use detail-page. Users change an account's options, such as billing's plan and card, even shown as a row of cards: use settings.",
     "regions": {
       "header": "One page-header: the title and the page's one primary action",
       "stats": "One stats-row: the few measures that matter most",
