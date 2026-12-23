@@ -26,12 +26,23 @@ them.
   `content-narrow`.
 - One `page-header` per screen: title, optional description, actions on
   the trailing side.
+- Headings go down one level at a time. The `page-header`'s title is the
+  page's `h1`; a section or card under it is titled `h2`, and one inside
+  that `h3`. Set `CardTitle`'s `as` and `form-section`'s `headingLevel` to
+  the level that fits; a heading you write yourself follows the same order.
 - Vertical rhythm between sections is `section-gap`. Do not mix other gaps
   at the section level.
 
 ### Actions
 
 - One primary button per view. Other actions are secondary or ghost.
+- A button or link that shows text is named by it: give it no
+  `aria-label`, and write the text to read as its name, in one text such
+  as `Date range: Any date`. Two elements on separate lines lose the
+  space between them in a Vue template, and axe fails an `aria-label`
+  that doesn't contain the visible text. An icon-only button takes an
+  `aria-label`, and so does a region such as `role="status"`, which
+  isn't named from its content.
 - Page-level actions go in `page-header`. Row actions go in a trailing
   menu on the row. Bulk actions appear in the table toolbar only while
   rows are selected.

@@ -103,3 +103,5 @@
 - 2026-12-20 update knowledge/gotchas/test-harness.md — package browser tests: dependency reload, pnpm --filter on a missing script (P3-16)
 - 2026-12-20 update knowledge/gotchas/registry-items.md — `:dir="undefined"` drops a caller's dir; Reka direction comes from ConfigProvider (P3-22)
 - 2026-12-21 update knowledge/gotchas/toolchain.md — Vite 8 ES library builds keep whitespace; size-limit units (P3-23)
+- 2026-12-23 update knowledge/gotchas/cli.md — agents read item metadata; agent rules that overreach (P3-25)
+- 2026-12-23 update knowledge/gotchas/registry-items.md — Vue drops the space between elements on separate lines (P3-25)

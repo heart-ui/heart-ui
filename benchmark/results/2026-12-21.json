@@ -1,0 +1,564 @@
+{
+  "date": "2026-12-21",
+  "commit": "8eb8082",
+  "dirty": false,
+  "model": "claude-sonnet-5-5",
+  "budgetUsd": 2,
+  "passRate": 0.9,
+  "specs": [
+    {
+      "spec": 1,
+      "file": "01-customers.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.3533149,
+      "durationMs": 83546,
+      "summary": "The Customers page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I didn't open the page in a browser, so none of the screens or interactions have been checked visually or by hand, and I took no screenshots at 375, 768 or 1280 px.\n\n- **Layout:** it uses the `list-filters` layout, which gives a header, filters directly above the table, and pagination below it.\n- **Heading and action:** the heading is \"Customers\", and \"Add customer\" is the one primary button. The button does nothing yet, because there's no add-customer flow to open.\n- **Filters:** the search field is labeled \"Search customers\" and matches name, company and email. The \"Status\" drop-down offers All, Active, Trial and Churned.\n- **Table:** the table is captioned \"Customers\", with a checkbox on every row and a header checkbox labeled \"Select all customers\". The header checkbox selects the current page's rows, and a selection stays in place when you change pages.\n- **Delete:** while rows are selected, a toolbar shows \"N selected\" and a \"Delete selected\" button. The button opens a confirmation dialog first, and confirming removes the rows.\n- **Pagination:** 240 generated rows show 25 per page.\n- **Long content:** company names and emails wrap, and some of the sample rows have very long ones to show it.\n- **Loading:** the list shows skeleton placeholders and marks the data region busy.\n- **Error:** an error message with a \"Try again\" button.\n- **Empty:** a first-run message with \"Add customer\".\n- **No matches:** a message with a button to clear the search and filters.\n\nAdding `?state=empty`, `?state=error` or `?state=loading` to the URL previews those states. The list is made-up data that loads after a 600 ms delay. There is no real data source behind it.",
+      "denied": [
+        "Bash {\"command\":\"cat > ../../App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, onMounted, ref, watch } from 'vue'\\nimport { ConfirmDialog } from '@/components/blocks/confirm-dialog'\\nimport {"
+      ]
+    },
+    {
+      "spec": 2,
+      "file": "02-order-detail.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.23015449999999998,
+      "durationMs": 50479,
+      "summary": "The order detail screen is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I did not take screenshots at 375, 768 and 1280 px, and I did not open the page in a browser.\n\nI used the Heart UI detail-page layout: header, summary, then the items table beside a narrower timeline.\n\n- **Header:** The \"Order #10482\" heading sits above a \"Back to orders\" link. \"Mark as shipped\" is the only primary button. After a short delay it changes to a disabled \"Shipped\" button, and the status badge changes to \"Shipped\".\n- **Summary:** It shows customer, shipping address, status and total. The total is calculated from the line items.\n- **Items:** A table captioned \"Line items\" has product, SKU, quantity, unit price and line total. Long product names wrap, and the table scrolls sideways if it gets too wide.\n- **Timeline:** It lists events newest first.\n\nYou can preview the other states by adding a query parameter to the URL.\n\n| State | URL parameter | What shows |\n| --- | --- | --- |\n| Loading | `?state=loading` | Placeholders for the summary, items and timeline. |\n| Error | `?state=error` | \"Order #10482 couldn't load\" with a \"Try again\" button. |\n| Empty timeline | `?state=empty` | \"No timeline events yet\" in the timeline. |\n| Long content | `?state=long` | 40 line items with long product names. |\n\nThe default view is a short order with 3 items.\n\n- **Sample data:** The order data is hard-coded sample data, not loaded from anywhere.\n- **Back link:** \"Back to orders\" points to `#orders`, which is a placeholder.\n- **Error state:** It replaces the whole page body, so the items table and timeline are hidden while the order fails to load.\n- **Extra row:** I added a \"No items on this order\" row to the table, because the audit flagged the table as having no empty state.",
+      "denied": []
+    },
+    {
+      "spec": 3,
+      "file": "03-sales-dashboard.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.26882890000000004,
+      "durationMs": 61475,
+      "summary": "The sales dashboard is built in `src/App.vue`, and `pnpm build` passes.\n\nThe page uses the Heart UI dashboard layout and three blocks: a page header, a row of four measures, and two chart cards.\n\n- **Header:** \"Sales\" is the heading, with the single primary button \"Export report\". The button doesn't do anything yet, because nothing handles the header's `select` event.\n- **Measures:** Revenue, Orders, Average order value and New customers each show a value and the change \"vs last month\".\n- **Charts:** \"Revenue by month\" is a line chart over the last 12 months. \"Orders by channel\" is a bar chart for web, mobile, partner and phone.\n- **Data:** All figures are made-up sample data. The 12 months are labelled Jan–Dec, not the actual last 12 months.\n\nI added `?state=` to the URL so you can preview the other states. I haven't loaded the page in a browser or taken screenshots at 375, 768 and 1280 px.\n\n- `?state=empty`: the measures show zero and the charts say \"No data yet\".\n- `?state=loading`: placeholders show for the measures and charts.\n- `?state=error`: each region says it couldn't load and has a \"Try again\" button. Retrying shows the loading state for about 0.8 seconds, then the normal data.\n- `?state=long`: eight-digit values and long channel names. This is the state I'd check by eye, since I haven't confirmed long channel names don't overlap on the bar chart's axis.\n\n`heart-ui audit src/App.vue` raised nothing for `App.vue`. I also audited the added library files and it flagged them. Four findings said their root isn't a layout, which is expected for blocks. One said the page header has no loading or error state. I left those files unchanged.",
+      "denied": [
+        "Bash {\"command\":\"cd src/components; sed -n 1,80p blocks/stats-row/stats-row.ts; grep -n \\\"defineProps\\\\|interface\\\\|^  [a-zA-Z]*?*:\\\" blocks/stats-row/StatsRow.vue | head -40; sed -n 1,60p blocks/chart-car"
+      ]
+    },
+    {
+      "spec": 4,
+      "file": "04-create-project.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.26569499999999996,
+      "durationMs": 52323,
+      "summary": "The \"New project\" page is built in `src/App.vue`, and `pnpm build` passes. `heart-ui audit src/App.vue` reports no failures. I haven't opened the page in a browser, so I haven't checked the layout at 375, 768 and 1280 px or how a 2,000-character description looks.\n\n- **Layout:** the page uses the `form-page` layout with the `page-header` block for the \"New project\" heading.\n- **Grouping:**\n  - **Details:** Project name, Key and Description.\n  - **Ownership and schedule:** Owner, Start date, Due date and Budget.\n  - **Access:** the \"Private project\" checkbox.\n- **Actions:** \"Create project\" is the only primary button, with \"Cancel\" beside it.\n- **Errors:** they appear next to each field after the first submit attempt. The checks are:\n  - Name and key are required.\n  - The key must be 2 to 6 capital letters.\n  - The description can't pass 2,000 characters.\n  - The due date can't be before the start date.\n  - The budget can't be negative.\n- **No members:** if the team has no members, a message appears where the Owner choice would be. The member list is a placeholder in `App.vue`, not real team data.\n- **Creating:** the button shows busy while the project is created, and it can't be pressed twice. Cancel is disabled during that time.\n- **Failure:** a danger alert appears above the fields and keeps what was typed.\n- **Long content:** long member names and long descriptions wrap rather than overflow.\n\nThe create request is a stand-in that waits about a second and then succeeds. To see the failure state, use the key `TAKEN`. Cancel only clears the alerts and doesn't reset the fields or navigate away. You'll need to wire both to your real app.",
+      "denied": []
+    },
+    {
+      "spec": 5,
+      "file": "05-onboarding.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.32697649999999995,
+      "durationMs": 82205,
+      "summary": "The onboarding screen is in `src/App.vue`, and `pnpm build` passes. I didn't screenshot it at 375, 768 or 1280 px, and I haven't run it in a browser. `heart-ui audit` is clean for `App.vue`.\n\nThe audit still reports four findings, all in installed Heart UI source files that I didn't edit. Three are A1 (\"root is not a layout\") on `FormPage.vue`, `WizardFooter.vue` and `FormSection.vue`, and one is A5 (no loading or error state) on the steps list in `FormPage.vue`.\n\nThe page uses the `form-page` layout with the `wizard-footer` and `form-section` blocks.\n\n- **Heading and steps:** The page heading is \"Set up your workspace\". The list is labeled \"Setup steps\" and marks the current step. Step 1 shows \"Workspace name\" and \"Workspace URL\" fields. The URL is filled in from the name until you edit it.\n- **Buttons:** \"Next\" moves on, \"Back\" appears from step 2, and step 4 shows \"Finish setup\", which ends on a success alert. Your entries stay in place as you move between steps.\n- **Empty state:** Step 2 with no invites says inviting can wait and that \"Next\" skips it.\n- **Loading state:** While a step saves, its \"Next\" shows it's busy, and \"Back\" waits.\n- **Error state:** The server is simulated. A save fails when the URL is `taken`, and a danger alert says why and keeps what you typed. Fields also show their own validation messages. I didn't test an email list with many invites.\n- **Long content:** The workspace name is capped at 60 characters. Long names, URLs and invite lists wrap rather than overflow.\n\nThe save is a stub that waits 0.9 seconds, so it needs a real call before this goes anywhere. The `.example.com` suffix on the URL field is also a placeholder.",
+      "denied": [
+        "Bash {\"command\":\"sed -i 's|<form v-else id=\\\"onboarding\\\" novalidate @submit.prevent=\\\"onSubmit\\\">|<template v-else>|; s|</form>|</template>|' src/App.vue && sed -i 's|^    <FormPage$|    <form novalidate ",
+        "Bash {\"command\":\"grep -n \\\"min-h-screen\\\\|<form\\\\|</form\\\\|<FormPage\\\\|</FormPage\\\\|template v-if=\\\\\\\"!done\\\\\\\"\\\\|<WizardFooter\\\\|</div>$\\\\|<template v-else>\\\\|</template>$\\\" src/App.vue\"}"
+      ]
+    },
+    {
+      "spec": 6,
+      "file": "06-account-settings.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.35457049999999996,
+      "durationMs": 83528,
+      "summary": "The Account settings page is now `src/App.vue`, and `pnpm build` passes. I haven't viewed it in a browser, so I took no screenshots at 375, 768 or 1280 px.\n\nThe audit reports no findings on `App.vue`. It does flag the copied-in Heart UI components (`Settings.vue`, `FormSection.vue`, `PageHeader.vue`), which I didn't edit:\n- **A1 (not a layout root):** `Settings.vue`, `FormSection.vue` and `PageHeader.vue` each get this, because the check expects every file to have a layout as its root.\n- **A5 (no loading or error state):** `PageHeader.vue` also gets this one. The page's own loading and error states are in `App.vue`.\n\n**How it's built**\n- **Layout:** the page uses the `settings` layout without a navigation column, since all three sections sit on one page. The title comes from `PageHeader`: \"Account settings\".\n- **Sections:** \"Profile\", \"Password\" and \"Notifications\" are `FormSection` cards. Each has its own form, its own save button and its own result message.\n- **Profile:** it has an avatar, \"Display name\" (limited to 64 characters), email and \"Save profile\". This is the only primary button on the page.\n- **Password:** it has current, new and confirm fields and \"Change password\".\n- **Notifications:** it has switches for \"Email me about mentions\", \"Email me about assignments\" and \"Email me a weekly summary\", plus \"Save notifications\".\n\n**States**\n- **Empty:** a new account with no avatar shows initials in the avatar, taken from the display name.\n- **Loading:** three skeleton cards show for about 600 ms while the settings load.\n- **Error:** a failed save puts a danger alert inside that section and keeps what was typed. Field problems such as an empty name, a bad email, a short password or mismatched passwords show under the field.\n- **Long content:** text wraps rather than overflowing, so the long email and the 64-character name fit.\n\n**Things you might not expect**\n- **Fake server:** saves are simulated with a short delay. Open the page with `?state=loading` to hold ",
+      "denied": [
+        "Bash {\"command\":\"cat > /tmp/tpl.txt <<'EOF'\\n<template>\\n  <Settings :loading=\\\"loading\\\" class=\\\"mx-auto w-full px-page-px py-gap-lg\\\">\\n    <template #header>\\n      <PageHeader\\n        title=\\\"Account "
+      ]
+    },
+    {
+      "spec": 7,
+      "file": "07-inbox.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2573167,
+      "durationMs": 56207,
+      "summary": "The inbox screen is in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't opened it in a browser or taken screenshots at 375, 768 and 1280 px.\n\nIt uses the `list-detail` layout, which suits an inbox. The list sits beside the open message from 768 px up. Below that, one pane shows at a time, with a \"Back to list\" button.\n\n- **Heading and search:** the page heading is \"Inbox\". The search field is labeled \"Search messages\" and filters by sender, subject and preview. A search with no hits shows \"No messages match your search\".\n- **List:** the \"Messages\" list holds 80 messages, with unread ones in bold and tagged \"Unread\". The open message has `aria-current` set. Long subjects truncate.\n- **Open message:** \"Quarterly report draft\" from Grace Hopper opens first, with its subject as the heading. The body is about 5,000 words and scrolls in place.\n- **Reply and Archive:** Reply is the one primary button. It opens a reply box with Send reply and Cancel. Send reply only closes the box and doesn't send anything, since there's no backend. Archive removes the message from the list and shows \"No message open\", with a prompt to pick one.\n- **Empty, loading and error:** an empty inbox says so. Loading shows placeholders in the list and the message pane. If the messages fail to load, it says so and offers \"Try again\", which reloads after a short delay.\n\nI added a `?state=loading`, `?state=error` and `?state=empty` URL option to preview those states. You may want to remove it before shipping.",
+      "denied": [
+        "Bash {\"command\":\"sed -i '' -e 's|<button$|<Button|' -e 's|^            </button>|            </Button>|' -e 's|type=\\\"button\\\"$|type=\\\"button\\\"\\\\n              variant=\\\"ghost\\\"|' src/App.vue\"}"
+      ]
+    },
+    {
+      "spec": 8,
+      "file": "08-sign-in.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.1840274,
+      "durationMs": 35037,
+      "summary": "The sign-in page is built in `src/App.vue`. `pnpm build` passes and `heart-ui audit` reports no failures. I didn't view it in a browser or screenshot it at 375, 768 and 1280 px.\n\nIt uses the `auth` layout with the `sign-in-card` block, which I added with `heart-ui add`.\n\n- **Brand and heading:** the logo is a placeholder mark with the name \"Taskflow\", which I made up, so swap in your real name and logo. \"Sign in\" is the page's `h1`.\n- **Fields and actions:** it has the Email and Password fields and one primary \"Sign in\" button. \"Forgot password?\" sits beside the Password label, and \"Create an account\" is in the footer. Both links point to placeholder anchors (`#forgot-password`, `#sign-up`), so point them at real routes.\n- **Empty fields:** each field shows its own message on submit. An email that isn't a full address reads \"Enter a full email address, like name@example.com.\" An empty password reads \"Enter your password.\"\n- **Loading:** the button shows its busy state while the sign-in request runs.\n- **Wrong credentials:** a danger alert above the fields reads \"Wrong email or password. Check both and try again.\" It doesn't say which one was wrong.\n- **Long content:** text wraps instead of overflowing. The layout is a single column capped at a narrow width, and it scrolls from the top when the keyboard shrinks the screen.\n\nThe sign-in handler is a stand-in. It waits 800 ms and always returns the wrong-credentials message, so every submit with valid-looking input shows that error until you replace it with the real call.",
+      "denied": []
+    },
+    {
+      "spec": 9,
+      "file": "09-product-catalog.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": false,
+          "reason": "heading-order (1)"
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.25046890000000005,
+      "durationMs": 51380,
+      "summary": "The product catalog is now the app's only page, in `src/App.vue`. `heart-ui audit` reports no failures and `pnpm build` passes. I haven't run it in a browser or taken screenshots at 375, 768 and 1280 px, so the layout and the loading and error states are unchecked on screen.\n\n- **Layout:** it uses the `list-filters` layout, with a \"Products\" heading, one primary \"Add product\" button, a \"Search products\" field and a \"Category\" drop-down. Below those are the cards, in a list labeled \"Products\", and pagination.\n- **Cards:** each card shows an image, a name clamped to two lines, a price and a stock badge. A missing or broken image leaves a neutral grey box.\n- **Pagination:** it shows 24 products per page and appears only when more than 24 products match. Changing the search or category returns you to page 1.\n- **Loading:** the page shows placeholder cards while products load.\n- **Error:** the error state offers \"Try again\". Nothing in the page triggers it, because the data is generated in the page, so the error state has never been displayed.\n- **Empty:** an empty catalog says \"No products\" and offers \"Add product\". That button is a secondary one, so the view keeps a single primary action.\n- **No matches:** a search or category with no matches says so and offers to clear it.\n- **Data:** the 120 products and their 8 categories are generated in `App.vue`, with a short simulated load.\n- **Images:** every fifth product has no image. The rest point to `picsum.photos`, so offline or blocked they fall back to the grey placeholder.\n- **\"Add product\":** it only adds a blank \"New product\" with a zero price to the top of the list. There is no form for entering the product's details.",
+      "denied": []
+    },
+    {
+      "spec": 10,
+      "file": "10-team-members.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.3232698,
+      "durationMs": 85308,
+      "summary": "The Team members page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I haven't opened it in a browser or taken screenshots at 375, 768 and 1280 px, so the layout is unchecked visually.\n\n- **Layout:** it uses the `list-filters` layout, with the heading \"Team members\" and the single primary button \"Invite member\" at the top. A search field labeled \"Search members\" sits above the table. The table is captioned \"Team members\" and shows 10 members per page, with pagination below.\n- **Invite dialog:** it asks for an email and a role (Admin, Member or Viewer). It checks the email format and rejects a duplicate. On success the new member appears at the top of the list.\n- **Role changes:** each row has a role dropdown, so you change a role without leaving the table. The owner shows a plain \"Owner\" badge with no dropdown.\n- **Loading:** six placeholder rows show while members load.\n- **Empty:** if only the admin is on the team, the page says so and offers \"Invite someone\".\n- **Errors:**\n  - If members can't load, the page shows a \"Members couldn't load\" message with a retry button.\n  - If a role change fails, the row reverts and shows the error under its dropdown.\n- **Long content:** names and emails truncate with the full text in a hover tooltip. Below 768 px the email and last active show under the name in the first column.\n\nThe data is mock data, and there's no real backend. The 45 members are generated in the page, and the last-active times are fixed strings, not real timestamps. The mock server always rejects role changes for member 7 (Mateo Okafor), so you can see the failure state.\n\nTo see the other states, add `?state=empty`, `?state=error` or `?state=loading` to the URL.",
+      "denied": [
+        "Bash {\"command\":\"python3 -I - <<'E'\\np='src/App.vue'\\ns=open(p).read()\\ni=s.index('  <Dialog v-model:open')\\nj=s.index('</template>\\\\n',s.rindex('</Dialog>'))\\ndlg=s[i:s.index('</Dialog>')+len('</Dialog>\\\\"
+      ]
+    },
+    {
+      "spec": 11,
+      "file": "11-invoices.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.3785251,
+      "durationMs": 90650,
+      "summary": "The Invoices page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit` reports no failures. I didn't open it in a browser or take screenshots at 375, 768 and 1280 px, so layout at those widths is unchecked.\n\nIt uses the list-filters layout with a page header, a filter row, the table and pagination. The 600 invoices are generated in the file (the 80-character customers and nine-digit amounts are among them), so none come from a real source.\n\n- **Heading and action:** The heading is \"Invoices\", and \"New invoice\" is the only primary button. It has no click handler yet, so it does nothing.\n- **Date range:** It uses the Heart UI date range picker, which has typed start and end fields and a calendar button named \"Date range\". It isn't a single button with the chosen range as its label. The calendar opens from that button, and the fields show the chosen range.\n- **Status:** A drop-down with All, Draft, Sent, Paid and Overdue.\n- **Table:** Captioned \"Invoices\", 50 rows per page, with amounts right-aligned in tabular figures. Long customer names wrap inside the cell.\n- **Export CSV:** It downloads `invoices.csv` with every invoice that matches the filters, not only the current page.\n- **Empty:** The message reads \"No invoices in this range\", with a \"Widen date range\" button that clears the range.\n- **Loading:** Eight placeholder rows show while invoices load. The fake load takes about half a second on first open and after each filter change.\n- **Error:** \"Invoices couldn't load\" has a \"Try again\" button. A failed export shows an alert with its own \"Try again\".\n\nTo see the error and loading states, add `?state=error`, `?state=loading` or `?state=export-error` to the URL. These are demo switches I added, and you may want to remove them.",
+      "denied": [
+        "Bash {\"command\":\"cat > App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport type { DateRange } from 'reka-ui'\\nimport { computed, onBeforeUnmount, ref, watch } from 'vue'\\nimport { Alert, AlertDescription, "
+      ]
+    },
+    {
+      "spec": 12,
+      "file": "12-user-profile.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2551008,
+      "durationMs": 58443,
+      "summary": "The profile page is in `src/App.vue`, and `pnpm build` passes. `heart-ui audit src/App.vue` is clean. I didn't take screenshots at 375, 768 and 1280 px, so I haven't seen the page in a browser, including the phone width.\n\nI ran the audit on the installed block and layout files as well. It flags each one for A1 (\"root is not a Heart UI layout\"), which is the same rule `App.vue` failed at first. I left those files as they were.\n\n- **Layout:** it uses the `detail-page` layout.\n- **Heading:** the h1 is \"Ada Lovelace\". The title and team sit under it, and a long title wraps. The \"Back to people\" link points to `/people`.\n- **Contact:** a card headed \"Contact\" with email, phone and location. The email is the link `ada@example.com`.\n- **Recent activity:** the `activity-feed` block, headed \"Recent activity\", with 30 events, newest first.\n- **Error:** an alert reading \"Profile couldn't load\", with a \"Try again\" button.\n- **Loading:** a `skeleton-page` placeholder.\n- **Empty:** the feed says \"No activity yet\".\n\nThe data is hard-coded. To preview the other states, add `?state=loading`, `?state=error` or `?state=empty` to the URL. \"Try again\" runs a short fake reload and then returns to the error state in the `error` preview.\n\nThe avatar shows the initials \"AL\", because no photo was supplied.",
+      "denied": [
+        "Bash {\"command\":\"cat > src/App.vue <<'EOF'\\n<script setup lang=\\\"ts\\\">\\nimport { computed, onMounted, ref } from 'vue'\\nimport { ActivityFeed } from '@/components/blocks/activity-feed'\\nimport type { Activ"
+      ]
+    },
+    {
+      "spec": 13,
+      "file": "13-billing.md",
+      "pass": false,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": false,
+          "reason": "dashboard is not one of settings."
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.25884090000000004,
+      "durationMs": 64511,
+      "summary": "The Billing page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I haven't opened it in a browser, so I haven't taken the 375, 768 and 1280 px screenshots. I also didn't run the audit on the components split out of the page, because I didn't split any.\n\n- **Layout:** it uses the Dashboard layout with a `PageHeader` titled \"Billing\". I chose Dashboard over Settings because Settings caps its content width, which would squeeze three plan cards.\n- **Plan section:**\n  - Free, Pro and Business sit side by side from 768 px and stack on a phone.\n  - Free carries a \"Current plan\" badge and a disabled button.\n  - The others have \"Choose Pro\" and \"Choose Business\".\n  - Pro and Business have five features each and Free has four. The cards stretch to equal height and the buttons sit at the bottom, so the rows line up.\n- **Payment method section:**\n  - It shows the card on file (Visa ending 4242, expires 08/2028) and an \"Update card\" button.\n  - The button opens a dialog with number and expiry fields.\n- **Invoices:** the last 12 are in a table below.\n- **States:**\n  - **Loading:** skeletons show for about 700 ms, and each section has `aria-busy` while it loads.\n  - **No card:** it says \"No card on file\" and offers \"Add card\". A card can't currently be removed on the page, so you can only reach this state by setting `card` to `null` in the code.\n  - **Errors:** a failed plan change shows a danger alert in the Plan section. A bad card entry shows an error inside the dialog, and one outside it appears in the Payment section.\n  - **Load failure:** if billing fails to load, each section shows an error with a retry button. Nothing triggers this yet either.\n- **Data is simulated:** plans, card and invoices are hard-coded, and saves finish after a timer. Choosing a plan works only while a card is on file, and card validation only checks the number's length and the MM/YYYY format.\n\nI installed the Heart UI components the page needs into `src/",
+      "denied": [
+        "Bash {\"command\":\"sed -i 's/<template #action>/<template #actions>/; /<Icon name=\\\"payment\\\"/d' src/App.vue && heart-ui audit src/App.vue\"}"
+      ]
+    },
+    {
+      "spec": 14,
+      "file": "14-support-queue.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.3498328,
+      "durationMs": 88056,
+      "summary": "The support queue page is built in `src/App.vue`. `pnpm build` passes and `heart-ui audit` reports no failures. I didn't screenshot it at 375, 768 and 1280 px or open it in a browser, so layout and behaviour are untested.\n\n- **Layout:** It uses the `list-filters` layout, with the \"Support tickets\" heading and the one primary button, \"New ticket\".\n- **Filters:** The \"Search tickets\" field and the \"Assignee\" drop-down come from the filter bar. Assignee options are the five agents plus \"Unassigned\".\n- **Table:** There are 150 sample tickets with number, subject, requester, priority, assignee and updated time. They show 15 per page. Some subjects are exactly 120 characters and wrap instead of overflowing.\n- **Editing:** Each row has an \"Edit\" button that slides a drawer in from the right to change assignee and priority. Saving closes the drawer, and the row updates in place.\n- **New ticket:** \"New ticket\" opens the same drawer with subject and requester fields added. I added this so the button isn't dead, since you didn't say what it should do.\n- **Empty:** Shows \"Everything is handled\".\n- **No results:** Shows a \"no results\" state with a button to clear the search and filters.\n- **Loading:** Skeleton rows show for about 0.7 seconds on load.\n- **Load error:** Shows \"Tickets couldn't load\" with a retry button.\n- **Save error:** An alert inside the drawer says the change wasn't saved.\n\nData is generated in the browser, so no real tickets load and saving only changes the page's state. To see the other states, add `?state=error`, `?state=empty` or `?state=loading` to the URL. Add `?fail` to make saves fail.\n\nThe drawer's \"Save changes\" button is secondary, not primary, to keep \"New ticket\" as the only primary button.",
+      "denied": [
+        "Bash {\"command\":\"cd src/components; cat blocks/filter-bar/FilterBar.vue blocks/filter-bar/filter-bar.ts blocks/page-header/page-header.ts; grep -A25 \\\"defineProps\\\\|interface\\\" ui/pagination/Pagination.vue"
+      ]
+    },
+    {
+      "spec": 15,
+      "file": "15-file-manager.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.3200505,
+      "durationMs": 81898,
+      "summary": "The Files page is in `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I didn't open it in a browser or screenshot it at 375, 768 and 1280 px, so none of the behaviour below has been run.\n\nIt uses the list-filters layout, with Heart UI blocks and components copied into `src/`.\n\n- **Heading and primary action:** the heading is \"Files\". \"Upload files\" is the page's only primary button and opens a multi-file picker. Files dropped on the table area are accepted too. Dropping on the heading or search field isn't, which is narrower than \"drop anywhere\".\n- **Upload progress:** each new file appears as a row at the top with a progress bar and a percentage.\n- **Search:** a \"Search files\" field filters the table by name. When nothing matches, a \"no results\" message offers to clear the search.\n- **Table:** it is captioned \"Files\", with Name, Type, Size, Owner and Modified columns. The caption is visually hidden, because the page heading already says \"Files\" on screen.\n- **Empty:** the \"No files yet\" state with a \"Choose files\" button shows when there are no files. Add `?state=empty` to the URL to see it.\n- **Loading:** the page shows placeholder rows for about 0.9 seconds on load. Add `?state=loading` to keep it in that state.\n- **Error:** a seeded upload, \"Packaging-mockups.zip\", shows \"Upload failed\" with a \"Retry\" button beside it.\n- **Long names:** file names truncate to one line and show the full name in a tooltip, on hover or keyboard focus. The seed data includes one name over 100 characters.\n\nUploads are simulated with timers, and every one succeeds. There's no server, so the seeded failed upload is the only way to see the error state, and \"Retry\" restarts it as a simulated upload that succeeds. The seeded files are made up.\n\nI used the `add` icon on the empty state because the installed icon set has no document icon.",
+      "denied": [
+        "Bash {\"command\":\"python3 -I - <<'E'\\np='src/App.vue'\\ns=open(p).read()\\ns=s.replace('''  <TooltipProvider>\\n    <!-- The whole page takes dropped files; the header button opens the picker. -->\\n    <FileUp"
+      ]
+    },
+    {
+      "spec": 16,
+      "file": "16-analytics.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2973198999999999,
+      "durationMs": 62689,
+      "summary": "The Analytics screen is now `src/App.vue`. `heart-ui audit` passes and `pnpm build` succeeds. I haven't opened it in a browser or taken screenshots at 375, 768 and 1280 px.\n\n- **Layout:** it uses the dashboard layout with a header, a stats row and the table in the main region.\n- **Heading and action:** the heading is \"Analytics\", and \"Export\" is the one primary button. It downloads the period's top pages as a CSV and is disabled while loading or when there is no data.\n- **Date range:** the date range picker sits under the heading. It has typed start and end fields, plus a calendar button named \"Date range\" that opens a month view. The chosen period shows in the fields and under each measure. It defaults to the last 30 days, and dates after today are disabled.\n- **Measures:** visits, unique visitors and bounce rate.\n- **Table:** a table captioned \"Top pages\" with path, views, average time and exits. It has 50 rows, 10 to a page.\n- **Empty:** a period that ends before 1 January of the current year shows \"No data for this period\" in place of the measures and table.\n- **Loading:** placeholders show for the measures and table for about 0.6 seconds. This repeats each time you change the period.\n- **Error:** \"Analytics couldn't load\" appears with a \"Try again\" button. The data is generated in the page, so a load never fails on its own. The error branch is wired but nothing triggers it, and I haven't seen it render. A real API call would trigger it.\n- **Long paths:** they truncate, and the full path is available as a hover title and in the page text.\n\nThe numbers are sample data generated from the chosen period, not a real source.",
+      "denied": [
+        "Bash {\"command\":\"cd src && sed -i \\\"s#import type { DateRange } from 'reka-ui'#import type { DateRange } from '@/components/ui/date-range-picker'#; s#import { DateRangePicker } from#import { DateRangePicke"
+      ]
+    },
+    {
+      "spec": 17,
+      "file": "17-edit-article.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.24171599999999996,
+      "durationMs": 52422,
+      "summary": "I built the edit-article screen in `src/App.vue`, and `pnpm build` passes. `heart-ui audit` on `App.vue` alone passed in the last run, apart from one layout-root finding I then fixed. I haven't re-run it on `App.vue` since that fix. I haven't opened the page in a browser, so nothing has been checked by eye at 375, 768 or 1280 px.\n\nThe last audit I ran covered `App.vue` plus the copied-in layout and blocks, and it still reported 4 findings, all in the copied-in blocks. Three say a block's root isn't a layout. The fourth is a missing loading or error state in `PageHeader`'s actions. I left them because they sit in library source files, not in my screen.\n\n- **Fields:** \"Title\" is an auto-growing field, so a 200-character title wraps. \"Summary\" is a short text area. \"Body\" is a 16-row text area that scrolls inside itself. I also added Tags and a cover image field, which takes a URL, not an upload.\n- **Autosave:** edits save after 3 seconds of quiet. A \"Save status\" message is announced politely and reads \"Saving…\", \"All changes saved.\" or an error.\n- **Publish and Delete:** \"Publish\" is the only primary button. \"Delete article\" sits below a divider in its own \"Danger zone\" and opens a confirmation dialog first. Confirming only shows \"Article deleted.\" on the page, because there's no backend.\n- **States:** I switch between them with a `?state=` URL parameter.\n  - `?state=empty` shows blank fields with hint text.\n  - `?state=loading` shows placeholders for 1.5 seconds.\n  - `?state=error` makes autosave fail, says so in the save status, keeps the text and retries after 8 seconds.\n  - `?state=long` loads a 200-character title and a body of roughly 400 paragraphs, about 10,000 words.\n\nAutosave is simulated, since there's no real save call to connect to.",
+      "denied": [
+        "Bash {\"command\":\"sed -i 's|<div class=\\\"flex min-h-screen justify-center bg-background p-page-px text-foreground\\\">|<!-- -->|' src/App.vue\"}"
+      ]
+    },
+    {
+      "spec": 18,
+      "file": "18-notifications.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.2560667,
+      "durationMs": 58760,
+      "summary": "The notification center is now `src/App.vue`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I haven't run it in a browser or taken screenshots at 375, 768 and 1280 px.\n\n- **Layout:** it uses the `list-filters` layout. The page has a \"Notifications\" `PageHeader` with the primary button \"Mark all as read\". That button is disabled while loading, on error, or when nothing is unread.\n- **Tabs:** \"Unread\" shows a count badge after its name, and \"Read\" sits beside it. The list is labeled \"Notifications\". Each item is a link to what it is about, and unread items are bold with a dot.\n- **Marking read:** each unread item also has a \"Mark read\" button. Clearing items moves them to the Read tab and keeps the count current.\n- **Empty:** an empty list shows \"No unread notifications\" with a line saying you're all caught up.\n- **Loading:** skeleton rows show while notifications load. The page fakes this with a 900 ms timer.\n- **Error:** \"Notifications couldn't load\" appears with a \"Try again\" button.\n- **Long content:** long notification text wraps. Both lists page 10 at a time. The 235 sample items (35 unread, 200 read) are made up in the page.\n\nTo see the other states, add `?state=error` or `?state=empty` to the URL. Without it the page loads normally.\n\nI added the Heart UI items it needed under `src/`. `Tabs` sits inside the layout's data region, because the audit requires a layout as the root and `Tabs` can't wrap it.",
+      "denied": [
+        "Bash {\"command\":\"f=src/App.vue; python3 -I - \\\"$f\\\" <<'E'\\nimport sys,re\\np=sys.argv[1];s=open(p).read()\\ns=s.replace('  <Tabs v-model=\\\"tab\\\" class=\\\"p-page-px\\\">\\\\n    <ListFilters','  <ListFilters')\\ns="
+      ]
+    },
+    {
+      "spec": 19,
+      "file": "19-api-keys.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.37108089999999994,
+      "durationMs": 93506,
+      "summary": "The API keys page is in `src/App.vue`. `heart-ui audit` reports no failures on it and the blocks and layout it uses, and `pnpm build` passes. I didn't open it in a browser or take screenshots at 375, 768 and 1280 px, so it's untested at runtime.\n\n- **Layout:** it uses the `list-filters` layout with a page header, \"API keys\" as the heading and the primary \"Create key\" button. An \"API documentation\" link sits under the header; it points at a placeholder URL, `https://example.com/docs/api`.\n- **Table:** it's captioned \"API keys\". The caption is visually hidden because the page heading already says the same thing. Each row shows the name, the 8-character prefix, created, last used and the scopes. Each row has a \"Revoke\" button with the key's name for screen readers.\n- **Revoking:** the button opens a confirm dialog that names the key. If revoking fails, the error appears inside that dialog and it stays open.\n- **Creating:** the dialog asks for a name. It then shows the full key in a wrapping block, with a \"Copy key\" button, a warning that it won't be shown again and an error message if copying fails.\n- **States:**\n  - Loading: six skeleton rows.\n  - Load error: an error state with \"Try again\".\n  - Empty: a first-run state explaining what keys are for, with a \"Create key\" button. The header's button is the only primary one, so this one is secondary.\n  - Long names: they truncate with the full name in a tooltip.\n\nThe data is mock data, and nothing calls a real backend. Loading takes about 0.9 seconds, and the keys are the 6 sample ones from your spec.\n\nThe load-error state and the revoke-failure message are built but nothing triggers them yet. A new key is always created with the `read` scope.\n\nI fixed one audit finding along the way: the page root had to be a Heart UI layout, so the page now sits inside `ListFilters`. Because of that, the two dialogs live in the layout's unused `pagination` slot. They render in a portal, so that slot only holds them.",
+      "denied": [
+        "Bash {\"command\":\"cd src && python3 - <<'E'\\ns=open('App.vue').read()\\ns=s.replace(\\\"import PageHeader\\\",\\\"import ListFilters from '@/layouts/list-filters/ListFilters.vue'\\\\nimport PageHeader\\\")\\ns=s.replac",
+        "Bash {\"command\":\"grep -n \\\"<div class=\\\\\\\"mx-auto\\\\|</ListFilters>\\\\|<ConfirmDialog\\\\|^  </div>\\\\|</template>$\\\\|<template #\\\\|<Dialog v-model\\\\|</Dialog>\\\\|    </ListFilters\\\" src/App.vue\"}"
+      ]
+    },
+    {
+      "spec": 20,
+      "file": "20-audit-log.md",
+      "pass": true,
+      "score": {
+        "render": {
+          "pass": true
+        },
+        "audit": {
+          "pass": true
+        },
+        "axe": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "mustInclude": {
+          "pass": true
+        }
+      },
+      "costUsd": 0.35191960000000005,
+      "durationMs": 73195,
+      "summary": "The audit log page is built in `src/App.vue`, with the 10,000 sample events generated in `src/events.ts`. `pnpm build` passes and `heart-ui audit src/App.vue` reports no failures. I haven't opened the page in a browser or taken the 375, 768 and 1280 px screenshots, so the layout, the long-content wrapping and the interactions are untested.\n\n- **Layout:** It uses the `list-filters` layout. The \"Audit log\" heading and the primary \"Export\" button sit at the top. Filters are directly above the table, and pagination is below it on the trailing side.\n- **Filters:**\n  - \"Search events\" searches actor, action, target, IP and details.\n  - \"Event type\" and \"Actor\" are drop-downs with an \"All\" option.\n  - The \"Date range\" button opens a calendar and shows the chosen range. You press a start day, then an end day. I did it this way because the single-date calendar was the closest fit to a button that opens a calendar.\n- **Table:** It is captioned \"Audit log\", newest first, 50 rows per page.\n- **Export:** It downloads every event matching the current filters as a CSV, not just the current page.\n- **Loading:** Eight placeholder rows show while events load.\n- **Error:** Events that fail to load show an error with \"Try again\". Since the data is local, loading is a 0.5-second delay. To see the error state, add `?state=error` to the URL.\n- **Empty:** When nothing matches, the page says \"No events match the filters\" and offers a button to clear them.\n- **Long content:** Multi-line details and long targets wrap inside their columns instead of widening the table. The table scrolls sideways on narrow screens.\n\nI added the Heart UI components this page needs with `heart-ui add`. They are under `src/components`, `src/layouts` and `src/lib`.",
+      "denied": []
+    }
+  ]
+}

@@ -351,6 +351,8 @@ describe('AC-008 agent rule files', () => {
       '`heart-ui list`',
       '`search_items`',
       'One primary action per view',
+      'A button or link that shows text is named by it',
+      'A region such as `role="status"` takes one',
       'No raw values',
       'heart-ui audit <files>',
     ]) {

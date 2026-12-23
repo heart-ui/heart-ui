@@ -56,6 +56,7 @@ Use \`heart-ui list\` or the MCP \`search_items\` tool before writing new UI.
 - Semantic token utilities only: \`bg-primary\`, \`text-muted-foreground\`, \`h-control-md\`.
 - No raw values: no hex or named colors, no pixel or rem literals, no Tailwind palette or arbitrary-value classes.
 - One primary action per view.
+- A button or link that shows text is named by it: no \`aria-label\`; write the text to read as the name (\`Date range: Any date\`). An icon-only button takes one. A region such as \`role="status"\` takes one too: it isn't named from its content.
 - Every data region handles empty, loading, error, and long content.
 
 ## Verify
