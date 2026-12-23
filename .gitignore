@@ -4,6 +4,9 @@ dist/
 .nuxt/
 **/.vitepress/cache/
 **/.vitepress/dist/
+# A VitePress build's transient files: lint must never list them while a build runs beside it.
+**/.vitepress/.temp/
+**/*.timestamp-*.mjs
 coverage/
 test-results/
 playwright-report/

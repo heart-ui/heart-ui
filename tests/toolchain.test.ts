@@ -15,6 +15,21 @@ import {
 } from './toolchain.helpers.ts'
 
 describe('toolchain', () => {
+  // A docs build (tests/docs-build.test.ts runs one beside this suite) writes these and deletes
+  // them; lint listing one and then reading it after it's gone fails with ENOENT.
+  it.each([
+    'apps/docs/.vitepress/.temp/demo_blocks_chart-card.md.js',
+    'apps/docs/.vitepress/config.ts.timestamp-1797782405686-c751dd2e53956.mjs',
+  ])("lint and format skip the docs build's transient file %s", async (path) => {
+    const prettier = spawnSync('pnpm', ['exec', 'prettier', '--file-info', path], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+    expect(JSON.parse(prettier.stdout) as { ignored: boolean }).toMatchObject({ ignored: true })
+    const { ESLint } = (await import('eslint')) as typeof import('eslint')
+    expect(await new ESLint({ cwd: root }).isPathIgnored(join(root, path))).toBe(true)
+  })
+
   describe('pass on the scaffold', () => {
     it('scripts lint, format and typecheck are defined', () => {
       expect(Object.keys(manifest.scripts)).toEqual(

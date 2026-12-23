@@ -14,6 +14,8 @@ export default defineConfig(
     '**/.nuxt/',
     '**/.vitepress/cache/',
     '**/.vitepress/dist/',
+    '**/.vitepress/.temp/',
+    '**/*.timestamp-*.mjs',
     '**/coverage/',
     '**/test-results/',
     '**/playwright-report/',
