@@ -2,4 +2,4 @@
 'heart-ui': patch
 ---
 
-`settings` and `dashboard` 0.2.1: their docs and metadata say a row of three cards in a settings topic, such as billing's plans, goes side by side from 1280 px and stacks below, and that billing stays in `settings` rather than `dashboard`. No change to either layout's output.
+`settings` and `dashboard` 0.2.1: their docs and metadata say that billing, with its row of plan cards, stays in `settings` rather than `dashboard` (see `settings` 0.3.0's `wide`). No change to either layout's output.

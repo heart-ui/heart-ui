@@ -8,6 +8,11 @@ interface SettingsProps {
   navLabel?: string
   /** The topic's values are loading: sets `aria-busy` on the default region. */
   loading?: boolean
+  /**
+   * A topic with a row of cards, such as billing's plans: the nav sits above the options at
+   * every width, and the options fill the row up to `content-max`.
+   */
+  wide?: boolean
   class?: ClassValue
 }
 
@@ -16,6 +21,7 @@ defineOptions({ name: 'HSettings' })
 const props = withDefaults(defineProps<SettingsProps>(), {
   navLabel: 'Settings',
   loading: false,
+  wide: false,
   class: undefined,
 })
 const slots = defineSlots<{
@@ -36,7 +42,9 @@ const landmark = usePageLandmark()
     <!-- From 1024 px, not 768: beside the sidebar a quarter of a 768 px window is too narrow. -->
     <div
       v-if="slots.nav || slots.default"
-      :class="cn('grid min-w-0 gap-gap-lg', slots.nav && slots.default && 'lg:grid-cols-4')"
+      :class="
+        cn('grid min-w-0 gap-gap-lg', slots.nav && slots.default && !props.wide && 'lg:grid-cols-4')
+      "
     >
       <nav v-if="slots.nav" data-slot="settings-nav" :aria-label="props.navLabel" class="min-w-0">
         <slot name="nav" />
@@ -44,7 +52,13 @@ const landmark = usePageLandmark()
       <div
         v-if="slots.default"
         data-slot="settings-default"
-        :class="cn('w-full max-w-content-narrow min-w-0', slots.nav && 'lg:col-span-3')"
+        :class="
+          cn(
+            'w-full min-w-0',
+            props.wide ? 'max-w-content-max' : 'max-w-content-narrow',
+            slots.nav && !props.wide && 'lg:col-span-3',
+          )
+        "
         :aria-busy="props.loading ? 'true' : undefined"
       >
         <slot />

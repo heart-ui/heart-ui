@@ -6,6 +6,8 @@ import {
   mountDemo,
   unmountAll,
 } from '../../../apps/playground-vite/test/harness'
+import { SidebarContent, SidebarGroup, SidebarItem } from '@/components/ui/sidebar'
+import { AppShell } from '../app-shell'
 import { Settings } from '.'
 
 const apps: App[] = []
@@ -142,6 +144,61 @@ describe('Settings', () => {
       renderLayout()
       await settle()
       expect(box(region('nav')!).left).toBeGreaterThan(box(region('default')!).right)
+    })
+  })
+
+  describe('the wide prop', () => {
+    it.each([375, 768, 1024, 1280, 1920])(
+      'stacks the nav above the options at %i px',
+      async (width) => {
+        await page.viewport(width, 800)
+        renderLayout(regions, { wide: true })
+        await settle()
+        const nav = box(region('nav')!)
+        const content = box(region('default')!)
+        expect(content.top).toBeGreaterThan(nav.bottom)
+        expect(content.left).toBeCloseTo(nav.left, 0)
+      },
+    )
+
+    it.each([1280, 1920])(
+      'fills the row up to content-max at %i px, aligned to the start',
+      async (width) => {
+        await page.viewport(width, 800)
+        renderLayout(regions, { wide: true })
+        await settle()
+        const content = box(region('default')!)
+        const row = box(region('default')!.parentElement!)
+        expect(content.width).toBeCloseTo(Math.min(row.width, token('content-max')), 0)
+        expect(content.left).toBeCloseTo(row.left, 0)
+      },
+    )
+
+    it('fits three cards side by side from 1024 px inside app-shell with the nav', async () => {
+      await page.viewport(1024, 800)
+      mount(() =>
+        h(AppShell, null, {
+          sidebar: () =>
+            h(SidebarContent, null, () =>
+              h(SidebarGroup, { heading: 'Account' }, () =>
+                h(SidebarItem, { href: '#billing', active: true }, () => 'Billing'),
+              ),
+            ),
+          default: () =>
+            h(
+              Settings,
+              { wide: true },
+              {
+                header: () => h('h1', 'Billing'),
+                nav: () => h('a', { href: '#billing' }, 'Billing'),
+                default: () => h('div', 'Plans'),
+              },
+            ),
+        }),
+      )
+      await settle()
+      const width = box(region('default')!).width
+      expect(width).toBeGreaterThanOrEqual(3 * 200 + 2 * token('gap-md'))
     })
   })
 
