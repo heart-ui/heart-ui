@@ -744,6 +744,114 @@ function literalLevel(element: Element, name: string, pattern: RegExp): number |
   return match ? Number(match[1]) : null
 }
 
+// The level of the element an attribute names (`as="h2"`, `is="h2"`): a literal non-heading
+// (`as="p"`) is no heading; a bound value, a template literal (`h${level}`) included, is unknown.
+function elementLevel(element: Element, name: string): number | null | undefined {
+  const found = attr(element, name)!
+  if (isBound(found) && /\$\{/.test(found.value ?? '')) return null
+  const literal = stringValue(element, name)
+  if (literal === undefined) return null
+  const level = /^h([1-6])$/.exec(literal)
+  return level ? Number(level[1]) : undefined
+}
+
+// The string literals of a static value or a bound string or array of strings: `a`, `'a'`, `['a', 'b']`.
+function literalStrings(element: Element, name: string): string[] | undefined {
+  const found = attr(element, name)
+  if (!found || found.value === null) return undefined
+  if (!isBound(found)) return [found.value]
+  const value = found.value.trim()
+  const one = /^(['"`])([^'"`$]*)\1$/.exec(value)
+  if (one) return [one[2]!]
+  // Split, not one pattern over the array: an untrusted file's long attribute mustn't backtrack.
+  if (!value.startsWith('[') || !value.endsWith(']')) return undefined
+  const inner = value.slice(1, -1).trim()
+  if (!inner) return []
+  const items: string[] = []
+  for (const part of inner.split(',')) {
+    const item = /^(['"`])([^'"`$]*)\1$/.exec(part.trim())
+    if (!item) return undefined
+    items.push(item[2]!)
+  }
+  return items
+}
+
+const hasModel = (element: Element, prop: string) =>
+  element.attrs.some(
+    (item) =>
+      item.name === `v-model:${prop}` || (prop === 'model-value' && item.name === 'v-model'),
+  ) || !!attr(element, prop)
+
+/**
+ * Whether collapsed content is opened at load by a literal: the accordion item named in the
+ * accordion's `default-value`, or a collapsible with `default-open`; a v-model or bound state stays
+ * unknown. Every fact about an ancestor is worked out once per file, since an untrusted file can put
+ * thousands of contents under one ancestor with thousands of attributes.
+ */
+function openAtLoadChecker(): (element: Element) => boolean {
+  const nearestByName = new Map<string, Map<Element, Element | null>>()
+  const nearest = (element: Element, name: string): Element | null => {
+    let memo = nearestByName.get(name)
+    if (!memo) nearestByName.set(name, (memo = new Map()))
+    const path: Element[] = []
+    let found: Element | null = null
+    for (let at = element.parent; at; at = at.parent) {
+      const known = memo.get(at)
+      if (known !== undefined) {
+        found = known
+        break
+      }
+      if (componentName(at.tag) === name) {
+        found = at
+        memo.set(at, at)
+        break
+      }
+      path.push(at)
+    }
+    // Every ancestor passed on the way has the same nearest match as the element.
+    for (const at of path) memo.set(at, found)
+    return found
+  }
+  const openValues = new Map<Element, Set<string> | null>()
+  const opensOnLoad = (accordion: Element) => {
+    if (!openValues.has(accordion)) {
+      const values = hasModel(accordion, 'model-value')
+        ? undefined
+        : literalStrings(accordion, 'default-value')
+      openValues.set(accordion, values ? new Set(values) : null)
+    }
+    return openValues.get(accordion)!
+  }
+  const itemValues = new Map<Element, string | undefined>()
+  const itemValue = (item: Element) => {
+    if (!itemValues.has(item)) itemValues.set(item, stringValue(item, 'value'))
+    return itemValues.get(item)
+  }
+  const openCollapsibles = new Map<Element, boolean>()
+  const collapsibleOpen = (root: Element) => {
+    if (!openCollapsibles.has(root)) {
+      const found = hasModel(root, 'open') ? undefined : attr(root, 'default-open')
+      openCollapsibles.set(root, !!found && (!isBound(found) || found.value?.trim() === 'true'))
+    }
+    return openCollapsibles.get(root)!
+  }
+  return (element) => {
+    const name = componentName(element.tag)
+    if (name === 'AccordionContent') {
+      const item = nearest(element, 'AccordionItem')
+      const root = item && nearest(item, 'Accordion')
+      if (!item || !root) return false
+      const value = itemValue(item)
+      return value !== undefined && !!opensOnLoad(root)?.has(value)
+    }
+    if (name === 'CollapsibleContent') {
+      const root = nearest(element, 'Collapsible')
+      return !!root && collapsibleOpen(root)
+    }
+    return false
+  }
+}
+
 /** The heading level an element renders: a number, null when it can't be known, or undefined. */
 function headingLevel(element: Element): number | null | undefined {
   const native = /^h([1-6])$/.exec(element.tag)
@@ -754,16 +862,10 @@ function headingLevel(element: Element): number | null | undefined {
   if (name === 'AccordionTrigger') return 3
   if (name === 'CardTitle') {
     if (attr(element, 'as-child')) return null
-    if (!attr(element, 'as')) return 3
-    // A literal element that isn't a heading (`as="p"`) is no heading at all; a bound one is unknown.
-    // A template literal (`h${level}`, the registry's own idiom) is bound: unknown.
-    const found = attr(element, 'as')!
-    if (isBound(found) && /\$\{/.test(found.value ?? '')) return null
-    const literal = stringValue(element, 'as')
-    if (literal === undefined) return null
-    const level = /^h([1-6])$/.exec(literal)
-    return level ? Number(level[1]) : undefined
+    return attr(element, 'as') ? elementLevel(element, 'as') : 3
   }
+  if (element.tag === 'component')
+    return attr(element, 'is') ? elementLevel(element, 'is') : undefined
   if (name in headingBlocks) {
     const level = literalLevel(element, 'heading-level', /^([1-6])$/)
     return level === undefined ? headingBlocks[name]! : level
@@ -779,9 +881,19 @@ type Last = number | null
 
 function a9(ctx: Context): Finding[] {
   const findings: Finding[] = []
+  const openAtLoad = openAtLoadChecker()
   const visit = (element: Element, last: Last): Last => {
     // A tab panel is left out, but one of them renders: what the next heading follows is unknown.
-    if (isClosedOverlay(element)) return componentName(element.tag) === 'TabsContent' ? null : last
+    if (isClosedOverlay(element) && !openAtLoad(element))
+      return componentName(element.tag) === 'TabsContent' ? null : last
+    // A closed details shows only its summary; a bound open leaves what follows unknown.
+    if (element.tag === 'details' && !(attr(element, 'open') && !isBound(attr(element, 'open')!))) {
+      const summary = element.children.filter(
+        (child): child is Element => child.kind === 'element' && child.tag === 'summary',
+      )
+      const end = children(summary, last)
+      return attr(element, 'open') ? null : end
+    }
     const level = headingLevel(element)
     let now = last
     if (level !== undefined) {

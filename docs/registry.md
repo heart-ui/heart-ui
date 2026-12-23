@@ -212,12 +212,15 @@ a router) and `import type` make no part, and files that only import each
 other have no screen, so they keep both checks. A relative import
 resolves from the importer; `@/` and `~/` resolve under `src/`, `app/` or
 the project root. A part named alone is audited as a screen. A9 reads
-headings in template order: a native `h1`–`h6`, `PageHeader` (an `h1`),
-`CardTitle` (its `as`, `h3` by default), `AccordionTrigger` (an `h3`) and the blocks with a
-`heading-level` prop at theirs (or its default). Each `v-if` branch starts from the
-heading before the chain; a bound level, the first heading in a file and
-headings in content not rendered at load (such as a modal, drawer,
-popover, menu, tab panel or collapsed accordion) pass. Text output
+headings in template order: a native `h1`–`h6`, `<component>` (its `is`),
+`PageHeader` (an `h1`), `CardTitle` (its `as`, `h3` by default),
+`AccordionTrigger` (an `h3`) and the blocks with a `heading-level` prop at
+theirs (or its default). Each `v-if` branch starts from the heading before
+the chain; a bound level and the first heading in a file pass. Content not
+rendered at load is left out: a modal, drawer, popover or menu, a tab
+panel, a closed `<details>` (its summary counts), and collapsed accordion
+or collapsible content, unless a literal opens it at load (the item named
+in the accordion's `default-value`, or a collapsible's `default-open`). Text output
 is one line per finding, `<file>:<line>  <id>  <message>`, then a summary.
 `--json` prints one line:
 
