@@ -106,3 +106,4 @@
 - 2026-12-23 update knowledge/gotchas/cli.md — agents read item metadata; agent rules that overreach (P3-25)
 - 2026-12-23 update knowledge/gotchas/registry-items.md — Vue drops the space between elements on separate lines (P3-25)
 - 2026-12-23 update knowledge/gotchas/cli.md — audit work per element must not repeat per ancestor (A9 tickets)
+- 2026-12-24 update knowledge/gotchas/test-harness.md — the toolchain flake is fixed: docs build temp files ignored
