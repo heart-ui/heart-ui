@@ -1,4 +1,12 @@
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -88,7 +96,7 @@ function lineOf(source: string, needle: string): number {
   return source.slice(0, source.indexOf(needle)).split('\n').length
 }
 
-const ids = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']
+const ids = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9']
 
 describe('audit', () => {
   it('passes every check on the reference screen', async () => {
@@ -365,6 +373,155 @@ const { data: actions } = useActions()
     const siblings = `<Dialog><DialogContent>One</DialogContent></Dialog>
       <ConfirmDialog title-label="Delete?" />`
     expect((await checks(screen('', siblings))).A8?.pass).toBe(true)
+  })
+
+  // A9 over a screen whose data region is `data` (the header holds the page's h1).
+  const a9 = async (data: string) => {
+    const source = screen(data)
+    return { source, result: (await checks(source)).A9! }
+  }
+
+  it('AC-001 A9 skipped level: fails a heading more than one level below the one before', async () => {
+    const { source, result } = await a9('<h3>Recent orders</h3>')
+    expect(result.pass).toBe(false)
+    expect(result.findings).toHaveLength(1)
+    expect(result.findings[0]?.line).toBe(lineOf(source, '<h3>'))
+    expect(result.findings[0]?.message).toMatch(/h3[^]*follows an h1/)
+    expect(result.findings[0]?.message).toMatch(/one level at a time/)
+    expect(
+      (await a9('<h2>Orders</h2><h3>Recent</h3><h4>Today</h4><h2>Refunds</h2>')).result.pass,
+    ).toBe(true)
+    expect(
+      (await a9('<h2>Orders</h2><h3>Recent</h3><h2>Refunds</h2><h3>Last week</h3>')).result.pass,
+    ).toBe(true)
+  })
+
+  it('AC-002 A9 Heart UI parts: reads their heading levels', async () => {
+    const header = (body: string) => `<PageHeader title="Orders" />${body}`
+    const fails = async (body: string) =>
+      (await checks(`<template><div>${header(body)}</div></template>\n`)).A9!.pass === false
+    expect(await fails('<Card><CardHeader><CardTitle>Plan</CardTitle></CardHeader></Card>')).toBe(
+      true,
+    )
+    expect(
+      await fails('<Card><CardHeader><CardTitle as="h2">Plan</CardTitle></CardHeader></Card>'),
+    ).toBe(false)
+    expect(await fails('<FormSection title="Profile" />')).toBe(false)
+    expect(await fails('<FormSection title="Profile" heading-level="3" />')).toBe(true)
+    expect(await fails('<ChartCard title="Revenue" :heading-level="4" />')).toBe(true)
+    expect(await fails('<ActivityFeed :items="items" /><h3>Notes</h3>')).toBe(false)
+    expect(await fails('<div role="heading" aria-level="4">Notes</div>')).toBe(true)
+    expect(await fails('<div role="heading" aria-level="2">Notes</div>')).toBe(false)
+    // AccordionTrigger is Reka's AccordionHeader, an h3.
+    expect(
+      await fails(
+        '<Accordion><AccordionItem value="a"><AccordionTrigger>Q</AccordionTrigger></AccordionItem></Accordion>',
+      ),
+    ).toBe(true)
+    expect(
+      await fails(
+        '<h2>FAQ</h2><Accordion><AccordionItem value="a"><AccordionTrigger>Q</AccordionTrigger></AccordionItem></Accordion>',
+      ),
+    ).toBe(false)
+    // An accordion's h3 is fixed, so the message asks for a heading before it.
+    const accordion = (
+      await checks(
+        `<template><div><PageHeader title="FAQ" /><Accordion><AccordionItem value="a"><AccordionTrigger>Q</AccordionTrigger></AccordionItem></Accordion></div></template>\n`,
+      )
+    ).A9!
+    expect(accordion.findings[0]?.message).toMatch(/always an h3[^]*put an h2 before it/)
+    // A literal as that isn't a heading isn't one: it neither counts nor resets the outline.
+    for (const as of ['p', 'div', 'span'])
+      expect(
+        await fails(`<Card><CardTitle as="${as}">5</CardTitle></Card><h4>Notes</h4>`),
+        as,
+      ).toBe(true)
+    // SignInCard is an h1 by default, so the h2 after it is in order.
+    expect(
+      (await checks('<template><Auth><SignInCard /><h2>Help</h2></Auth></template>\n')).A9!.pass,
+    ).toBe(true)
+  })
+
+  it('AC-003 A9 unknown levels: a bound level, the heading after it and the first heading pass', async () => {
+    expect(
+      (await a9('<Card><CardTitle :as="level">Plan</CardTitle></Card><h5>Notes</h5>')).result.pass,
+    ).toBe(true)
+    expect(
+      (await a9('<FormSection title="Profile" :heading-level="level" /><h6>Notes</h6>')).result
+        .pass,
+    ).toBe(true)
+    expect(
+      (await checks('<template><div><h3>Part title</h3><h4>Detail</h4></div></template>\n')).A9!
+        .pass,
+    ).toBe(true)
+    expect(
+      (await a9('<FormSection title="Profile" :heading-level="`${level}`" /><h6>Notes</h6>')).result
+        .pass,
+    ).toBe(true)
+    // The registry's own idiom: a template literal is bound, so unknown.
+    expect(
+      (await a9('<Card><CardTitle :as="`h${level}`">Plan</CardTitle></Card><h5>Notes</h5>')).result
+        .pass,
+    ).toBe(true)
+  })
+
+  it('AC-004 A9 v-if branches: each is judged against the heading before the chain', async () => {
+    const skipped = await a9('<h2 v-if="pending">Loading</h2><h3 v-else>Orders</h3>')
+    expect(skipped.result.pass).toBe(false)
+    expect(skipped.result.findings[0]?.line).toBe(lineOf(skipped.source, '<h3 v-else'))
+    expect(
+      (await a9('<h2 v-if="pending">Loading</h2><h2 v-else>Orders</h2><h3>Recent</h3>')).result
+        .pass,
+    ).toBe(true)
+    expect(
+      (
+        await a9(
+          '<h2 v-if="a">A</h2><div v-else-if="b"><h2>B</h2><h3>B1</h3></div><p v-else>None</p><h4>After</h4>',
+        )
+      ).result.pass,
+    ).toBe(true)
+  })
+
+  it('AC-005 A9 overlays: headings in a modal or a popover are left out', async () => {
+    const dialog = `<Dialog><DialogContent><DialogTitle>Delete</DialogTitle><h4>Warning</h4></DialogContent></Dialog><h2>Orders</h2>`
+    expect((await a9(dialog)).result.pass).toBe(true)
+    const popover = `<Popover><PopoverContent><h5>Filters</h5></PopoverContent></Popover><h2>Orders</h2>`
+    expect((await a9(popover)).result.pass).toBe(true)
+    const menu = `<DropdownMenu><DropdownMenuContent><h6>More</h6></DropdownMenuContent></DropdownMenu>`
+    expect((await a9(menu)).result.pass).toBe(true)
+    for (const kind of ['Drawer', 'Sheet']) {
+      const closed = `<${kind}><${kind}Content><h4>Edit</h4></${kind}Content></${kind}><h2>Orders</h2>`
+      expect((await a9(closed)).result.pass, kind).toBe(true)
+    }
+    // One panel renders, which isn't known here: the heading after the tabs passes.
+    const afterTabs = `<Tabs><TabsContent value="a"><h2>A</h2></TabsContent><TabsContent value="b"><h2>B</h2></TabsContent></Tabs><h3>Next</h3>`
+    expect((await a9(afterTabs)).result.pass).toBe(true)
+    // Only the selected tab's panel renders.
+    const tabs = `<h2>Plans</h2><Tabs><TabsContent value="a"><h5>A</h5></TabsContent><TabsContent value="b"><h6>B</h6></TabsContent></Tabs>`
+    expect((await a9(tabs)).result.pass).toBe(true)
+    // Collapsed content isn't rendered at load either; the trigger's h3 still counts.
+    for (const kind of ['Accordion', 'Collapsible']) {
+      const collapsed = `<h2>FAQ</h2><${kind}><${kind}Content><h5>More</h5></${kind}Content></${kind}><h3>Next</h3>`
+      expect((await a9(collapsed)).result.pass, kind).toBe(true)
+    }
+  })
+
+  it('AC-006 A9 listed: every doc that lists the checks names A9', () => {
+    const repo = join(import.meta.dirname, '../../..')
+    const read = (path: string) => readFileSync(join(repo, path), 'utf8')
+    expect(read('docs/agent-support.md')).toMatch(/\| `A9` \| Headings go down one level at a time/)
+    expect(read('apps/docs/start/building-a-screen.md')).toMatch(/\| `A9` \|/)
+    expect(read('docs/registry.md')).toContain('A1 to A9')
+    expect(read('README.md')).toContain('`A1`–`A9`')
+    expect(read('packages/cli/src/commands/audit.ts')).toContain('A1 to A9')
+    expect(read('packages/mcp/src/server.ts')).toContain('A1 to A9')
+    for (const path of [
+      'docs/registry.md',
+      'README.md',
+      'packages/cli/src/commands/audit.ts',
+      'packages/mcp/src/server.ts',
+    ])
+      expect(read(path), path).not.toMatch(/A1 to A8|`A1`–`A8`/)
   })
 
   it('AC-009 output and exit codes', async () => {

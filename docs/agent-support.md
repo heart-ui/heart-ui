@@ -98,6 +98,7 @@ them, and the screen answers for them. A script that imports a screen
 | `A6` | No `reka-ui` import in app code |
 | `A7` | Interactive elements have accessible names |
 | `A8` | No modal opened from inside a modal |
+| `A9` | Headings go down one level at a time: none more than one level below the heading before it |
 
 ## Benchmark
 

@@ -286,7 +286,7 @@ export function createServer(source: Source, root: string): McpServer {
     {
       title: 'Audit Heart UI screens',
       description:
-        'Check screen files against the Heart UI checklist (A1 to A8), as `heart-ui audit --json` does. Paths are relative to the project folder.',
+        'Check screen files against the Heart UI checklist (A1 to A9), as `heart-ui audit --json` does. Paths are relative to the project folder.',
       inputSchema: object(
         {
           paths: {
