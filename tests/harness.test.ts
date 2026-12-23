@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -30,6 +31,17 @@ const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-
   .split('\0')
   .filter((file) => file && existsSync(join(root, file)))
 
+// Every workspace folder's own node_modules (pnpm-workspace.yaml: apps/*, packages/*, benchmark),
+// so a package that runs its tests as a project of another, such as chart-echarts in test:browser,
+// resolves its dependencies in the sandbox as in the working tree.
+const linkedModules = [
+  'node_modules',
+  ...['apps', 'packages'].flatMap((group) =>
+    readdirSync(join(root, group)).map((name) => `${group}/${name}/node_modules`),
+  ),
+  'benchmark/node_modules',
+].filter((modules) => existsSync(join(root, modules)))
+
 function sandbox(files: Record<string, string>) {
   const dir = mkdtempSync(join(tmpdir(), 'heart-ui-harness-'))
   sandboxes.push(dir)
@@ -37,13 +49,7 @@ function sandbox(files: Record<string, string>) {
     mkdirSync(dirname(join(dir, file)), { recursive: true })
     cpSync(join(root, file), join(dir, file))
   }
-  for (const modules of [
-    'node_modules',
-    'apps/playground-vite/node_modules',
-    'apps/playground-nuxt/node_modules',
-  ]) {
-    symlinkSync(join(root, modules), join(dir, modules))
-  }
+  for (const modules of linkedModules) symlinkSync(join(root, modules), join(dir, modules))
   for (const [file, content] of Object.entries(files)) {
     mkdirSync(dirname(join(dir, file)), { recursive: true })
     writeFileSync(join(dir, file), content)
