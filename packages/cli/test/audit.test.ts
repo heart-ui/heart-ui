@@ -524,6 +524,83 @@ const { data: actions } = useActions()
       expect(read(path), path).not.toMatch(/A1 to A8|`A1`–`A8`/)
   })
 
+  it('AC-001 A9 component is: reads a dynamic component through is', async () => {
+    const skip = await a9('<component is="h4">Notes</component>')
+    expect(skip.result.pass).toBe(false)
+    expect(skip.result.findings[0]?.message).toMatch(/<component> \(an h4\) follows an h1/)
+    expect(
+      (await a9('<component :is="`h${level}`">Notes</component><h5>More</h5>')).result.pass,
+    ).toBe(true)
+    expect((await a9('<component :is="tag">Notes</component><h5>More</h5>')).result.pass).toBe(true)
+    expect((await a9('<component is="div">Notes</component><h4>More</h4>')).result.pass).toBe(false)
+    expect((await a9('<component is="h2">Notes</component><h3>More</h3>')).result.pass).toBe(true)
+  })
+
+  it('AC-002 A9 details: a closed details counts only its summary', async () => {
+    expect(
+      (await a9('<details><summary>More</summary><h4>Hidden</h4></details><h2>Next</h2>')).result
+        .pass,
+    ).toBe(true)
+    expect((await a9('<details><summary><h4>More</h4></summary></details>')).result.pass).toBe(
+      false,
+    )
+    expect(
+      (await a9('<details open><summary>More</summary><h4>Shown</h4></details>')).result.pass,
+    ).toBe(false)
+    expect(
+      (
+        await a9(
+          '<details :open="expanded"><summary>More</summary><h2>Maybe</h2></details><h5>Next</h5>',
+        )
+      ).result.pass,
+    ).toBe(true)
+  })
+
+  it('AC-003 A9 open at load: reads the accordion item or collapsible open at load', async () => {
+    const accordion = (open: string) =>
+      `<h2>FAQ</h2><Accordion ${open}><AccordionItem value="a"><AccordionTrigger>A</AccordionTrigger><AccordionContent><h5>Deep</h5></AccordionContent></AccordionItem><AccordionItem value="b"><AccordionTrigger>B</AccordionTrigger><AccordionContent><h6>Deeper</h6></AccordionContent></AccordionItem></Accordion>`
+    const open = await a9(accordion('default-value="a"'))
+    expect(open.result.pass).toBe(false)
+    expect(open.result.findings).toHaveLength(1)
+    expect(open.result.findings[0]?.line).toBe(lineOf(open.source, '<h5>'))
+    const second = await a9(accordion(':default-value="[\'b\']"'))
+    expect(second.result.findings).toHaveLength(1)
+    expect(second.result.findings[0]?.line).toBe(lineOf(second.source, '<h6>'))
+    expect((await a9(accordion('v-model="openItem"'))).result.pass).toBe(true)
+    expect((await a9(accordion(''))).result.pass).toBe(true)
+    const collapsible = (attrs: string) =>
+      `<h2>More</h2><Collapsible ${attrs}><CollapsibleContent><h4>Inside</h4></CollapsibleContent></Collapsible>`
+    expect((await a9(collapsible('default-open'))).result.pass).toBe(false)
+    expect((await a9(collapsible(':default-open="true"'))).result.pass).toBe(false)
+    expect((await a9(collapsible(':default-open="false"'))).result.pass).toBe(true)
+    expect((await a9(collapsible('v-model:open="shown"'))).result.pass).toBe(true)
+  })
+
+  it('AC-003 A9 open at load stays bounded on crafted files', async () => {
+    const slow: Record<string, string> = {
+      'Attrs.vue': `<template><Accordion${' a'.repeat(120_000)}><AccordionItem value="a">${'<AccordionContent/>'.repeat(12_000)}</AccordionItem></Accordion></template>`,
+      'Open.vue': `<template><Accordion :default-value="[${"'a',".repeat(50_000)}'a']"><AccordionItem value="a">${'<AccordionContent/>'.repeat(12_000)}</AccordionItem></Accordion></template>`,
+      'Collapsibles.vue': `<template><Collapsible${' a'.repeat(120_000)}>${'<CollapsibleContent/>'.repeat(12_000)}</Collapsible></template>`,
+      'Walk.vue': `<template>${`<${'a-'.repeat(700)}a>`.repeat(250)}${'<CollapsibleContent/>'.repeat(5_000)}</template>`,
+    }
+    for (const [name, text] of Object.entries(slow)) {
+      const start = performance.now()
+      const result = await audit({ [name]: text }, [name])
+      expect(result.err, name).toBe('')
+      expect(performance.now() - start, name).toBeLessThan(3000)
+    }
+  }, 120_000)
+
+  it('AC-004 A9 tickets documented: registry.md says what A9 reads now', () => {
+    const registry = readFileSync(
+      join(import.meta.dirname, '../../../docs/registry.md'),
+      'utf8',
+    ).replace(/\s+/g, ' ')
+    expect(registry).toMatch(/`<component>` \(its `is`\)/)
+    expect(registry).toMatch(/a closed `<details>`/)
+    expect(registry).toMatch(/`default-value`/)
+  })
+
   it('AC-009 output and exit codes', async () => {
     const bad = screen('', '<button type="button">Export</button>')
     const failing = await audit({ 'Bad.vue': bad, 'Good.vue': screen() }, ['Bad.vue', 'Good.vue'])
