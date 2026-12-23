@@ -1,6 +1,6 @@
 {
   "name": "settings",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "components": [
     {
       "name": "Settings",
@@ -18,6 +18,13 @@
           "required": false,
           "default": "false",
           "description": "The topic's values are loading: sets `aria-busy` on the default region."
+        },
+        {
+          "name": "wide",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "A topic with a row of cards, such as billing's plans: the nav sits above the options at\nevery width, and the options fill the row up to `content-max`."
         }
       ],
       "slots": [

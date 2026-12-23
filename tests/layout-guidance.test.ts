@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -30,14 +30,10 @@ const meta = (name: string) =>
   ).meta
 
 describe('P3-25 settings width', () => {
-  it('AC-002 settings says a row of three cards goes side by side from 1280 px and stacks below', () => {
+  it('AC-002 settings keeps billing in settings and drops the 768 px claim', () => {
     const settings = read('registry/layouts/settings/settings.md')
-    expect(settings).toMatch(/three cards side by side from 1280 px/)
-    expect(settings).toMatch(/stack/)
     expect(settings).toMatch(/billing/)
     expect(settings).not.toMatch(/from 768 px/)
-    // What get_item and search_items give an agent along with the page.
-    expect(meta('settings').regions.default).toMatch(/three cards side by side from 1280 px/)
   })
 
   it('AC-002 dashboard sends settings topics such as billing to settings', () => {
@@ -48,7 +44,6 @@ describe('P3-25 settings width', () => {
   })
 
   it('AC-002 both layouts move to a new patch version, since their published metadata changed', () => {
-    expect(meta('settings').version).toBe('0.2.1')
     expect(meta('dashboard').version).toBe('0.2.1')
   })
 })
@@ -61,5 +56,59 @@ describe('P3-25 accessible names', () => {
     expect(actions).toMatch(/no `aria-label`/)
     expect(actions).toContain('`Date range: Any date`')
     expect(actions).toMatch(/icon-only/i)
+  })
+})
+
+describe('settings wide', () => {
+  it('AC-004 settings.md lists wide and tells a topic with a row of cards to set it', () => {
+    const settings = read('registry/layouts/settings/settings.md')
+    expect(settings).toMatch(/\/\*\*[^*]*\*\/ wide\?: boolean/)
+    expect(settings).toMatch(/row of cards, such as billing's plans, sets `wide`/)
+    expect(settings).not.toMatch(/stacks below|from 1280 px/)
+  })
+
+  it('AC-004 its wide example goes three across from 1024 px, never at 768', () => {
+    const raw = readFileSync(join(root, 'registry/layouts/settings/settings.md'), 'utf8')
+    const example = raw.slice(
+      raw.indexOf('<Settings wide>'),
+      raw.indexOf('</Settings>', raw.indexOf('<Settings wide>')),
+    )
+    expect(example).toContain('lg:grid-cols-3')
+    expect(example).not.toMatch(/\bmd:grid-cols-3/)
+    // Its nav is a row: no vertical list, no full-width buttons.
+    expect(example).not.toMatch(/lg:flex-col|w-full/)
+  })
+
+  it('AC-004 says a wide topic writes its nav as a row, and that the nav moves above', () => {
+    const settings = read('registry/layouts/settings/settings.md')
+    expect(settings).toMatch(/a wide topic[^.]*nav[^.]*row[^.]*without `lg:flex-col`/i)
+    expect(settings).toMatch(/moves above/)
+  })
+
+  it('AC-004 the metadata agents read says the same', () => {
+    const regionText = meta('settings').regions.default
+    expect(regionText).toMatch(/row of cards, such as billing's plans, sets wide/)
+    expect(regionText).not.toMatch(/1280 px|stacks below/)
+  })
+})
+
+describe('settings version', () => {
+  it('AC-005 settings is at 0.3.0, its snapshot lists wide, and a changeset bumps heart-ui by a minor', () => {
+    expect(meta('settings').version).toBe('0.3.0')
+    const api = JSON.parse(
+      readFileSync(join(root, 'registry/layouts/settings/settings.api.json'), 'utf8'),
+    ) as {
+      version: string
+      components: { props: { name: string }[] }[]
+    }
+    expect(api.version).toBe('0.3.0')
+    expect(api.components.flatMap((c) => c.props.map((p) => p.name))).toContain('wide')
+    const changesets = readdirSync(join(root, '.changeset')).filter((f) => f.endsWith('.md'))
+    expect(
+      changesets.some((f) => {
+        const text = readFileSync(join(root, '.changeset', f), 'utf8')
+        return /'heart-ui': minor/.test(text) && /`settings`[^\n]*`wide`/.test(text)
+      }),
+    ).toBe(true)
   })
 })

@@ -29,6 +29,8 @@ interface SettingsProps {
   navLabel?: string
   /** The topic's values are loading: sets aria-busy on the default region. */
   loading?: boolean
+  /** A topic with a row of cards: the nav sits above, the options fill the row. */
+  wide?: boolean
   class?: ClassValue
 }
 ```
@@ -63,15 +65,19 @@ Settings have no empty state: a topic always has options.
   sideways.
 - 1024 px and wider: the nav takes the first quarter of the row and the
   options the rest, `gap-lg` apart; the nav is on the start side, the right in
-  right-to-left text.
+  right-to-left text. In a `wide` topic the nav stays above the options.
 
-The options are capped at `content-narrow`, aligned to the start. Inside
-`app-shell` with the nav, that fits three cards side by side from 1280 px
-(about 230 px each), such as billing's plans: give a row of cards a grid
-that goes three across at `xl` and stacks below. A topic with a row of
-cards stays in `settings`. The
-header and the row sit `section-gap` apart. A region with no slot renders
-nothing; the options alone fill the row.
+The options are capped at `content-narrow`, aligned to the start: the
+width forms read best at. A topic with a row of cards, such as billing's
+plans, sets `wide`: the nav sits above the options at every width, as below
+1024 px, and the options fill the row up to `content-max`, so three cards
+fit side by side from 1024 px inside `app-shell`. Such a topic stays in
+`settings`. In a wide topic, write the nav as a row: the same list without
+`lg:flex-col` and without full-width buttons. Going from a normal topic to
+a wide one, the nav moves above the options; set `wide` on every topic of
+the area if it shouldn't move. The header and the row sit `section-gap`
+apart. A region with no slot renders nothing; the options alone fill the
+row.
 
 ## Keyboard
 
@@ -118,6 +124,21 @@ shell, its root is the page's `main`. Update `app-shell` to 0.2.0 or later with 
     <a href="/settings/billing">Billing</a>
   </template>
   <Switch v-model="weeklySummary">Weekly summary</Switch>
+</Settings>
+```
+
+```vue
+<!-- Billing's plans are a row of cards: wide gives them the whole row. -->
+<Settings wide>
+  <template #nav>
+    <ul class="flex flex-wrap gap-gap-sm">
+      <li><a href="/settings/general">General</a></li>
+      <li><a href="/settings/billing" aria-current="page">Billing</a></li>
+    </ul>
+  </template>
+  <div class="grid gap-gap-md lg:grid-cols-3">
+    <Card v-for="plan in plans" :key="plan.name">…</Card>
+  </div>
 </Settings>
 ```
 
