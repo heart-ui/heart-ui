@@ -9,10 +9,10 @@ const extensions = new Set(['.vue', '.ts', '.tsx', '.mts', '.js', '.jsx', '.mjs'
 // Screens are small; the cap keeps a hostile file from holding the audit (or the MCP server) up.
 const MAX_BYTES = 512 * 1024
 
-/** The `audit` command: the screen checklist A1 to A8 (docs/agent-support.md). */
+/** The `audit` command: the screen checklist A1 to A9 (docs/agent-support.md). */
 export function createAudit(): Command {
   return {
-    summary: 'Check screen files against the Heart UI checklist (A1 to A8).',
+    summary: 'Check screen files against the Heart UI checklist (A1 to A9).',
     usage: 'heart-ui audit <file...> [--json]',
     options: {
       json: { type: 'boolean', description: 'Print the results as JSON.' },

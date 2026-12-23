@@ -160,6 +160,7 @@ when any check fails, and `--json` prints the results for a script.
 | `A6` | No `reka-ui` import in app code |
 | `A7` | Interactive elements have accessible names |
 | `A8` | No modal opened from inside a modal |
+| `A9` | Headings go down one level at a time: none more than one level below the heading before it |
 
 Name the screen and the components you split out of it in one call:
 A1 and A5 are screen checks, so a component the screen imports passes them

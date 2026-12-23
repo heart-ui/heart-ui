@@ -100,7 +100,7 @@ For full Vite and Nuxt 4 setup guides, visit the
 | `heart-ui diff [item]` | Show unified diffs between installed files and the latest registry version |
 | `heart-ui update [item]` | Update unmodified files cleanly or three-way merge locally edited files |
 | `heart-ui theme <path-or-url>` | Regenerate `tokens.css` from a six-knob JSON theme file |
-| `heart-ui audit <file...>` | Run static UI quality and accessibility checks (`A1`–`A8`, `--json`) |
+| `heart-ui audit <file...>` | Run static UI quality and accessibility checks (`A1`–`A9`, `--json`) |
 
 Heart UI uses the shadcn registry schema, so third-party registries work out of
 the box via `heart-ui add @scope/<item>`. See [docs/registry.md](docs/registry.md)
@@ -166,7 +166,7 @@ Cursor, and Codex can discover and compose UI reliably without guessing:
   component metadata (`<name>.api.json`).
 - **Static screen auditing:** `heart-ui audit` checks layout usage, token-only
   styling, raw HTML controls, primary action limits, loading/empty/error
-  states, and accessible names (`A1`–`A8`).
+  states, and accessible names (`A1`–`A9`).
 - **MCP server and benchmark:** `@heart-ui/mcp` (stdio transport) and a
   20-screen automated benchmark are tracked in
   [docs/agent-support.md](docs/agent-support.md).

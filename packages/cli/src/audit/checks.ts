@@ -25,7 +25,7 @@ import {
   TooDeepError,
 } from './scan.ts'
 
-export const checkIds = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'] as const
+export const checkIds = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'] as const
 export type CheckId = (typeof checkIds)[number]
 export type Finding = { line: number; message: string }
 export type CheckResult = { id: CheckId; pass: boolean; findings: Finding[] }
@@ -716,6 +716,132 @@ function a8(ctx: Context): Finding[] {
     }))
 }
 
+// Heading levels of the Heart UI parts that render one: the blocks' `heading-level` defaults.
+const headingBlocks: Record<string, number> = {
+  SignInCard: 1,
+  ActivityFeed: 2,
+  ChartCard: 2,
+  FileUploadPanel: 2,
+  FormSection: 2,
+  NotificationList: 2,
+  ProfileSummary: 2,
+}
+// Content that isn't rendered when the page loads, where axe reads the outline: a modal, the
+// content of a drawer, sheet, popover or menu, a collapsed accordion or collapsible panel, and a
+// tab panel (only the selected one renders, and which is unknown here).
+const isClosedOverlay = (element: Element) =>
+  isModal(element) ||
+  /^(Drawer|Sheet|Popover|DropdownMenu|ContextMenu|Tooltip|HoverCard|Select|Combobox|NavigationMenu|Accordion|Collapsible|Tabs)Content$/.test(
+    componentName(element.tag),
+  )
+
+// A level from a literal (`2`, `"h2"`), or null when it's bound to something else.
+function literalLevel(element: Element, name: string, pattern: RegExp): number | null | undefined {
+  const found = attr(element, name)
+  if (!found) return undefined
+  const value = (found.value ?? '').trim()
+  const match = pattern.exec(isBound(found) ? value.replace(/^(['"`])(.*)\1$/, '$2') : value)
+  return match ? Number(match[1]) : null
+}
+
+/** The heading level an element renders: a number, null when it can't be known, or undefined. */
+function headingLevel(element: Element): number | null | undefined {
+  const native = /^h([1-6])$/.exec(element.tag)
+  if (native) return Number(native[1])
+  const name = componentName(element.tag)
+  if (name === 'PageHeader') return 1
+  // Reka's AccordionHeader, which AccordionTrigger renders, is an h3.
+  if (name === 'AccordionTrigger') return 3
+  if (name === 'CardTitle') {
+    if (attr(element, 'as-child')) return null
+    if (!attr(element, 'as')) return 3
+    // A literal element that isn't a heading (`as="p"`) is no heading at all; a bound one is unknown.
+    // A template literal (`h${level}`, the registry's own idiom) is bound: unknown.
+    const found = attr(element, 'as')!
+    if (isBound(found) && /\$\{/.test(found.value ?? '')) return null
+    const literal = stringValue(element, 'as')
+    if (literal === undefined) return null
+    const level = /^h([1-6])$/.exec(literal)
+    return level ? Number(level[1]) : undefined
+  }
+  if (name in headingBlocks) {
+    const level = literalLevel(element, 'heading-level', /^([1-6])$/)
+    return level === undefined ? headingBlocks[name]! : level
+  }
+  if (stringValue(element, 'role') === 'heading') {
+    return literalLevel(element, 'aria-level', /^([1-6])$/) ?? null
+  }
+  return undefined
+}
+
+// The level a heading follows: a number, or null when it's unknown (the start of a file included).
+type Last = number | null
+
+function a9(ctx: Context): Finding[] {
+  const findings: Finding[] = []
+  const visit = (element: Element, last: Last): Last => {
+    // A tab panel is left out, but one of them renders: what the next heading follows is unknown.
+    if (isClosedOverlay(element)) return componentName(element.tag) === 'TabsContent' ? null : last
+    const level = headingLevel(element)
+    let now = last
+    if (level !== undefined) {
+      if (level !== null && last !== null && level > last + 1) {
+        const what = /^h[1-6]$/.test(element.tag)
+          ? `<${element.tag}>`
+          : `<${element.tag}> (an h${level})`
+        // An accordion's h3 can't change: the fix is a heading before it.
+        const fix =
+          componentName(element.tag) === 'AccordionTrigger'
+            ? `it is always an h3, so put an h${level - 1} before it`
+            : `make it an h${last + 1}`
+        findings.push({
+          line: ctx.line(element.offset),
+          message: `${what} follows an h${last}: headings go down one level at a time; ${fix} (layout rules, Page structure).`,
+        })
+      }
+      now = level
+    }
+    return children(element.children, now)
+  }
+  // Only one branch of a v-if chain renders: each starts from the heading before the chain, and the
+  // next heading follows the deepest branch end, or an unknown one.
+  const children = (nodes: Element['children'], start: Last): Last => {
+    let last = start
+    let before: Last = start
+    let ends: Last[] | null = null
+    const close = () => {
+      // A loop, not Math.max(...ends): a crafted file can hold more branches than call arguments.
+      if (ends) {
+        let deepest: Last = 0
+        for (const end of ends)
+          deepest = end === null || deepest === null ? null : Math.max(deepest, end)
+        last = deepest
+      }
+      ends = null
+    }
+    for (const node of nodes) {
+      if (node.kind !== 'element') continue
+      if (directive(node, 'v-else-if') || directive(node, 'v-else')) {
+        if (ends) {
+          ends.push(visit(node, before))
+          continue
+        }
+      }
+      close()
+      if (directive(node, 'v-if')) {
+        before = last
+        ends = [visit(node, before)]
+        continue
+      }
+      last = visit(node, last)
+    }
+    close()
+    return last
+  }
+  if (ctx.template) children(ctx.template.children, null)
+  return findings
+}
+
 const runners: Record<CheckId, (ctx: Context) => Finding[]> = {
   A1: a1,
   A2: a2,
@@ -725,6 +851,7 @@ const runners: Record<CheckId, (ctx: Context) => Finding[]> = {
   A6: a6,
   A7: a7,
   A8: a8,
+  A9: a9,
 }
 
 /** Whether `source`'s template, if any, is HTML (not Pug or another language). */
@@ -744,7 +871,7 @@ export type AuditOptions = {
 }
 
 /**
- * Runs A1 to A8 on one file; a script passes the checks that read markup. Throws TooDeepError
+ * Runs A1 to A9 on one file; a script passes the checks that read markup. Throws TooDeepError
  * when the file nests past MAX_DEPTH.
  */
 export function auditSource(file: string, source: string, options: AuditOptions): CheckResult[] {
