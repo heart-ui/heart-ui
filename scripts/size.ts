@@ -121,8 +121,12 @@ export function problems(checks: SizeCheck[], sizes: Record<string, number>) {
   for (const name of Object.keys(sizes).sort()) {
     const check = checks.find((each) => each.name === name)
     const limit = check && limitBytes(check.limit)
-    if (limit === undefined)
-      found.push(`${name}: no budget in .size-limit.json; run pnpm size:budgets`)
+    if (!check) found.push(`${name}: no budget in .size-limit.json; run pnpm size:budgets`)
+    // `size:budgets` keeps every existing entry, so a malformed one needs --item to be set again.
+    else if (limit === undefined)
+      found.push(
+        `${name}: its budget ${JSON.stringify(check.limit)} isn't a size like "2.2 kB"; run pnpm size:budgets --item ${name}`,
+      )
     else if (sizes[name]! > limit)
       found.push(
         `${name}: ${sizes[name]} B, over its ${check!.limit} budget; to raise it on purpose, run pnpm size:budgets --item ${name}`,

@@ -135,6 +135,19 @@ describe('P3-23 over budget', () => {
     ])
   })
 
+  it('names a budget that is not a size, and the command that sets it again', () => {
+    for (const limit of ['18.9kB', '1 KB', '', '2.2 kb']) {
+      const bad = [{ name: 'badge', path: 'dist/size/badge.js', limit }]
+      expect(problems(bad, { badge: 100 }), limit).toEqual([
+        `badge: its budget ${JSON.stringify(limit)} isn't a size like "2.2 kB"; run pnpm size:budgets --item badge`,
+      ])
+    }
+    // The nearest valid budget is still read.
+    expect(
+      problems([{ name: 'badge', path: 'dist/size/badge.js', limit: '0.1 kB' }], { badge: 100 }),
+    ).toEqual([])
+  })
+
   it('AC-004 names a component with no budget', () => {
     expect(problems(checks, { badge: 100, tabs: 100, tree: 100 })).toEqual([
       'tree: no budget in .size-limit.json; run pnpm size:budgets',
