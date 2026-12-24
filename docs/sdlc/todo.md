@@ -7,8 +7,9 @@
 - [ ] `benchmark/project.ts` `workFolderIn`: accept only `^[\w./-]+$`, since `(`, `)` and `,` may break the `Read(//<root>/**)` rule text (TMPDIR is the maintainer's) — review r2 S6 (low, unconfirmed), P2-53 (2026-12-12)
 - [ ] Test `benchmark()`'s stop path end to end with `runAgent` mocked: `main` returns 1, the results file has `stopped`, no later spec runs — review r2 CR-014 (low), P2-53 (2026-12-12)
 - [ ] Benchmark fallback stop (two zero-cost errors in a row): leave those specs out of `passRate`, and don't blame the usage limit when the errors are the runner's own (`The run failed:`) — review r2 CR-015 (low, unconfirmed), P2-53 (2026-12-12)
-- [ ] Agent docs gap (skill template, `agents.ts` AGENTS.md block, layout-rules): say a screen's first render is its populated state with every required element, and the empty, loading and error states are reached from it, never shown by default. Benchmark run 5's 13 (no card on file, so no "Update card") and run 8's 15 (empty on first visit, so no search or table) both failed on it — P2-53 (2026-12-12)
 
 ## Done
+
+- [x] Agent docs gap (skill template, `agents.ts` AGENTS.md block, layout-rules): say a screen's first render is its populated state with every required element, and the empty, loading and error states are reached from it, never shown by default. Benchmark run 5's 13 (no card on file, so no "Update card") and run 8's 15 (empty on first visit, so no search or table) both failed on it — P2-53 (2026-12-12) — done 2026-12-24
 
 - [x] Audit decoy root: a named `src/Shell.vue` nothing imports that wraps `<AppShell><App/></AppShell>` makes `App.vue` a part, so the real screen skips A1 and A5; treat `App.vue`, `app.vue` and `pages/**` as roots always, or have the benchmark scorer name the screen — review r2 S5 (medium), P2-53 (2026-12-12) — done 2026-12-24: `App.vue`, `app.vue` and `pages/**` are always screens
