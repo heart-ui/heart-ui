@@ -20,8 +20,8 @@ import { FileUploadPanel, type FileUploadPanelFile, type FileUploadPanelRejectio
 // The demo is a screen: a new expense claim in form-page, its receipts in the block. Chosen files
 // upload on a timer; the states stay still for screenshots.
 const nav = [
-  { label: 'Overview', icon: 'info', active: false },
-  { label: 'Expenses', icon: 'add', active: true },
+  { label: 'Overview', icon: 'home', active: false },
+  { label: 'Expenses', icon: 'money', active: true },
 ] as const
 
 const maxSize = 10_000_000

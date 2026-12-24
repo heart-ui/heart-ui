@@ -165,3 +165,17 @@ describe('P3-23 within budget', () => {
     for (const name of expected) expect(result.stdout).toContain(name)
   }, 600_000)
 })
+
+describe('size: the build it measures', () => {
+  it('measures the production build whatever NODE_ENV its caller runs under', () => {
+    const measure = (env: string) =>
+      spawnSync(process.execPath, [join(root, 'scripts/size.ts'), '--item', 'label'], {
+        cwd: root,
+        encoding: 'utf8',
+        env: { ...process.env, NODE_ENV: env },
+      }).stdout.match(/size: label [\d.]+ kB/)?.[0]
+    const production = measure('production')
+    expect(production).toMatch(/size: label/)
+    expect(measure('test')).toBe(production)
+  }, 600_000)
+})

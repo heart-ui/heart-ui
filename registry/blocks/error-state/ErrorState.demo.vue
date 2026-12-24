@@ -28,9 +28,9 @@ import { ListFilters } from '../../layouts/list-filters'
 import { ErrorState } from '.'
 
 const nav = [
-  { label: 'Orders', icon: 'info', active: true },
-  { label: 'Customers', icon: 'search', active: false },
-  { label: 'Settings', icon: 'check', active: false },
+  { label: 'Orders', icon: 'receipt', active: true },
+  { label: 'Customers', icon: 'people', active: false },
+  { label: 'Settings', icon: 'settings', active: false },
 ] as const
 
 const columns = ['Order', 'Customer', 'Status', 'Total'] as const

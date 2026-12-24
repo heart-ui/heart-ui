@@ -24,8 +24,8 @@ import { WizardFooter } from '.'
 
 // The demo is a screen: a three-step new customer form in form-page, footed by the block.
 const nav = [
-  { label: 'Overview', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
+  { label: 'Overview', icon: 'home', active: false },
+  { label: 'Customers', icon: 'people', active: true },
   { label: 'New quote', icon: 'add', active: false },
 ] as const
 

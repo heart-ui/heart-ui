@@ -21,8 +21,8 @@ import { AppShell } from '../app-shell'
 import { ListDetail } from '.'
 
 const nav = [
-  { label: 'Orders', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
+  { label: 'Orders', icon: 'receipt', active: false },
+  { label: 'Customers', icon: 'people', active: true },
   { label: 'New quote', icon: 'add', active: false },
 ] as const
 const selected = ref<Customer>(customers[0]!)

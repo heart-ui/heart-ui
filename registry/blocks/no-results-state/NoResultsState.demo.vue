@@ -33,9 +33,9 @@ import { ListFilters } from '../../layouts/list-filters'
 import { NoResultsState } from '.'
 
 const nav = [
-  { label: 'Orders', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
-  { label: 'Settings', icon: 'check', active: false },
+  { label: 'Orders', icon: 'receipt', active: false },
+  { label: 'Customers', icon: 'people', active: true },
+  { label: 'Settings', icon: 'settings', active: false },
 ] as const
 
 const filters: FilterBarFilter[] = [

@@ -31,9 +31,9 @@ import { ListFilters } from '../../layouts/list-filters'
 import { SkeletonPage } from '.'
 
 const nav = [
-  { label: 'Orders', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
-  { label: 'Settings', icon: 'check', active: false },
+  { label: 'Orders', icon: 'receipt', active: false },
+  { label: 'Customers', icon: 'people', active: true },
+  { label: 'Settings', icon: 'settings', active: false },
 ] as const
 const variants = ['list', 'detail', 'dashboard', 'form'] as const
 const variant = ref<(typeof variants)[number]>('list')

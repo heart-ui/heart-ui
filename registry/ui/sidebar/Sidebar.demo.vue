@@ -16,9 +16,9 @@ const collapsed = ref(false)
 const railCollapsed = ref(true)
 const menuOpen = ref(false)
 const sales = [
-  { label: 'Invoices', icon: 'info', active: true },
-  { label: 'Customers', icon: 'search', active: false },
-  { label: 'Quotes', icon: 'add', active: false },
+  { label: 'Invoices', icon: 'receipt', active: true },
+  { label: 'Customers', icon: 'people', active: false },
+  { label: 'Quotes', icon: 'document', active: false },
 ] as const
 // More than fit, so the content scrolls between the header and footer.
 const projects = Array.from({ length: 12 }, (_, index) => `Project ${index + 1}`)
@@ -48,7 +48,7 @@ const projects = Array.from({ length: 12 }, (_, index) => `Project ${index + 1}`
           </SidebarGroup>
           <SidebarGroup heading="Projects">
             <SidebarItem v-for="project in projects" :key="project" href="#projects">
-              <template #leading><Icon name="check" class="size-4 shrink-0" /></template>
+              <template #leading><Icon name="folder" class="size-4 shrink-0" /></template>
               {{ project }}
             </SidebarItem>
           </SidebarGroup>

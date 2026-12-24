@@ -36,8 +36,8 @@ import { TableToolbar, type TableToolbarKey } from '.'
 // The demo is a screen: the toolbar at the top of list-filters' data region, above the table whose
 // rows it acts on.
 const nav = [
-  { label: 'Orders', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
+  { label: 'Orders', icon: 'receipt', active: false },
+  { label: 'Customers', icon: 'people', active: true },
 ] as const
 
 const pageSize = 10
