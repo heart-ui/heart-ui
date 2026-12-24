@@ -1,5 +1,5 @@
 {
-  "scaffold_version": "3.29.1",
+  "scaffold_version": "3.35.0",
   "hosts": [
     "claude-code",
     "antigravity"
