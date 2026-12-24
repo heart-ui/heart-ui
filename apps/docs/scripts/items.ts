@@ -27,7 +27,13 @@ export interface SitePage {
 }
 
 /** Repo docs published as guide pages (`docs/<name>.md` → `/guide/<name>`). */
-export const guides = ['layout-rules', 'tokens', 'chart-adapters', 'labels'] as const
+export const guides = [
+  'layout-rules',
+  'tokens',
+  'chart-adapters',
+  'labels',
+  'right-to-left',
+] as const
 
 /** Every page generated from a source in the repo: each item, then each guide. */
 export function sitePages(items = allDocsItems()): SitePage[] {

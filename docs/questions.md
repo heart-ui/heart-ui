@@ -1481,6 +1481,9 @@ Gaps and conflicts found while building. Format in
   keys still need the `ConfigProvider` direction in an app; the docs say
   so for the dropdown and breadcrumb, not yet in one place. Decided by
   the agent (delegated).
+  2026-12-24: now in one place, the guide `docs/right-to-left.md`
+  (`/guide/right-to-left`): `dir="rtl"` on `html` and on Reka's
+  `ConfigProvider`, and what runs left to right without the provider.
 
 - 2026-12-21 P3-23: the task names `size-limit` and the demo bundle but
   not the plugin, the bundler, what counts as a component, or how budgets

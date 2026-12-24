@@ -118,7 +118,15 @@ watch(
   () => {
     const was = focused
     focused = null
-    if (!was || was.element.isConnected || was.fileId === undefined) return
+    if (!was) return
+    if (was.element.isConnected) {
+      // Chromium blurs a focused button the list moves, though it stays mounted; only a drop to
+      // the body is the move's doing.
+      const active = was.element.ownerDocument.activeElement
+      if (!active || active === was.element.ownerDocument.body) (was.element as HTMLElement).focus()
+      return
+    }
+    if (was.fileId === undefined) return
     const root = elementOf(card.value)
     if (!root) return
     const rows = [...root.querySelectorAll<HTMLElement>('[data-slot="file-upload-panel-file"]')]

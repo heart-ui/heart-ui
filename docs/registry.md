@@ -77,7 +77,9 @@ from the code with `vue-component-meta`. `pnpm registry:api` writes them and
 `pnpm registry:api --check` (run by `pnpm check`) fails while one is stale;
 `registry:build` fails while one is missing or left over, and copies each
 to `docs/<name>.api.json` in its output. The snapshot is not in the
-item's `files`, so users never receive it.
+item's `files`, so users never receive it. The labels page,
+`docs/labels.md`, lists every `*Label` prop from the snapshots:
+`registry:api` writes it with them, and `--check` fails while it is stale.
 
 A breaking API change removes an item, a component, a prop, a slot or an
 event (a rename is a removal) or makes a prop required. It is judged

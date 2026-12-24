@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { labelsDoc } from '../scripts/labels-doc.ts'
+import { fixture, timeout } from './api-snapshot.helpers.ts'
 
 const repo = join(import.meta.dirname, '..')
 const read = (path: string) => readFileSync(join(repo, path), 'utf8')
@@ -99,4 +100,23 @@ describe('P3-22 labels page', () => {
     // The `` opens no span (no later run of two), so <img> is plain text and escaped.
     expect(row).toContain('A ``&lt;img&gt;` tag, and `x` code.')
   })
+})
+
+describe('registry:api and the labels page', () => {
+  it(
+    'writes the labels page beside the registry, and its check fails while the page is stale',
+    () => {
+      const reg = fixture()
+      const page = join(reg.dir, 'docs/labels.md')
+      mkdirSync(join(reg.dir, 'docs'))
+      writeFileSync(page, '# Stale\n')
+      expect(reg.api().status).toBe(0)
+      expect(readFileSync(page, 'utf8')).toBe(labelsDoc(reg.registry))
+      writeFileSync(page, '# Stale\n')
+      const check = reg.api(['--check'])
+      expect(check.status).toBe(1)
+      expect(check.output).toContain('docs/labels.md is stale; run pnpm registry:api')
+    },
+    timeout,
+  )
 })

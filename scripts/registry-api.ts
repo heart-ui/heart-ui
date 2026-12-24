@@ -23,6 +23,7 @@ import {
   itemSnapshot,
   snapshotText,
 } from './api-snapshot.ts'
+import { labelsDoc } from './labels-doc.ts'
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..')
 const kinds = ['ui', 'blocks', 'layouts', 'lib']
@@ -319,6 +320,13 @@ function options(args: string[]) {
   return { check, registry: values['--registry']!, changesets: values['--changesets']! }
 }
 
+// The labels page lists the snapshots' `*Label` props. It sits in the docs folder beside the
+// registry; a registry with none there (a test fixture) has no page.
+function labelsPage(registry: string) {
+  const docs = join(registry, '..', 'docs')
+  return existsSync(docs) ? join(docs, 'labels.md') : null
+}
+
 // Real paths on both sides, so the script also runs when started through a symlink.
 const entry = process.argv[1] && existsSync(process.argv[1]) ? realpathSync(process.argv[1]) : ''
 if (entry === realpathSync(fileURLToPath(import.meta.url))) {
@@ -331,11 +339,20 @@ if (entry === realpathSync(fileURLToPath(import.meta.url))) {
         ...snapshotProblems(entries),
         ...unannouncedBreaks(registry, entries, changesets, warn),
       ]
+      const page = labelsPage(registry)
+      if (page && readText(page) !== labelsDoc(registry))
+        problems.push('docs/labels.md is stale; run pnpm registry:api')
       if (problems.length > 0) throw new ApiError(problems.join('\n'))
       process.stdout.write('registry:api: every snapshot is current\n')
     } else {
       const { total, written } = writeSnapshots(registry, changesets, warn)
       for (const file of written) process.stdout.write(`registry:api: wrote ${file}\n`)
+      const page = labelsPage(registry)
+      const labels = page && labelsDoc(registry)
+      if (page && labels !== readText(page)) {
+        writeFileSync(page, labels!)
+        process.stdout.write('registry:api: wrote docs/labels.md\n')
+      }
       process.stdout.write(`registry:api: ${total} snapshots, ${written.length} changed\n`)
     }
   } catch (error) {
