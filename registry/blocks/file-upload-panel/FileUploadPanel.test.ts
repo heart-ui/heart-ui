@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
-import { h, nextTick, reactive, ref } from 'vue'
+import { createApp, h, nextTick, reactive, ref } from 'vue'
 import {
   expectNoAxeViolations,
   focused,
@@ -518,6 +518,52 @@ describe('FileUploadPanel', () => {
       renderInPlace()
       await pressOn('Try again dinner.jpg')
       expect(focused()).toBe(button('Remove dinner.jpg'))
+    })
+
+    it('keeps focus on a remove button when the page re-sorts the files', async () => {
+      const list = renderOwned(files)
+      await settle()
+      const orders = [
+        [2, 1, 0],
+        [1, 2, 0],
+        [2, 0, 1],
+        [1, 0, 2],
+        [0, 2, 1],
+      ]
+      const lost: string[] = []
+      for (const name of ['taxi-march-3.pdf', 'hotel-folio.pdf', 'dinner.jpg'])
+        for (const order of orders) {
+          const start = [...files]
+          list.value = start
+          await settle()
+          button(`Remove ${name}`).focus()
+          list.value = order.map((at) => start[at]!)
+          await settle()
+          if (focused() !== button(`Remove ${name}`)) lost.push(`${name} ${order.join('')}`)
+        }
+      expect(lost).toEqual([])
+    })
+
+    it('keeps focus on a remove button the re-sort moves inside a shadow root', async () => {
+      const host = document.body.appendChild(document.createElement('div'))
+      const shadow = host.attachShadow({ mode: 'open' })
+      const list = ref<FileUploadPanelFile[]>([...files])
+      const app = createApp(() => h(FileUploadPanel, { title: 'Receipts', files: list.value }))
+      app.mount(shadow.appendChild(document.createElement('div')))
+      try {
+        await settle()
+        const remove = (id: string) =>
+          shadow.querySelector<HTMLElement>(
+            `[data-file-id="${id}"] [data-slot="file-upload-panel-remove"]`,
+          )!
+        remove('f1').focus()
+        list.value = [files[1]!, files[2]!, files[0]!]
+        await settle()
+        expect(shadow.activeElement).toBe(remove('f1'))
+      } finally {
+        app.unmount()
+        host.remove()
+      }
     })
 
     it('moves no focus when a file goes while focus is elsewhere', async () => {

@@ -13,6 +13,7 @@ import {
   defaultValue,
   itemComponents,
 } from '../../../scripts/api-snapshot.ts'
+import { escapeOutsideCode as prose } from '../../../scripts/labels-doc.ts'
 import { type DemoKind, registryDir } from '../../demo-files.ts'
 import {
   type DocsItem,
@@ -399,17 +400,6 @@ function code(text: string) {
 }
 
 // JSDoc is Markdown, but raw HTML in it would reach the page's template; code spans are escaped by Markdown.
-function prose(text: string) {
-  return text
-    .split(/(`+[^`]*?`+)/)
-    .map((part, index) =>
-      index % 2 === 1
-        ? part
-        : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
-    )
-    .join('')
-}
-
 // A demo short enough to read at a glance shows its code; a longer one keeps it folded under the preview.
 const openCodeLines = 30
 

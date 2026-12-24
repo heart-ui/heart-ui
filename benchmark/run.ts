@@ -124,8 +124,40 @@ async function benchmark(only?: number) {
   const commit = (await run('git', ['rev-parse', '--short', 'HEAD'], repo)).stdout.trim()
   const dirty = (await run('git', ['status', '--porcelain'], repo)).stdout.trim() !== ''
   mkdirSync(resultsFolder, { recursive: true })
-  const out = resultsFile(resultsFolder, date, only)
-  const paths = [tools.work, homedir()]
+  try {
+    return await recordRun(
+      files,
+      async (file) => {
+        const spec = readSpec(join(specsFolder, file))
+        const root = await createProject(tools, registry.base, file.replace(/\.md$/, ''))
+        const agent = await runAgent(root, spec, tools, bin)
+        const score = await scoreProject(root, spec, tools.cli, browser)
+        return { spec: number(file), file, pass: passed(score), score, ...agent }
+      },
+      resultsFile(resultsFolder, date, only),
+      { date, commit, dirty },
+      tools.work,
+    )
+  } finally {
+    await browser.close()
+    registry.server.close()
+  }
+}
+
+const number = (file: string) => Number(file.slice(0, 2))
+
+/**
+ * Runs each spec through `step`, writing the results so far to `out` after every one, and returns
+ * the exit code: 1 when a usage limit stopped the run. `work` is the projects' folder.
+ */
+export async function recordRun(
+  files: string[],
+  step: (file: string) => Promise<SpecResult>,
+  out: string,
+  header: { date: string; commit: string; dirty: boolean },
+  work: string,
+) {
+  const paths = [work, homedir()]
   // Written after every spec, to a temp file renamed over the last, so an interrupted run keeps
   // what it scored.
   // What save last wrote, which the stop check reads: save runs before it after each spec.
@@ -134,9 +166,7 @@ async function benchmark(only?: number) {
     done = results
     const reason = stopReason(results)
     const record = {
-      date,
-      commit,
-      dirty,
+      ...header,
       model,
       budgetUsd,
       passRate: scoredRate(results),
@@ -159,39 +189,26 @@ async function benchmark(only?: number) {
       `${last.file}: ${last.pass ? 'pass' : `fail (${failing.join(', ')})`}, $${last.costUsd.toFixed(2)}${error}\n`,
     )
   }
-  const number = (file: string) => Number(file.slice(0, 2))
-  let results: SpecResult[]
-  try {
-    results = await runSpecs(
-      files,
-      async (file) => {
-        const spec = readSpec(join(specsFolder, file))
-        const root = await createProject(tools, registry.base, file.replace(/\.md$/, ''))
-        const agent = await runAgent(root, spec, tools, bin)
-        const score = await scoreProject(root, spec, tools.cli, browser)
-        return { spec: number(file), file, pass: passed(score), score, ...agent }
-      },
-      (file, message) => {
-        const reason = `The run failed: ${message}`
-        return {
-          spec: number(file),
-          file,
-          pass: false,
-          score: failedAll(reason),
-          costUsd: 0,
-          durationMs: 0,
-          summary: '',
-          denied: [],
-          error: reason,
-        }
-      },
-      save,
-      () => stopReason(done) !== undefined,
-    )
-  } finally {
-    await browser.close()
-    registry.server.close()
-  }
+  const results = await runSpecs(
+    files,
+    step,
+    (file, message) => {
+      const reason = `The run failed: ${message}`
+      return {
+        spec: number(file),
+        file,
+        pass: false,
+        score: failedAll(reason),
+        costUsd: 0,
+        durationMs: 0,
+        summary: '',
+        denied: [],
+        error: reason,
+      }
+    },
+    save,
+    () => stopReason(done) !== undefined,
+  )
   const reason = stopReason(results)
   if (reason) {
     process.stdout.write(
@@ -202,7 +219,7 @@ async function benchmark(only?: number) {
   const passRate = scoredRate(results)
   const count = results.filter((result) => result.pass).length
   process.stdout.write(
-    `Pass rate ${(passRate * 100).toFixed(0)}% (${count}/${results.length}). Results: ${out}\nThe projects are in ${tools.work}.\n`,
+    `Pass rate ${(passRate * 100).toFixed(0)}% (${count}/${results.length}). Results: ${out}\nThe projects are in ${work}.\n`,
   )
   return 0
 }
