@@ -51,7 +51,10 @@ describe('P3-22 labels page', () => {
         .split('\n')
         .find((line) => line.includes(`\`${component}\``) && line.includes(`\`${prop}\``))
       expect(row, `${item} ${component}.${prop}`).toBeDefined()
-      expect(row, `${item} ${component}.${prop}`).toContain(String(value).replace(/\|/g, '\\|'))
+      // A prop with no default shows an empty default cell, not the word "undefined".
+      if (value === undefined)
+        expect(row, `${item} ${component}.${prop} has no default`).toMatch(/\| {2}\|/)
+      else expect(row, `${item} ${component}.${prop}`).toContain(value.replace(/\|/g, '\\|'))
     }
   })
 
@@ -75,5 +78,25 @@ describe('P3-22 labels page', () => {
     expect(row).toContain(
       'Names a list of Array&lt;string&gt; &amp; more, as `Array<string>` does.',
     )
+  })
+
+  it('escapes HTML after a backtick run that no run of the same length closes', () => {
+    const registry = mkdtempSync(join(tmpdir(), 'labels-'))
+    onTestFinished(() => rmSync(registry, { recursive: true, force: true }))
+    mkdirSync(join(registry, 'ui/sample'), { recursive: true })
+    const prop = {
+      name: 'closeLabel',
+      default: "'Close'",
+      description: 'A ``<img>` tag, and `x` code.',
+    }
+    writeFileSync(
+      join(registry, 'ui/sample/sample.api.json'),
+      JSON.stringify({ name: 'sample', components: [{ name: 'Sample', props: [prop] }] }),
+    )
+    const row = labelsDoc(registry)
+      .split('\n')
+      .find((line) => line.includes('`closeLabel`'))
+    // The `` opens no span (no later run of two), so <img> is plain text and escaped.
+    expect(row).toContain('A ``&lt;img&gt;` tag, and `x` code.')
   })
 })
