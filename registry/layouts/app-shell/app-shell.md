@@ -76,7 +76,7 @@ the content layouts in its `default` slot render no `main` of their own.
     <SidebarContent>
       <SidebarGroup heading="Sales">
         <SidebarItem href="/invoices" active>
-          <template #leading><Icon name="info" class="size-4" /></template>
+          <template #leading><Icon name="receipt" class="size-4" /></template>
           Invoices
         </SidebarItem>
       </SidebarGroup>

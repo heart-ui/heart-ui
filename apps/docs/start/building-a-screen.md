@@ -59,6 +59,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { AppShell } from '@/layouts/app-shell'
+import { Icon } from '@/lib/icon'
 import { Dashboard } from '@/layouts/dashboard'
 
 const collapsed = ref(false)
@@ -89,8 +90,14 @@ load()
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup heading="Store">
-          <SidebarItem href="/overview" active>Overview</SidebarItem>
-          <SidebarItem href="/orders">Orders</SidebarItem>
+          <SidebarItem href="/overview" active>
+            <template #leading><Icon name="home" class="size-4" /></template>
+            Overview
+          </SidebarItem>
+          <SidebarItem href="/orders">
+            <template #leading><Icon name="receipt" class="size-4" /></template>
+            Orders
+          </SidebarItem>
         </SidebarGroup>
       </SidebarContent>
     </template>
