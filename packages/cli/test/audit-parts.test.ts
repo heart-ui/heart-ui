@@ -56,6 +56,24 @@ describe('audit: parts of a screen', () => {
     })
   })
 
+  it('App.vue, app.vue and pages are screens even when a named file imports them', async () => {
+    // A decoy shell that nothing imports must not turn the real screen into its part.
+    expect(
+      await screenChecks({
+        'src/Shell.vue': vue(`import App from './App.vue'`),
+        'src/App.vue': vue(`import Chart from './Chart.vue'`),
+        'src/Chart.vue': vue(),
+      }),
+    ).toEqual({ 'src/Shell.vue': 'checked', 'src/App.vue': 'checked', 'src/Chart.vue': 'skipped' })
+    expect(
+      await screenChecks({
+        'Wrapper.vue': vue(`import App from './app.vue'\nimport Orders from './pages/orders.vue'`),
+        'app.vue': vue(),
+        'pages/orders.vue': vue(),
+      }),
+    ).toEqual({ 'Wrapper.vue': 'checked', 'app.vue': 'checked', 'pages/orders.vue': 'checked' })
+  })
+
   it('a script that imports a screen (main.ts, a router) leaves its A1 and A5 on', async () => {
     expect(
       await screenChecks({
@@ -79,10 +97,10 @@ describe('audit: parts of a screen', () => {
   it('files that only import each other are all checked: no screen answers for them', async () => {
     expect(
       await screenChecks({
-        'src/App.vue': vue(`import Chart from './Chart.vue'`),
-        'src/Chart.vue': vue(`import App from '@/App.vue'`),
+        'src/Panel.vue': vue(`import Chart from './Chart.vue'`),
+        'src/Chart.vue': vue(`import Panel from '@/Panel.vue'`),
       }),
-    ).toEqual({ 'src/App.vue': 'checked', 'src/Chart.vue': 'checked' })
+    ).toEqual({ 'src/Panel.vue': 'checked', 'src/Chart.vue': 'checked' })
   })
 
   it('an @/ import names one file under src/, not every file with the same ending', async () => {
