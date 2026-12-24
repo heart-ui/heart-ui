@@ -72,7 +72,7 @@ const retried = ref(0)
       <SidebarContent>
         <SidebarGroup heading="Sales">
           <SidebarItem href="#customers" active>
-            <template #leading><Icon name="search" class="size-4 shrink-0" /></template>
+            <template #leading><Icon name="people" class="size-4 shrink-0" /></template>
             Customers
           </SidebarItem>
         </SidebarGroup>

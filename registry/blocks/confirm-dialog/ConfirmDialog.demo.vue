@@ -37,8 +37,8 @@ import { ConfirmDialog } from '.'
 // The demo is a screen: a projects table whose rows each have a trailing menu, and Delete in it
 // asks first, as layout-rules has destructive actions do.
 const nav = [
-  { label: 'Overview', icon: 'info', active: false },
-  { label: 'Projects', icon: 'search', active: true },
+  { label: 'Overview', icon: 'home', active: false },
+  { label: 'Projects', icon: 'folder', active: true },
 ] as const
 
 type Project = { id: string; name: string; files: number; owner: string }

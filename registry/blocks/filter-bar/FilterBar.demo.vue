@@ -32,8 +32,8 @@ import { FilterBar, type FilterBarFilter } from '.'
 
 // The demo is a screen: the bar in list-filters' filters region, above the customers it filters.
 const nav = [
-  { label: 'Orders', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
+  { label: 'Orders', icon: 'receipt', active: false },
+  { label: 'Customers', icon: 'people', active: true },
 ] as const
 
 const filters: FilterBarFilter[] = [

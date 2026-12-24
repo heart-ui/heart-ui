@@ -6,9 +6,10 @@ import { fluent, type IconName } from './sets/fluent'
 
 /**
  * Renders an internal icon name: add, arrow-down, arrow-sort, arrow-up, check, check-sm,
- * chevron-down, chevron-left, chevron-right, chevron-up, close, error, info, minus, minus-sm, more,
- * options, search, spinner or warning. Decorative: the control holding it supplies the accessible
- * name. A name outside the set renders nothing.
+ * chevron-down, chevron-left, chevron-right, chevron-up, close, document, error, folder, home, info,
+ * minus, minus-sm, money, more, options, people, receipt, search, settings, spinner or
+ * warning. Decorative: the control holding it supplies the accessible name. A name outside the set
+ * renders nothing.
  */
 export const Icon = defineComponent({
   name: 'HIcon',

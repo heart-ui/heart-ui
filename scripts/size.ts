@@ -48,8 +48,26 @@ const external = (id: string) => id === 'vue' || id === 'reka-ui' || id.startsWi
 
 /** Builds each component's demo, minified, with `vue` and `reka-ui` left as imports, to `<out>/<name>.js`. */
 export async function bundle(names: string[], out = outDir) {
-  const { vite, vue } = await playgroundVite()
-  const registry = join(repo, 'registry')
+  // Vite and the Vue plugin compile for production only under NODE_ENV=production, read as they
+  // load and build; unset or under Vitest (NODE_ENV=test) they keep development code.
+  const callerEnv = process.env.NODE_ENV
+  process.env.NODE_ENV = 'production'
+  try {
+    const { vite, vue } = await playgroundVite()
+    await bundleEach(names, out, vite, vue, join(repo, 'registry'))
+  } finally {
+    if (callerEnv === undefined) delete process.env.NODE_ENV
+    else process.env.NODE_ENV = callerEnv
+  }
+}
+
+async function bundleEach(
+  names: string[],
+  out: string,
+  vite: Vite,
+  vue: () => object,
+  registry: string,
+) {
   for (const name of names) {
     const folder = join(registry, 'ui', name)
     const demo = readdirSync(folder).find((file) => file.endsWith('.demo.vue'))

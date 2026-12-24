@@ -29,8 +29,8 @@ import { AppShell } from '../app-shell'
 import { Dashboard } from '.'
 
 const nav = [
-  { label: 'Overview', icon: 'info', active: true },
-  { label: 'Customers', icon: 'search', active: false },
+  { label: 'Overview', icon: 'home', active: true },
+  { label: 'Customers', icon: 'people', active: false },
   { label: 'New quote', icon: 'add', active: false },
 ] as const
 

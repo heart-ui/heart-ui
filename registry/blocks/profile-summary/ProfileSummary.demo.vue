@@ -10,6 +10,7 @@ import {
   SidebarItem,
   SidebarTrigger,
 } from '@/components/ui/sidebar'
+import { Icon } from '@/lib/icon'
 import DemoStates from '../_fixtures/DemoStates.vue'
 import type { DemoState } from '../_fixtures/demo-state'
 import { PageHeader } from '../page-header'
@@ -61,7 +62,10 @@ const retried = ref(0)
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup heading="Sales">
-          <SidebarItem href="#customers" active>Customers</SidebarItem>
+          <SidebarItem href="#customers" active>
+            <template #leading><Icon name="people" class="size-4 shrink-0" /></template>
+            Customers
+          </SidebarItem>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>Ada Lovelace</SidebarFooter>

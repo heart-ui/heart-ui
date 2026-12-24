@@ -23,8 +23,8 @@ import { AppShell } from '../app-shell'
 import { FormPage } from '.'
 
 const nav = [
-  { label: 'Overview', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: true },
+  { label: 'Overview', icon: 'home', active: false },
+  { label: 'Customers', icon: 'people', active: true },
   { label: 'New quote', icon: 'add', active: false },
 ] as const
 

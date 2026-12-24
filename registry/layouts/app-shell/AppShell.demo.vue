@@ -16,8 +16,8 @@ import { AppShell } from '.'
 
 const collapsed = ref(false)
 const nav = [
-  { label: 'Orders', icon: 'info', active: true },
-  { label: 'Customers', icon: 'search', active: false },
+  { label: 'Orders', icon: 'receipt', active: true },
+  { label: 'Customers', icon: 'people', active: false },
   { label: 'New quote', icon: 'add', active: false },
 ] as const
 // The shell holds no data of its own, so its page is fixed text; `long` adds sections until

@@ -49,7 +49,7 @@ const links: UserMenuLink[] = [
       <SidebarContent>
         <SidebarGroup heading="Sales">
           <SidebarItem href="#orders" active>
-            <template #leading><Icon name="info" class="size-4 shrink-0" /></template>
+            <template #leading><Icon name="receipt" class="size-4 shrink-0" /></template>
             Orders
           </SidebarItem>
         </SidebarGroup>

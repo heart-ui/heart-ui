@@ -24,9 +24,9 @@ import { Settings } from '../../layouts/settings'
 import { FormSection } from '.'
 
 const nav = [
-  { label: 'Overview', icon: 'info', active: false },
-  { label: 'Customers', icon: 'search', active: false },
-  { label: 'Settings', icon: 'check', active: true },
+  { label: 'Overview', icon: 'home', active: false },
+  { label: 'Customers', icon: 'people', active: false },
+  { label: 'Settings', icon: 'settings', active: true },
 ] as const
 
 const topics = ['General', 'Notifications', 'Billing', 'Members']
