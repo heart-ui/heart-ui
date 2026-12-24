@@ -85,9 +85,9 @@ Task [P3-16](../../../tasks/phase-3.md#tier-3-components): "Deliver: `packages/c
 **Round 2.** Code (`sdlc:code-reviewer`, closing check): **PASS**. Every round 1 finding is gone in every instance, and no fix added a bug. Fixed in passing: the guide and these Decisions still described the old observer and the inline tooltip look.
 
 **Tickets:**
-- L-1 (low, unconfirmed): an inline `style` changing on an ancestor every frame (an animation) makes the chart reread its tokens once a frame. The result stays correct; it only costs work.
+- L-1 (low, unconfirmed): an inline `style` changing on an ancestor every frame (an animation) makes the chart reread its tokens once a frame. The result stays correct; it only costs work. Fixed in 2026-12-24-s-echarts-fewer-redraws.
 - L-2 (low, unconfirmed): the tooltip's line height probably comes from ECharts (21px), where the Unovis tooltip has the `text-sm` line height (20px). Probe: compare the two tooltips' `line-height`. Confirmed (21 px) and fixed in 2026-12-24-s-echarts-tooltip-leading.
-- L-3 (low, not a bug): with a `ChartTooltip` present, replacing `data` draws twice in one update, since `tooltip` is a new object too.
+- L-3 (low, not a bug): with a `ChartTooltip` present, replacing `data` draws twice in one update, since `tooltip` is a new object too. Fixed in 2026-12-24-s-echarts-fewer-redraws.
 
 **Drift:** recorded in `## Deviations` in the state file: the playground's tsconfig and vitest config (the package runs as a second project of `test:browser`), the exported contract types, the guides list, the dev dependencies, the package tests' Run commands (`pnpm --filter` exits 0 at the base, where the package has no test script), and the test changes.
 

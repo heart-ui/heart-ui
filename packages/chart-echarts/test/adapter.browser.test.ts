@@ -1,5 +1,5 @@
 import { getInstanceByDom } from 'echarts/core'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { h, nextTick, ref } from 'vue'
 import { mountDemo, render, unmountAll } from '../../../apps/playground-vite/test/harness'
@@ -380,6 +380,67 @@ describe('echarts adapter', () => {
       })
       await expect.poll(() => tooltip()?.textContent ?? '').toContain(name)
       expect(document.querySelector('[data-injected]')).toBeNull()
+    })
+  })
+
+  describe('redraws', () => {
+    const frame = () => new Promise((done) => requestAnimationFrame(done))
+    const instance = (root: Element) =>
+      getInstanceByDom(root.querySelector<HTMLElement>('[data-slot="chart-echarts"] > div')!)!
+
+    it('draws once when the data is replaced, with a tooltip present', async () => {
+      const { root, data } = mount(() => [
+        h(ChartLine, { series: [{ key: 'revenue', label: 'Revenue' }] }),
+        h(ChartTooltip),
+      ])
+      await drawn()
+      const setOption = vi.spyOn(instance(root), 'setOption')
+      data.value = rows.slice(0, 2)
+      await nextTick()
+      await frame()
+      expect(setOption).toHaveBeenCalledTimes(1)
+    })
+
+    it('reads no tokens while an ancestor animates an inline style', async () => {
+      const style = ref('')
+      const root = render(() =>
+        h('div', { style: style.value }, [
+          h(
+            ChartContainer,
+            { data: rows, index: 'month', label: 'Revenue', adapter: echartsAdapter },
+            () => [h(ChartBar, { series: [{ key: 'revenue', label: 'R' }] })],
+          ),
+        ]),
+      )
+      await drawn()
+      const reads = vi.spyOn(window, 'getComputedStyle')
+      for (let step = 1; step <= 5; step++) {
+        style.value = `opacity: ${1 - step / 10}`
+        await nextTick()
+        await frame()
+      }
+      await frame()
+      expect(reads).not.toHaveBeenCalled()
+      reads.mockRestore()
+      expect(filled(root, 'chart-1')).toHaveLength(4)
+    })
+
+    it('redraws when a wrapper sets a chart token inline', async () => {
+      const style = ref('')
+      const root = render(() =>
+        h('div', { style: style.value }, [
+          h(
+            ChartContainer,
+            { data: rows, index: 'month', label: 'Revenue', adapter: echartsAdapter },
+            () => [h(ChartBar, { series: [{ key: 'revenue', label: 'R' }] })],
+          ),
+        ]),
+      )
+      await drawn()
+      style.value = 'opacity: 0.9; --h-chart-1: rgb(1, 2, 3)'
+      await expect
+        .poll(() => paths(root).filter((path) => paint(path, 'fill') === 'rgb(1, 2, 3)').length)
+        .toBe(4)
     })
   })
 

@@ -267,12 +267,28 @@ export default defineComponent({
     }
     let pending = 0
     const recheck = (records: MutationRecord[]) => {
-      if (pending || !records.some((record) => record.target.contains(root.value ?? null))) return
+      if (
+        pending ||
+        !records.some((record) => counts(record) && record.target.contains(root.value ?? null))
+      )
+        return
       pending = requestAnimationFrame(() => {
         pending = 0
         if (root.value && JSON.stringify(tokens(root.value)) !== drawn) draw()
       })
     }
+
+    // An inline style changes a token only through a custom property: an animated opacity or
+    // transform on an ancestor must not reread the tokens every frame.
+    const customProperties = (style: string | null) =>
+      (style ?? '')
+        .match(/--[\w-]+\s*:[^;]*/g)
+        ?.map((one) => one.replace(/\s+/g, ''))
+        .join(';') ?? ''
+    const counts = (record: MutationRecord) =>
+      record.attributeName !== 'style' ||
+      customProperties(record.oldValue) !==
+        customProperties((record.target as Element).getAttribute('style'))
 
     onMounted(() => {
       addBaseLook()
@@ -285,14 +301,23 @@ export default defineComponent({
       mode.observe(document.documentElement, {
         attributes: true,
         subtree: true,
+        attributeOldValue: true,
         attributeFilter: ['class', 'style', 'data-theme', 'data-heart-theme'],
       })
     })
-    // Rows may change in place; the screen-reader table follows them, so the plot must too.
-    watch(() => props.data, draw, { deep: true })
+    // One watcher, so props that change in one update draw once. Deep: rows may change in place,
+    // and the screen-reader table follows them, so the plot must too.
     watch(
-      () => [props.index, props.marks, props.tooltip, props.indexFormat, props.valueFormat],
+      () => [
+        props.data,
+        props.index,
+        props.marks,
+        props.tooltip,
+        props.indexFormat,
+        props.valueFormat,
+      ],
       draw,
+      { deep: true },
     )
     onBeforeUnmount(() => {
       cancelAnimationFrame(pending)
