@@ -348,6 +348,7 @@ describe('AC-008 agent rule files', () => {
       '`@/lib` (src/lib)',
       'Pick one layout',
       'empty, loading, error',
+      'first render is its populated state',
       '`heart-ui list`',
       '`search_items`',
       'One primary action per view',

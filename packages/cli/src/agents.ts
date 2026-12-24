@@ -46,7 +46,7 @@ This project builds its UI from Heart UI: Vue components copied in as source you
 1. Write a brief: the user, the one primary task, content ranked by importance, the primary action.
 2. Pick one layout from the catalog. Justify it against its \`useWhen\`.
 3. Fill each region with blocks. Add bare components only where no block fits.
-4. Build the empty, loading, error, and long-content states.
+4. Build the empty, loading, error, and long-content states. The first render is its populated state; the others are reached from it, never shown by default.
 5. Screenshot at 375, 768, and 1280 px. Run \`heart-ui audit\`. Fix findings.
 
 Use \`heart-ui list\` or the MCP \`search_items\` tool before writing new UI.

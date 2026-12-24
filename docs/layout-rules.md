@@ -77,6 +77,9 @@ them.
   match the final layout. Errors offer retry.
 - A first-use empty state differs from a no-results state. Use
   `first-run-state` and `no-results-state`.
+- A screen's first render is its populated state, with every element its
+  task needs; the empty, loading and error states are reached from it (by
+  real data, or a demo switch), never shown by default.
 
 ### Responsive
 

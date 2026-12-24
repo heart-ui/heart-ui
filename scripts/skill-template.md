@@ -14,7 +14,9 @@ them; don't rebuild what an item already does.
 2. Pick one layout from the table below and check its "Need" against the brief; when none fits,
    or the table has no layouts yet, compose the page from components.
 3. Fill each region with blocks; use bare components only where no block fits.
-4. Build the empty, loading, error and long-content states of every data region.
+4. Build the empty, loading, error and long-content states of every data region. A screen's
+   first render is its populated state, with every element its task needs; the others are
+   reached from it, never shown by default.
 5. Run `npx heart-ui audit <files>` on the screen and every component split out of it, in one
    call, and fix every finding.
 
