@@ -83,10 +83,10 @@ Dependencies: P3-01 to P3-15 are merged and wait at `review` for the owner to ma
 **Round 2.** Code (`sdlc:code-reviewer`, closing check): **PASS**. Every round 1 finding is gone in every instance, and no fix added a bug. Fixed in passing as local corrections: the last `rtl:` recommendation, in the rule's comment (F-1), and the labels test now removes its temp folder (L-2).
 
 **Tickets:**
-- M-4: right-to-left shots always run under Reka's `ConfigProvider`, so a part that still writes Reka's `dir="ltr"` in an app setting only `html dir` (dropdown, select and tooltip content; the combobox root, L-3 of round 1) doesn't show in them.
-- M-5 (unconfirmed): the overflow check reads `scrollWidth`, which misses overflow past the start edge in right to left. Probe: an element at `inset-inline-start: -100px`.
-- M-6: `check:item` doesn't run the labels-page staleness test; `registry:api` could write `docs/labels.md` too.
-- M-7 (unconfirmed): on a right-to-left page without the provider, `radio-group`'s arrow keys step left to right.
+- M-4: right-to-left shots always run under Reka's `ConfigProvider`, so a part that still writes Reka's `dir="ltr"` in an app setting only `html dir` (dropdown, select and tooltip content; the combobox root, L-3 of round 1) doesn't show in them. Documented as the setup an app needs in `docs/right-to-left.md` (2026-12-24-s-rtl-guide); shots without the provider stay out.
+- M-5 (unconfirmed): the overflow check reads `scrollWidth`, which misses overflow past the start edge in right to left. Probe: an element at `inset-inline-start: -100px`. Confirmed and fixed in 2026-12-24-s-rtl-overflow-start.
+- M-6: `check:item` doesn't run the labels-page staleness test; `registry:api` could write `docs/labels.md` too. Done in 2026-12-24-s-labels-in-registry-api.
+- M-7 (unconfirmed): on a right-to-left page without the provider, `radio-group`'s arrow keys step left to right. Confirmed: it does, and steps right to left with the provider; documented in `docs/right-to-left.md` (2026-12-24-s-rtl-guide).
 - Round 1 L-1: class strings held in plain variables pass the rule. L-2: the labels test's message is misleading for a label prop with no default. F-2: the test-change deviation lines repeat one sentence.
 - Round 2 L-1 (unconfirmed): `prose()` treats unmatched backtick runs (`` ``<img>` ``) as a code span and leaves the `<`. N-1 (unconfirmed): one full `pnpm test` run had a single failure the reviewer couldn't name, and a rerun passed. Verify hit the known `tests/toolchain.test.ts` flake once (Prettier reading VitePress's temp file, knowledge/gotchas/test-harness.md), so it is likely that one.
 

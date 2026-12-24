@@ -606,6 +606,20 @@ describe('docs page generator edge cases', () => {
     expect(page).toMatch(/::: v-pre\n\n\| Prop [\s\S]*\| `href` \|[\s\S]*\n\n:::\n/)
   })
 
+  it('escapes HTML in a note after a backtick run that no run of the same length closes', () => {
+    const page = itemPage(
+      { name: 'sample', title: 'Sample' },
+      spec(['| `href` | `string` | none | |']),
+      [
+        typesOf('Sample', {
+          props: [prop('href', { description: 'A ``<img>` tag, and `x` code.' })],
+        }),
+      ],
+    )
+    // The `` opens no span (no later run of two), so <img> is plain text and escaped.
+    expect(page).toContain('A ``&lt;img&gt;` tag, and `x` code.')
+  })
+
   it('finds every component the index re-exports, however it is wrapped', () => {
     const index = [
       "export { default as Sample } from './Sample.vue'",
@@ -886,5 +900,38 @@ describe('P3-22 labels guide', () => {
       url: '/guide/labels',
     })
     expect(markdownTitle(read('docs/labels.md'))).toBe('Label props')
+  })
+})
+
+describe('right-to-left guide', () => {
+  const read = (path: string) => readFileSync(join(import.meta.dirname, '..', path), 'utf8')
+
+  it('is a site guide at /guide/right-to-left', () => {
+    expect(siteGuides).toContain('right-to-left')
+    expect(sitePages()).toContainEqual({
+      source: 'docs/right-to-left.md',
+      file: 'guide/right-to-left.md',
+      url: '/guide/right-to-left',
+    })
+    expect(markdownTitle(read('docs/right-to-left.md'))).toBe('Right to left')
+  })
+
+  it('sets the direction on html and on Reka’s ConfigProvider, and links every item that needs it', () => {
+    const text = read('docs/right-to-left.md')
+    expect(text).toContain('<html dir="rtl">')
+    expect(text).toContain('<ConfigProvider dir="rtl">')
+    const ui = join(import.meta.dirname, '..', 'registry/ui')
+    const needing = readdirSync(ui)
+      .filter((name) => !name.startsWith('_'))
+      .filter((name) => {
+        const doc = join(ui, name, `${name}.md`)
+        if (!existsSync(doc)) return false
+        const spec = readFileSync(doc, 'utf8')
+        return spec.includes('ConfigProvider') && spec.includes('dir="rtl"')
+      })
+    expect(needing).toEqual(
+      expect.arrayContaining(['breadcrumb', 'context-menu', 'dropdown-menu', 'pagination']),
+    )
+    for (const name of needing) expect(text, name).toContain(`(../registry/ui/${name}/${name}.md)`)
   })
 })

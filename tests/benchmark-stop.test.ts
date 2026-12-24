@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import * as agent from '../benchmark/agent.ts'
 import * as project from '../benchmark/project.ts'
 import * as runner from '../benchmark/run.ts'
@@ -81,5 +84,62 @@ describe('benchmark: work folder', () => {
   it('accepts only letters, digits, _, ., / and - in the temp folder, which the rule text holds', () => {
     for (const base of ['/tmp/a(b)', '/tmp/a,b', '/tmp/a b', '/tmp/a;b', "/tmp/a'b"])
       expect(() => project.workFolderIn(base), base).toThrow(/Set TMPDIR to a plain path/)
+  })
+})
+
+describe('benchmark: stop path end to end', () => {
+  it('ends on the usage limit: writes stopped, runs no later spec and returns 1', async () => {
+    const folder = mkdtempSync(join(tmpdir(), 'bench-stop-'))
+    onTestFinished(() => rmSync(folder, { recursive: true, force: true }))
+    vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
+    onTestFinished(() => {
+      vi.restoreAllMocks()
+    })
+    const condition = { pass: true }
+    const score = {
+      render: condition,
+      audit: condition,
+      axe: condition,
+      layout: condition,
+      mustInclude: condition,
+    }
+    const ran: string[] = []
+    // The agent session, mocked: the first spec passes, the second hits the usage limit.
+    const step = async (file: string) => {
+      ran.push(file)
+      const limited = file === '02.md'
+      return {
+        spec: Number(file.slice(0, 2)),
+        file,
+        pass: !limited,
+        score,
+        costUsd: limited ? 0 : 0.3,
+        durationMs: 1,
+        summary: '',
+        denied: [],
+        ...(limited ? { error: "success: You've hit your 5-hour limit · resets 5am" } : {}),
+      }
+    }
+    const out = join(folder, 'results.json')
+    const recordRun = (runner as Record<string, unknown>).recordRun as
+      ((...args: unknown[]) => Promise<number>) | undefined
+    expect(typeof recordRun).toBe('function')
+    const code = await recordRun!(
+      ['01.md', '02.md', '03.md'],
+      step,
+      out,
+      { date: '2026-12-24', commit: 'abc1234', dirty: false },
+      folder,
+    )
+    expect(code).toBe(1)
+    expect(ran).toEqual(['01.md', '02.md'])
+    const record = JSON.parse(readFileSync(out, 'utf8')) as {
+      stopped?: string
+      passRate: number
+      specs: unknown[]
+    }
+    expect(record.stopped).toMatch(/02\.md/)
+    expect(record.specs).toHaveLength(2)
+    expect(record.passRate).toBe(1)
   })
 })

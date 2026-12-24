@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { generateTheme, type Knobs } from '@heart-ui/theme'
 import { expect, test } from '@playwright/test'
 import { baselineName, registryDir, visualShots } from '../../demo-files'
+import { sidewaysOverflow } from './overflow'
 
 // A theme missing from presets.css would render as the default, so each test first checks
 // that the page holds this theme's primary.
@@ -99,6 +100,8 @@ for (const shot of visualShots()) {
       }))
       expect(sizes.dir).toBe('rtl')
       expect(sizes.scroll, 'horizontal overflow').toBeLessThanOrEqual(sizes.client)
+      // Past the start edge isn't scrollable, so scrollWidth misses it.
+      expect(await page.evaluate(sidewaysOverflow), 'sticks out sideways').toEqual([])
     }
     await expect(page).toHaveScreenshot(baselineName(shot), {
       fullPage: true,

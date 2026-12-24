@@ -226,6 +226,25 @@ describe('echarts adapter', () => {
       expect(text).toContain('€80')
     })
 
+    it('sets its text at text-sm, line height included, as the Unovis tooltip does', async () => {
+      const { root } = mount(() => [
+        h(ChartLine, { series: [{ key: 'revenue', label: 'Revenue' }] }),
+        h(ChartTooltip),
+      ])
+      await drawn()
+      await pointAtFirstRow(root)
+      await expect.poll(() => tooltip()?.textContent ?? '').toContain('January')
+      const probe = document.createElement('span')
+      probe.className = 'text-sm'
+      document.body.append(probe)
+      const { fontSize, lineHeight } = getComputedStyle(probe)
+      probe.remove()
+      // 14 px type on a 20 px line: Tailwind's text-sm.
+      expect([fontSize, lineHeight]).toEqual(['14px', '20px'])
+      const shown = getComputedStyle(tooltip()!)
+      expect([shown.fontSize, shown.lineHeight]).toEqual([fontSize, lineHeight])
+    })
+
     it('shows caller text as text, not HTML', async () => {
       const label = '<img src="x" data-injected>'
       const { root } = mount(() => [

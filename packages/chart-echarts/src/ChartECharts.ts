@@ -80,7 +80,7 @@ function addBaseLook() {
   if (baseLook) return
   baseLook = new CSSStyleSheet()
   baseLook.replaceSync(
-    '@layer base { [data-slot="chart-echarts"] [data-slot="chart-tooltip"] { display: flex; flex-direction: column; gap: var(--spacing); font-size: var(--text-sm); color: var(--h-foreground); white-space: nowrap; } }',
+    '@layer base { [data-slot="chart-echarts"] [data-slot="chart-tooltip"] { display: flex; flex-direction: column; gap: var(--spacing); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--h-foreground); white-space: nowrap; } }',
   )
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, baseLook]
 }
