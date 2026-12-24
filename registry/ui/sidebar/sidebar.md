@@ -17,11 +17,11 @@ to switch views inside one page.
   <SidebarContent>
     <SidebarGroup heading="Sales">
       <SidebarItem href="/invoices" active>
-        <template #leading><Icon name="info" class="size-4" /></template>
+        <template #leading><Icon name="receipt" class="size-4" /></template>
         Invoices
       </SidebarItem>
       <SidebarItem href="/customers">
-        <template #leading><Icon name="search" class="size-4" /></template>
+        <template #leading><Icon name="people" class="size-4" /></template>
         Customers
       </SidebarItem>
     </SidebarGroup>
