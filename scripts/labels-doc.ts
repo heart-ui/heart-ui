@@ -13,15 +13,39 @@ type Api = { name: string; components: { name: string; props: Prop[] }[] }
 // A table cell: one line, its pipes escaped.
 const cell = (text: string) => text.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()
 // Prose in a cell: tags escaped outside code spans, since VitePress compiles the page as a template.
-const prose = (text: string) =>
-  cell(text)
-    .split(/(`+[^`]*?`+)/)
-    .map((part, index) =>
-      index % 2 === 1
-        ? part
-        : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
-    )
-    .join('')
+const escape = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+// As Markdown reads code spans: a backtick run opens one only when a later run of the same length
+// closes it; an unmatched run is plain text, so what follows it is escaped too.
+function prose(text: string) {
+  const line = cell(text)
+  let out = ''
+  let plain = 0
+  let at = 0
+  while (at < line.length) {
+    if (line[at] !== '`') {
+      at++
+      continue
+    }
+    let end = at
+    while (line[end] === '`') end++
+    const run = end - at
+    let close = line.indexOf('`', end)
+    while (close !== -1) {
+      let stop = close
+      while (line[stop] === '`') stop++
+      if (stop - close === run) break
+      close = line.indexOf('`', stop)
+    }
+    if (close === -1) {
+      at = end
+      continue
+    }
+    out += escape(line.slice(plain, at)) + line.slice(at, close + run)
+    at = plain = close + run
+  }
+  return out + escape(line.slice(plain))
+}
 // Code in a cell: a default such as `'Close'`, in backticks that its own backticks can't end.
 const code = (text: string) =>
   text.includes('`') ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``
