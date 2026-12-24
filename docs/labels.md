@@ -2,7 +2,7 @@
 
 Every word Heart UI writes on its own comes from a prop named `*Label`, with an English
 default. Pass your own text to translate an item or change its words; nothing else in an
-item is fixed text. This list is generated from the API snapshots by `pnpm docs:labels`.
+item is fixed text. This list is generated from the API snapshots by `pnpm registry:api`.
 
 | Item | Component | Prop | Default | What it names |
 | --- | --- | --- | --- | --- |
