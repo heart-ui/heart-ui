@@ -606,6 +606,20 @@ describe('docs page generator edge cases', () => {
     expect(page).toMatch(/::: v-pre\n\n\| Prop [\s\S]*\| `href` \|[\s\S]*\n\n:::\n/)
   })
 
+  it('escapes HTML in a note after a backtick run that no run of the same length closes', () => {
+    const page = itemPage(
+      { name: 'sample', title: 'Sample' },
+      spec(['| `href` | `string` | none | |']),
+      [
+        typesOf('Sample', {
+          props: [prop('href', { description: 'A ``<img>` tag, and `x` code.' })],
+        }),
+      ],
+    )
+    // The `` opens no span (no later run of two), so <img> is plain text and escaped.
+    expect(page).toContain('A ``&lt;img&gt;` tag, and `x` code.')
+  })
+
   it('finds every component the index re-exports, however it is wrapped', () => {
     const index = [
       "export { default as Sample } from './Sample.vue'",
