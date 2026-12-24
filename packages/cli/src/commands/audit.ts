@@ -1,5 +1,5 @@
 import { readFileSync, realpathSync, statSync } from 'node:fs'
-import { dirname, extname, relative, resolve, sep } from 'node:path'
+import { basename, dirname, extname, relative, resolve, sep } from 'node:path'
 import { auditSource, type CheckResult, hasHtmlTemplate, vueImports } from '../audit/checks.ts'
 import { MAX_DEPTH, MAX_EXPRESSIONS, TooDeepError } from '../audit/scan.ts'
 import type { Command, Io } from '../cli.ts'
@@ -62,8 +62,8 @@ type Input = { path: string; source: string; vue: boolean }
 /**
  * The named `.vue` files that are parts of a named screen: reachable, through the value imports of
  * named `.vue` files, from a named `.vue` file no named `.vue` file imports. Scripts (an entry, a
- * router) never make a part, and files that only import each other have no screen to answer for
- * them. A relative path resolves from the importer; `@/` and `~/` resolve under `src/`, `app/` or
+ * router) never make a part, files that only import each other have no screen to answer for
+ * them, and `App.vue`, `app.vue` and files under `pages/` are always screens. A relative path resolves from the importer; `@/` and `~/` resolve under `src/`, `app/` or
  * the project root, the folders those aliases name in Vite and Nuxt.
  */
 function partsOf(inputs: Input[], root: string): Set<string> {
@@ -91,7 +91,11 @@ function partsOf(inputs: Input[], root: string): Set<string> {
     edges.set(input.path, targets)
   }
   const imported = new Set([...edges.values()].flat())
-  const screens = [...vues].filter((path) => !imported.has(path))
+  // App.vue, app.vue and pages are screens whatever imports them, so a decoy that wraps one can't
+  // make it a part and skip its checks.
+  const isRoot = (path: string) =>
+    /^app\.vue$/i.test(basename(path)) || relative(root, path).split(sep).includes('pages')
+  const screens = [...vues].filter((path) => !imported.has(path) || isRoot(path))
   const reached = new Set<string>()
   const queue = [...screens]
   while (queue.length) {

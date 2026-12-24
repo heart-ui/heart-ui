@@ -207,7 +207,9 @@ file or Nuxt layout (`default`, or the one `definePageMeta` names) has a
 layout at its root. A named `.vue` file is a part of a screen when the
 value imports of named `.vue` files reach it from a named `.vue` file that
 no named `.vue` file imports (the screen): A1 and A5 pass for a part,
-since its screen holds the layout and the data states. Scripts (an entry,
+since its screen holds the layout and the data states. `App.vue`, `app.vue` and files under `pages/` are
+always screens, whatever imports them, so a wrapper can't make one a part.
+Scripts (an entry,
 a router) and `import type` make no part, and files that only import each
 other have no screen, so they keep both checks. A relative import
 resolves from the importer; `@/` and `~/` resolve under `src/`, `app/` or
