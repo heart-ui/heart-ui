@@ -112,3 +112,16 @@ describe('settings version', () => {
     ).toBe(true)
   })
 })
+
+describe('first render', () => {
+  const rule = /first render is (?:its|the) populated state/
+  it('layout-rules says a screen first renders populated, with the other states reached from it', () => {
+    const states = section(read('docs/layout-rules.md'), '### States')
+    expect(states).toMatch(rule)
+    expect(states).toMatch(/never shown by default/)
+  })
+
+  it('the skill template says the same', () => {
+    expect(read('scripts/skill-template.md')).toMatch(rule)
+  })
+})
