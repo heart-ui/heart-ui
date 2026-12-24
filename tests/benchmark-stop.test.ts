@@ -44,11 +44,42 @@ describe('benchmark: usage limit', () => {
   })
 })
 
+describe('benchmark: fallback stop', () => {
+  const silent = (file: string): Result => ({
+    file,
+    pass: false,
+    costUsd: 0,
+    error: 'success: something new',
+  })
+  const runnerFailed = (file: string): Result => ({
+    file,
+    pass: false,
+    costUsd: 0,
+    error: 'The run failed: spawn claude ENOENT',
+  })
+
+  it('leaves the two sessions that stopped the run out of the pass rate', () => {
+    expect(runner.scoredRate([ok, failed, silent('03.md'), silent('04.md')])).toBe(0.5)
+    // One silent error alone doesn't stop the run, so it counts as a failure.
+    expect(runner.scoredRate([ok, silent('02.md')])).toBe(0.5)
+  })
+
+  it("doesn't blame the usage limit for the runner's own failures", () => {
+    expect(runner.stopReason([ok, runnerFailed('02.md'), runnerFailed('03.md')])).toBeUndefined()
+    expect(runner.scoredRate([ok, runnerFailed('02.md'), runnerFailed('03.md')])).toBeCloseTo(1 / 3)
+  })
+})
+
 describe('benchmark: work folder', () => {
   it('refuses a temp folder whose path holds glob characters, which the file rules would read', () => {
     const workFolder = (project as unknown as { workFolderIn?: (base: string) => string })
       .workFolderIn
     expect(typeof workFolder).toBe('function')
     expect(() => workFolder!('/tmp/a*b')).toThrow(/glob/)
+  })
+
+  it('accepts only letters, digits, _, ., / and - in the temp folder, which the rule text holds', () => {
+    for (const base of ['/tmp/a(b)', '/tmp/a,b', '/tmp/a b', '/tmp/a;b', "/tmp/a'b"])
+      expect(() => project.workFolderIn(base), base).toThrow(/Set TMPDIR to a plain path/)
   })
 })

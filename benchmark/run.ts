@@ -33,16 +33,23 @@ export function stopReason(results: Outcome[]): string | undefined {
   if (!last) return undefined
   if (limitReached(last))
     return `${last.file}: the agent hit the usage limit, so this is not a full run`
-  const silent = (result?: Outcome) => !!result?.error && result.costUsd === 0
   if (results.length >= 2 && silent(before) && silent(last)) {
     return `${last.file}: two sessions in a row ended in an error at no cost, likely the usage limit, so this is not a full run`
   }
   return undefined
 }
 
+// A session that ended in an error at no cost, unless the error is the runner's own.
+const silent = (result?: Outcome) =>
+  !!result?.error && result.costUsd === 0 && !result.error.startsWith('The run failed:')
+
 /** The share of specs that passed, leaving out any the usage limit cut off before it scored them. */
 export function scoredRate(results: Outcome[]): number {
-  const scored = results.filter((result) => !limitReached(result))
+  // The two silent sessions that stop a run are the fallback's limit: left out like a known one.
+  const fallback = !results.some(limitReached) && stopReason(results) !== undefined ? 2 : 0
+  const scored = results
+    .slice(0, results.length - fallback)
+    .filter((result) => !limitReached(result))
   return scored.length ? scored.filter((result) => result.pass).length / scored.length : 0
 }
 

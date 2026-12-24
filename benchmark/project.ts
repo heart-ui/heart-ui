@@ -27,13 +27,15 @@ export function workFolder(): string {
 }
 
 /**
- * A new folder for a run's projects under `base`. The agent's file rules hold the path as a
- * pattern, so a path with glob characters would widen or break them: refused, not escaped.
+ * A new folder for a run's projects under `base`. The agent's file rules hold the path in their
+ * text as a pattern, so only plain characters are accepted (letters, digits, `_`, `.`, `/`, `-`):
+ * a glob character would widen them, and `(`, `)`, `,` or a space would break the rule text.
  */
 export function workFolderIn(base: string): string {
-  if (/[*?[\]{}!\\]/.test(base)) {
+  if (!/^[\w./-]+$/.test(base)) {
+    const glob = /[*?[\]{}!\\]/.test(base) ? 'glob characters' : 'characters'
     throw new Error(
-      `The temp folder ${base} holds glob characters, which the agent's file rules would read as a pattern. Set TMPDIR to a plain path.`,
+      `The temp folder ${base} holds ${glob} the agent's file rules can't hold. Set TMPDIR to a plain path.`,
     )
   }
   return mkdtempSync(join(base, 'heart-ui-benchmark-'))
