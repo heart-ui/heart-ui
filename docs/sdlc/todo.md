@@ -4,8 +4,9 @@
 
 - [ ] The docs site's `prose()` (`apps/docs/scripts/pages.ts`) splits code spans on `` /(`+[^`]*?`+)/ ``, pairing backtick runs of different lengths, so HTML after an unmatched run isn't escaped; reuse the length-matching scanner from `scripts/labels-doc.ts` (2026-12-24)
 - [ ] Replace the stand-in sidebar nav icons in 13 demos (Customers and Projects → `search`, Overview, Orders and Invoices → `info`, Settings → `check`, Quotes and New quote → `add`) with fitting Fluent icons (people, home, receipt, settings, document) added to `registry/lib/icon` (→ 0.4.0, used by demos only), and regenerate those demos' baselines for human approval — pre-existing polish across many items, parked by the user (UI-6 from P2-39's UI review; demos: confirm-dialog, inline-edit-row, form-section, table-toolbar, filter-bar, sidebar, list-detail, form-page, detail-page, app-shell, dashboard, settings, list-filters) (2026-12-07)
-- [ ] `file-upload-panel`: when a page re-sorts `files` and the focused row's node moves, Chromium drops focus though the button stays mounted; the hand-off acts only on a button that goes away, so refocus a connected element that lost focus — review r3 CR3-1 (low, unconfirmed), P2-41 (2026-12-07)
+- [x] `file-upload-panel`: when a page re-sorts `files` and the focused row's node moves, Chromium drops focus though the button stays mounted; the hand-off acts only on a button that goes away, so refocus a connected element that lost focus — review r3 CR3-1 (low, unconfirmed), P2-41 (2026-12-07)
 - [ ] Test `benchmark()`'s stop path end to end with `runAgent` mocked: `main` returns 1, the results file has `stopped`, no later spec runs — review r2 CR-014 (low), P2-53 (2026-12-12)
+- [ ] `file-upload-panel`: a page that re-sorts `files` and calls `blur()` in the same tick gets focus put back on the moved remove button; decide whether a deliberate blur should win — security review S-1 (low, unconfirmed), 2026-12-24-s-upload-focus-resort (2026-12-24)
 
 ## Done
 

@@ -6,7 +6,7 @@
   "registryDependencies": ["button", "card", "file-upload", "icon", "progress", "utils"],
   "files": ["FileUploadPanel.vue", "file-upload-panel.ts", "index.ts"],
   "meta": {
-    "version": "0.2.0",
+    "version": "0.2.1",
     "useWhen": "A form takes files that upload as they are chosen, such as receipts on an expense claim or a signed contract: in the default region of form-page or settings, beside the form-sections.",
     "avoidWhen": "One image that is the record's picture, such as an avatar: an avatar with a change button. Files people browse, sort or share later: a table in list-filters.",
     "data": {
